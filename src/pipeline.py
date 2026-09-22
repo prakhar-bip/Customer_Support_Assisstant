@@ -219,6 +219,11 @@ def run_support_agent(message: str, top_k: int = 3) -> Dict[str, Any]:
     return _agent_singleton.process_message(message, top_k=top_k)
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8")
+
     parser = argparse.ArgumentParser(description="Hybrid Support Agent End-to-End Pipeline (@AmazonHelp)")
     parser.add_argument("--message", type=str, required=True, help="Incoming customer inquiry text.")
     parser.add_argument("--top_k", type=int, default=3, help="Number of retrieved cases (default: 3).")

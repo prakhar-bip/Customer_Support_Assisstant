@@ -64,16 +64,16 @@ In accordance with strict enterprise requirements, the architecture avoids monol
        Decision: `AUTO_HANDLE`         Decision: `ESCALATE`
                  │                               │
                  ▼                               ▼
-     [Stage 5A: Grounded LLM Gen]     [Stage 5B: Empathetic Handoff]
-    (Vertex AI gemini-2.5-flash:     (Immediate confidential transfer
-     structured grounded reply)       message protecting customer PII)
-                 │                               │
-                 └───────────────┬───────────────┘
-                                 │
-                                 ▼
-                    Final Standardized Output
-             {"intent", "intent_confidence", "retrieved_cases",
-              "reply", "decision", "reason"}
+      [Stage 5A: Grounded LLM Gen]     [Stage 5B: Empathetic Handoff]
+     (Gemini 2.5 Flash:               (Immediate confidential transfer
+      structured grounded reply)       message protecting customer PII)
+                  │                               │
+                  └───────────────┬───────────────┘
+                                  │
+                                  ▼
+                     Final Standardized Output
+              {"intent", "intent_confidence", "retrieved_cases",
+               "reply", "decision", "reason"}
 ```
 
 ---
@@ -86,7 +86,7 @@ In accordance with strict enterprise requirements, the architecture avoids monol
 | **Classification** | [`src/predict_intent.py`](file:///c:/Users/prakh/OneDrive/Desktop/Hiver/src/predict_intent.py) | Predicts 1 of 10 customer intents with calibrated class probabilities and confidence margins. | `scikit-learn`, `joblib` |
 | **Retrieval** | [`src/retrieve_resolutions.py`](file:///c:/Users/prakh/OneDrive/Desktop/Hiver/src/retrieve_resolutions.py) | Extracts top-$k$ nearest historical support cases from 12,000 resolved dialogue records. | `FAISS`, `sentence-transformers` |
 | **Escalation** | [`src/escalation_policy.py`](file:///c:/Users/prakh/OneDrive/Desktop/Hiver/src/escalation_policy.py) | Evaluates intent confidence, margin, similarity, precedent counts, and safety rules to route to `AUTO_HANDLE` or `ESCALATE`. | Multi-Signal Rule Engine |
-| **Generation** | [`src/generate_response.py`](file:///c:/Users/prakh/OneDrive/Desktop/Hiver/src/generate_response.py) | Generates grounded, empathetic, concise replies strictly adhering to historical precedent links and policies. | Google Vertex AI `gemini-2.5-flash` |
+| **Generation** | [`src/generate_response.py`](file:///c:/Users/prakh/OneDrive/Desktop/Hiver/src/generate_response.py) | Generates grounded, empathetic, concise replies strictly adhering to historical precedent links and policies. | Google GenAI `gemini-2.5-flash` |
 | **Pipeline** | [`src/pipeline.py`](file:///c:/Users/prakh/OneDrive/Desktop/Hiver/src/pipeline.py) | Unified orchestrator providing `HybridSupportAgent` and `run_support_agent(message)`. | Python standard pipeline |
 
 ---
@@ -142,7 +142,7 @@ Tested on 20 representative customer queries in [`src/evaluate_pipeline.py`](fil
 ### Latency Performance:
 - **Average End-to-End Latency:** **2.922s** per inquiry.
 - **Escalated Inquiries:** **~0.04s** (instantaneous safety intercept before calling LLM, saving inference costs and eliminating latency).
-- **Auto-Handled Inquiries:** **~5.1s** (includes dense embedding, FAISS search, and Vertex AI structured generation).
+- **Auto-Handled Inquiries:** **~5.1s** (includes dense embedding, FAISS search, and Gemini structured generation).
 
 ---
 

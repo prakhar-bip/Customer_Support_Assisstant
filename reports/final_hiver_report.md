@@ -68,7 +68,7 @@ The system uses a modular, four-stage hybrid architecture designed for speed, de
         │
         ▼
     [5. Grounded Response Generator]
-    ├── Vertex AI: Gemini 2.5 Flash via native `google-genai` SDK
+    ├── Gemini API: Gemini 2.5 Flash via native `google-genai` SDK
     ├── Context: Customer Message + Predicted Intent + Top-3 Precedents
     ├── Guardrails: Strict 4-way XML prompt + Negative Policy Constraints
     └── Output: Pydantic-enforced Structured JSON {reply, reasoning, evidence_ids}
@@ -79,7 +79,7 @@ The system uses a modular, four-stage hybrid architecture designed for speed, de
 - **Intent Classifier:** Classifies inquiries into our 10-class pragmatic taxonomy. Operates in 0.31 ms on CPU, providing probabilistic confidence scores via multinomial log-odds.
 - **Historical Retrieval:** Indexes 12,000 verified resolved conversations across all 10 intents (1,200 per class). Uses FAISS `IndexFlatIP` on unit $L_2$-normalized vectors, guaranteeing exact cosine similarity in 42.8 ms without approximation error.
 - **Escalation Engine:** A multi-signal gate calibrated on validation data. If an inquiry triggers safety regexes, falls below 0.55 intent confidence, or fails to find historical precedent with similarity $\ge 0.65$, it routes to `ESCALATE`.
-- **Response Generator:** Prompts `gemini-2.5-flash` using strict negative constraints (*"Do NOT invent return policies; cite only provided historical precedents"*). Enforces valid JSON schema via native Vertex AI SDK settings.
+- **Response Generator:** Prompts `gemini-2.5-flash` using strict negative constraints (*"Do NOT invent return policies; cite only provided historical precedents"*). Enforces valid JSON schema via native Google GenAI SDK settings.
 
 ---
 

@@ -20,6 +20,7 @@ htmlcov/
 # Environment & credentials
 .env
 .env.*
+!.env.example
 *.secret
 
 # IDE and OS files

@@ -4,9 +4,7 @@ Milestone 9: Historically Grounded Response Generation Module
 Generates concise, brand-aligned customer support responses for @AmazonHelp,
 grounded strictly in predicted intents and historically resolved support cases.
 
-Supports:
-- Google Vertex AI (using GCP_PROJECT_ID and GCP_LOCATION with gcloud credentials)
-- Google AI Studio (fallback using GOOGLE_API_KEY)
+Powered by Gemini 2.5 Flash via native Google GenAI SDK using GEMINI_API_KEY / GOOGLE_API_KEY.
 
 Outputs structured JSON:
 {
@@ -20,7 +18,6 @@ import os
 import sys
 import json
 import time
-import subprocess
 import argparse
 from typing import List, Dict, Any, Optional
 from pydantic import BaseModel, Field
@@ -34,7 +31,6 @@ dotenv_path = find_dotenv()
 if dotenv_path and os.path.exists(dotenv_path):
     load_dotenv(dotenv_path)
 
-from google.oauth2.credentials import Credentials
 from google import genai
 from google.genai import types
 
@@ -147,7 +143,7 @@ SECTION 3: OPERATIONAL INSTRUCTIONS & CONSTRAINTS
 class ResponseGenerator:
     """
     Orchestrates Intent Prediction -> Historical Case Retrieval -> Structured LLM Generation.
-    Supports Vertex AI and Google AI Studio modes.
+    Uses Google GenAI SDK with GEMINI_API_KEY / GOOGLE_API_KEY.
     """
 
     def __init__(
@@ -158,41 +154,22 @@ class ResponseGenerator:
         api_key: Optional[str] = None,
         faiss_index_path: str = "models/historical_knowledge_base.faiss",
         metadata_path: str = "data/processed/historical_knowledge_base.jsonl",
+        **kwargs,
     ):
         self.model_name = model_name
 
-        # Determine backend: Vertex AI vs AI Studio
-        gcp_project = project_id or os.environ.get("GCP_PROJECT_ID")
-        gcp_location = location or os.environ.get("GCP_LOCATION", "us-central1")
+        key = (
+            api_key
+            or os.environ.get("GEMINI_API_KEY")
+            or os.environ.get("GOOGLE_API_KEY")
+        )
+        if not key:
+            raise ValueError(
+                "Neither GEMINI_API_KEY nor GOOGLE_API_KEY was found in environment or arguments."
+            )
 
-        self.backend = None
-        self.client = None
-
-        if gcp_project:
-            try:
-                # Attempt Vertex AI with gcloud access token
-                token = subprocess.check_output(
-                    "gcloud auth print-access-token", shell=True
-                ).decode().strip()
-                creds = Credentials(token)
-                self.client = genai.Client(
-                    vertexai=True,
-                    project=gcp_project,
-                    location=gcp_location,
-                    credentials=creds,
-                )
-                self.backend = f"Vertex AI (project: {gcp_project}, location: {gcp_location})"
-            except Exception as e:
-                print(f"Warning: Could not initialize Vertex AI ({e}). Falling back to API key...")
-
-        if self.client is None:
-            key = api_key or os.environ.get("GOOGLE_API_KEY")
-            if not key:
-                raise ValueError(
-                    "Neither GCP_PROJECT_ID (with valid gcloud auth) nor GOOGLE_API_KEY was found."
-                )
-            self.client = genai.Client(api_key=key)
-            self.backend = "Google AI Studio (API Key)"
+        self.client = genai.Client(api_key=key)
+        self.backend = f"Gemini API ({self.model_name})"
 
         # Initialize FAISS Retriever
         self.retriever = ResolutionRetriever(
@@ -212,7 +189,7 @@ class ResponseGenerator:
         1. Predict customer intent (if not provided).
         2. Retrieve top-k historical support cases.
         3. Formulate structured prompt.
-        4. Generate structured response with Gemini 2.5 Flash on Vertex AI.
+        4. Generate structured response with Gemini 2.5 Flash.
         """
         # Step 1: Intent Classification
         if intent_override:
@@ -304,6 +281,11 @@ def generate_grounded_response(
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8")
+
     parser = argparse.ArgumentParser(description="Historically Grounded Customer Support Response Generator")
     parser.add_argument("--query", type=str, required=True, help="Customer message / tweet")
     parser.add_argument("--top-k", type=int, default=3, help="Number of historical cases to retrieve")

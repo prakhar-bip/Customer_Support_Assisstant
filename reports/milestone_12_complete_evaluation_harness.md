@@ -103,7 +103,7 @@ The retrieval module uses a dense FAISS vector index (IndexFlatIP) populated wit
 
 ## 5. Dimension 3: LLM-as-Judge Reply Quality Evaluation
 
-To rigorously quantify generation fidelity without subjective bias, an **LLM-as-Judge evaluation framework** was implemented using Google Vertex AI gemini-2.5-flash. The judge scored generated outputs on a formal 1–5 rubric across five distinct quality facets:
+To rigorously quantify generation fidelity without subjective bias, an **LLM-as-Judge evaluation framework** was implemented using Gemini 2.5 Flash. The judge scored generated outputs on a formal 1–5 rubric across five distinct quality facets:
 
 1. **Correctness (1–5):** Factual soundness, logical accuracy, and alignment with customer problem.
 2. **Historical Grounding (1–5):** Verifiable adherence to retrieved @AmazonHelp resolution actions.

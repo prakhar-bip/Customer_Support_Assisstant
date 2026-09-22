@@ -36,7 +36,7 @@ Trivial decisions (e.g., programming language selection or basic directory struc
 ├──────────────────────┼──────────────────────────────────────────────────────┤
 │ Policy & Generation  │ • 9. Explicit Multi-Signal Deterministic Escalation  │
 │                      │ • 10. Zero-Leakage Threshold Grid Calibration        │
-│                      │ • 11. Vertex AI Gemini 2.5 Flash via Native GenAI    │
+│                      │ • 11. Gemini 2.5 Flash via Native Google GenAI SDK   │
 │                      │ • 12. Strict Negative Constraint Prompt Architecture  │
 ├──────────────────────┼──────────────────────────────────────────────────────┤
 │ Evaluation & Quality │ • 13. 5-Dimensional LLM-as-a-Judge Evaluation Rubric │
@@ -116,7 +116,7 @@ Trivial decisions (e.g., programming language selection or basic directory struc
 - **Why:** The classical ML pipeline delivers sub-millisecond CPU inference (**0.31 ms per query**), requires no GPU infrastructure, has zero API operating costs, and provides complete mathematical interpretability via log-odds feature weights. Setting `class_weight='balanced'` ensured that minority classes (`RETURNS_AND_EXCHANGES`, `TECHNICAL_ISSUES`) were penalized inversely proportional to their training frequency.
 - **Alternatives considered:**
   1. Fine-tuned transformer models (`RoBERTa-base` / `DeBERTa-v3`).
-  2. Zero-shot or few-shot LLM classification via Vertex AI API.
+  2. Zero-shot or few-shot LLM classification via Gemini API.
   3. Naive Bayes or Random Forest classifiers.
 - **Why we rejected them:**
   - Fine-tuned transformers added 40–70ms of latency per query, required dedicated GPU hosting, and introduced deployment complexity for a marginal estimated gain of 2–3% accuracy.
@@ -211,17 +211,17 @@ Trivial decisions (e.g., programming language selection or basic directory struc
 
 ---
 
-### Decision 11: LLM Engine Choice — Vertex AI Gemini 2.5 Flash via Native Google GenAI SDK
+### Decision 11: LLM Engine Choice — Gemini 2.5 Flash via Native Google GenAI SDK
 
-- **Decision:** Selected `gemini-2.5-flash` on Google Cloud Vertex AI using the native `google-genai` SDK (`from google import genai`) with strict structured JSON schema enforcement (`response_mime_type="application/json"`).
-- **Why:** `gemini-2.5-flash` offers an optimal combination of low latency (~1.2s per generation), enterprise SLAs, GCP security governance, low token cost, and native Pydantic schema validation. Using the modern SDK ensured forward compatibility and avoided deprecated wrappers.
+- **Decision:** Selected `gemini-2.5-flash` using the native `google-genai` SDK (`from google import genai`) with direct API key authentication and strict structured JSON schema enforcement (`response_mime_type="application/json"`).
+- **Why:** `gemini-2.5-flash` offers an optimal combination of low latency (~1.2s per generation), enterprise SLAs, low token cost, and native Pydantic schema validation. Using the modern SDK ensured forward compatibility and avoided deprecated wrappers.
 - **Alternatives considered:**
   1. Self-hosting an open-source model (Llama-3-8B or Mistral-7B via vLLM).
   2. Commercial APIs from other providers (OpenAI GPT-4o-mini, Anthropic Claude 3.5 Haiku).
   3. The legacy `google-generativeai` package.
 - **Why we rejected them:**
   - Self-hosting open-source models required managing dedicated GPU instances (costing $500+/month), load balancing, and cold-start autoscaling.
-  - Third-party APIs introduced multi-cloud vendor management and credentials outside the designated GCP environment.
+  - Third-party APIs introduced multi-vendor management and fragmented authentication.
   - The legacy `google-generativeai` SDK has been deprecated in favor of the unified `google-genai` client.
 - **Evidence/tradeoff:** Gemini 2.5 Flash achieved **100% valid JSON schema compliance across all 200 golden test cases**, with zero parsing exceptions and an average roundtrip latency of 1.28 seconds.
 
@@ -300,7 +300,7 @@ The table below summarizes the key architectural shifts and the resulting busine
 | **Retrieval Top-k** | $k=1$ or $k=5$ | Fixed $k=3$ precedents | 81.0% Hit@3, optimal prompt token density. |
 | **Escalation Engine** | LLM unconstrained decision | Multi-signal deterministic Python policy | 82.4% precision, full auditability, zero prompt injection. |
 | **Threshold Tuning** | Test set tuning | Validation grid search (zero leakage) | Valid generalization, zero optimistic benchmark bias. |
-| **LLM Backend** | Local open-source LLM | Vertex AI Gemini 2.5 Flash | 100% JSON schema compliance, 1.2s latency. |
+| **LLM Backend** | Local open-source LLM | Gemini 2.5 Flash (Google GenAI) | 100% JSON schema compliance, 1.2s latency. |
 | **Prompt Design** | Free-form few-shot | Strict 4-way XML negative constraints | 4.70/5.00 safety rating, zero policy hallucinations. |
 | **Output Evaluation** | Surface BLEU/ROUGE | 5-dimensional LLM-as-a-Judge rubric | Granular diagnosis separating tone from factual safety. |
 | **Judge Validation** | Unverified LLM scores | Paired human correlation ($r=0.8147$) | Detected and compensated for -0.85 grounding bias. |

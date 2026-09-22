@@ -1,6 +1,6 @@
 {
   "milestone": "Milestone 8: Historical Resolution Retrieval",
-  "timestamp": "2026-09-10 15:31:51",
+  "timestamp": "2026-09-22 15:14:47",
   "total_queries": 200,
   "knowledge_base_size": 12000,
   "global_metrics": {
@@ -11,7 +11,7 @@
     "mean_average_precision_map5": 0.7053,
     "mean_top1_similarity": 0.7209,
     "mean_top5_similarity": 0.6858,
-    "average_query_latency_ms": 42.83
+    "average_query_latency_ms": 43.24
   },
   "difficulty_breakdown": {
     "easy": {

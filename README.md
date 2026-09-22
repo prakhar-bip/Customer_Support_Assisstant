@@ -42,9 +42,9 @@ The pipeline seamlessly unifies classical machine learning, dense semantic vecto
        Decision: `AUTO_HANDLE`         Decision: `ESCALATE`
                  │                               │
                  ▼                               ▼
-     [Stage 5A: Grounded LLM Gen]     [Stage 5B: Empathetic Handoff]
-    (Vertex AI gemini-2.5-flash:     (Immediate confidential transfer
-     structured grounded reply)       message protecting customer PII)
+      [Stage 5A: Grounded LLM Gen]     [Stage 5B: Empathetic Handoff]
+     (Gemini 2.5 Flash:               (Immediate confidential transfer
+      structured grounded reply)       message protecting customer PII)
                  │                               │
                  └───────────────┬───────────────┘
                                  │
@@ -118,7 +118,7 @@ Evaluated blindly on the quarantined **Golden Evaluation Set ($N = 200$)** with 
 │   ├── evaluate_generation.py        # Milestone 9 20-sample grounded response evaluator
 │   ├── evaluate_pipeline.py          # Milestone 11 End-to-end pipeline verification suite
 │   ├── evaluate_retrieval.py         # Milestone 8 Golden set retrieval evaluator
-│   ├── generate_response.py          # Milestone 9 Vertex AI structured response generator
+│   ├── generate_response.py          # Milestone 9 Grounded response generator (Gemini 2.5 Flash)
 │   ├── pipeline.py                   # Milestone 11 Unified Hybrid Support Agent orchestrator
 │   ├── predict_intent.py             # Milestone 7 Classical ML inference engine
 │   ├── preprocessing.py              # Milestone 11 Text normalization & cleaning module
@@ -234,7 +234,7 @@ python src/evaluate_human_vs_llm.py
 | **M6** | Trivial Baseline | Majority-class baseline (Macro F1: 2.46%) | ✅ Complete | [`src/baseline_majority.py`](src/baseline_majority.py), [`reports/milestone_6_trivial_baseline.md`](reports/milestone_6_trivial_baseline.md) |
 | **M7** | Classical ML Baseline | TF-IDF + Logistic Regression (Macro F1: 91.05%) | ✅ Complete | [`src/predict_intent.py`](src/predict_intent.py), [`reports/milestone_7_classical_ml_baseline.md`](reports/milestone_7_classical_ml_baseline.md) |
 | **M8** | Historical Retrieval | Dense FAISS index over 12k resolved cases | ✅ Complete | [`src/retrieve_resolutions.py`](src/retrieve_resolutions.py), [`reports/milestone_8_historical_resolution_retrieval.md`](reports/milestone_8_historical_resolution_retrieval.md) |
-| **M9** | Grounded Generation | Vertex AI structured grounded generation | ✅ Complete | [`src/generate_response.py`](src/generate_response.py), [`reports/milestone_9_grounded_response_generation.md`](reports/milestone_9_grounded_response_generation.md) |
+| **M9** | Grounded Generation | Gemini structured grounded generation | ✅ Complete | [`src/generate_response.py`](src/generate_response.py), [`reports/milestone_9_grounded_response_generation.md`](reports/milestone_9_grounded_response_generation.md) |
 | **M10**| Escalation Routing | Multi-signal trustworthy auto-handle policy | ✅ Complete | [`src/escalation_policy.py`](src/escalation_policy.py), [`reports/milestone_10_auto_handle_vs_escalation.md`](reports/milestone_10_auto_handle_vs_escalation.md) |
 | **M11**| Final Hybrid Agent | Unified pipeline, unit tests & verification | ✅ Complete | [`src/pipeline.py`](src/pipeline.py), [`reports/milestone_11_final_hybrid_support_agent.md`](reports/milestone_11_final_hybrid_support_agent.md) |
 

@@ -346,7 +346,7 @@ def evaluate_reply_quality_llm_judge(golden_records: List[Dict[str, Any]], sampl
     judge_results = []
     dimension_scores = defaultdict(list)
 
-    print(f"Evaluating {len(stratified_sample)} representative inquiries using Vertex AI Gemini 2.5 Flash judge...")
+    print(f"Evaluating {len(stratified_sample)} representative inquiries using Gemini 2.5 Flash judge...")
 
     for idx, rec in enumerate(tqdm(stratified_sample, desc="LLM Judge Evaluation"), 1):
         msg = rec["customer_message"]
@@ -555,7 +555,7 @@ def compile_3way_comparison(
         },
         {
             "System": "Final Hybrid Support Agent (Integrated)",
-            "Architecture": "Modular Pipeline (ML + FAISS + Safety Engine + Vertex AI)",
+            "Architecture": "Modular Pipeline (ML + FAISS + Safety Engine + Gemini API)",
             "Intent Accuracy": f"{hybrid_acc * 100:.2f}%",
             "Intent Macro F1": f"{hybrid_macro_f1 * 100:.2f}%",
             "Retrieval Capable": f"Yes (Hit@3: {retrieval_metrics['hit_at_3']*100:.1f}%)",

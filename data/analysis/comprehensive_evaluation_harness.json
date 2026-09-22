@@ -705,7 +705,7 @@
       },
       {
         "System": "Final Hybrid Support Agent (Integrated)",
-        "Architecture": "Modular Pipeline (ML + FAISS + Safety Engine + Vertex AI)",
+        "Architecture": "Modular Pipeline (ML + FAISS + Safety Engine + Gemini API)",
         "Intent Accuracy": "90.50%",
         "Intent Macro F1": "91.05%",
         "Retrieval Capable": "Yes (Hit@3: 81.0%)",

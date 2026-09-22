@@ -25,7 +25,7 @@ In Milestone 9, we constructed the **Response Generation Engine** for `@AmazonHe
    - **Conciseness Rate:** **100.0%** (all replies stay within 1–3 concise sentences, $\le 60$ words).
    - **Hidden Chain-of-Thought Elimination:** **100.0%** (zero reasoning steps leaked; only clean justification summaries).
    - **Zero Hallucination of Policies:** Never invents compensation amounts or unauthenticated order states.
-   - **Average End-to-End Latency:** **5.76s** (includes embedding generation, FAISS top-k retrieval, and Vertex AI generation).
+   - **Average End-to-End Latency:** **5.76s** (includes embedding generation, FAISS top-k retrieval, and Gemini structured generation).
 4. **Scope Discipline:** Focuses purely on grounded response generation without escalation logic.
 
 ---
