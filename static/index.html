@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core ML Customer Support Assistant (@AmazonHelp)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #12192e;
+      --surface-2: #18223d;
+      --border: #263357;
+      --text: #e6ecff;
+      --muted: #93a3c7;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .pill.accent { border-color: rgba(56, 189, 248, 0.4); color: var(--accent); }
+    .pill.ok { border-color: rgba(16, 185, 129, 0.45); color: var(--green); background: var(--green-bg); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: rgba(18, 25, 46, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    textarea:focus { border-color: var(--accent); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .select-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101f;
+      padding: 10px 20px;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    .samples-label {
+      margin-top: 16px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .sample-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .sample-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .result-section { margin-top: 20px; display: none; }
+    .result-section.visible { display: block; }
+
+    .verdict-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+    .verdict-banner.AUTO_HANDLE {
+      background: var(--green-bg);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+    .verdict-banner.ESCALATE {
+      background: var(--amber-bg);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .verdict-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .verdict-reason {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .reply-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .reply-text {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #f8fafc;
+    }
+    .reply-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .metrics-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-label { font-size: 0.73rem; color: var(--muted); text-transform: uppercase; }
+    .stat-value { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+    }
+
+    .case-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    .case-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .case-prob { color: var(--muted); margin-bottom: 6px; }
+    .case-resp { color: var(--text); }
+
+    .bench-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .bench-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .bench-val { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+    .bench-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .flag-chip {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+    .flag-chip.none {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    pre {
+      background: #070b16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      color: #a5f3fc;
+      margin-top: 10px;
+      display: none;
+    }
+    pre.visible { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Core ML Customer Support Assistant</h1>
+        <p>@AmazonHelp Triage, Precedent Retrieval &amp; Grounded Response Pipeline (100% Classical ML)</p>
+      </div>
+      <div class="badges">
+        <span class="pill accent">Zero LLMs</span>
+        <span class="pill">TF-IDF + LSA Retrieval</span>
+        <span class="pill ok" id="health-pill"><span class="dot"></span> Loading...</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>Customer Inquiry Triage</span>
+            <a href="/docs" style="color: var(--accent); text-decoration: none; font-size: 0.8rem;">OpenAPI Docs →</a>
+          </div>
+          <textarea id="query-input" placeholder="Enter a customer support message (e.g. 'Where is my parcel? Tracking says out for delivery since morning.')"></textarea>
+          <div class="controls">
+            <div class="select-group">
+              <label for="topk-select">Precedents (Top-K):</label>
+              <select id="topk-select">
+                <option value="1">1</option>
+                <option value="3" selected>3</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="analyze-btn">Analyze with Core ML</button>
+          </div>
+
+          <div class="samples-label">Try representative test cases:</div>
+          <div class="samples">
+            <button class="sample-chip" data-msg="Where is my parcel? The tracking status says out for delivery for 6 hours.">Delivery Tracking</button>
+            <button class="sample-chip" data-msg="Order says delivered but I never received it! Checked everywhere.">False Delivery (Escalate)</button>
+            <button class="sample-chip" data-msg="How do I cancel my Amazon Prime membership auto-renewal before next month?">Prime Renewal</button>
+            <button class="sample-chip" data-msg="Received a broken ceramic mug in my delivery today. How can I get a replacement?">Damaged Item</button>
+            <button class="sample-chip" data-msg="My seller account was hacked and unauthorized orders were placed! Please lock it now.">Account Breach (Escalate)</button>
+            <button class="sample-chip" data-msg="Need to return a shirt but I don't have a printer for the return shipping label.">Return Label</button>
+          </div>
+
+          <div class="result-section" id="result-section">
+            <div class="verdict-banner" id="verdict-banner">
+              <div>
+                <div class="verdict-title" id="verdict-title">AUTO_HANDLE</div>
+                <div class="verdict-reason" id="verdict-reason"></div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.78rem; color: var(--muted);">Inference Latency</div>
+                <div style="font-weight: 700; font-size: 1rem;" id="latency-badge">0 ms</div>
+              </div>
+            </div>
+
+            <div class="reply-box">
+              <div class="card-title" style="margin-bottom: 8px;">
+                <span>Synthesized Customer Reply</span>
+                <button class="btn-secondary" id="copy-reply-btn">Copy Reply</button>
+              </div>
+              <div class="reply-text" id="reply-text"></div>
+              <div class="reply-meta">
+                <span id="response-source"></span>
+                <span id="evidence-ids"></span>
+              </div>
+            </div>
+
+            <div class="metrics-row">
+              <div class="stat-box">
+                <div class="stat-label">Predicted Intent</div>
+                <div class="stat-value" style="font-size: 0.85rem;" id="stat-intent">-</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Intent Conf.</div>
+                <div class="stat-value" id="stat-conf">-</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Top Retrieval Sim</div>
+                <div class="stat-value" id="stat-sim">-</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">ML Escalation Risk</div>
+                <div class="stat-value" id="stat-esc">-</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div class="card-title" style="margin-bottom: 6px;">Safety Risk Flags</div>
+              <div id="risk-flags"></div>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div class="card-title" style="margin-bottom: 8px;">Top Intent Probabilities</div>
+              <div id="intent-bars"></div>
+            </div>
+
+            <div>
+              <div class="card-title" style="margin-bottom: 8px;">
+                <span>Retrieved Historical Precedents</span>
+                <button class="btn-secondary" id="toggle-json-btn">Show Raw JSON</button>
+              </div>
+              <div id="retrieved-cases"></div>
+              <pre id="raw-json"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card">
+          <div class="card-title">Core ML Pipeline Architecture</div>
+          <div style="font-size: 0.86rem; color: var(--muted); display: flex; flex-direction: column; gap: 10px;">
+            <div><strong style="color: var(--text);">1. Preprocessing:</strong> NFKC Unicode normalization, invisible char cleanup, handle &amp; PII sanitization.</div>
+            <div><strong style="color: var(--text);">2. Intent Classifier:</strong> Word (1–2 gram) TF-IDF + Balanced Multinomial Logistic Regression across 10 intents.</div>
+            <div><strong style="color: var(--text);">3. Hybrid Vector Retrieval:</strong> Word+Char TF-IDF + 128-dim TruncatedSVD (LSA) cosine search over 12,000 verified resolutions.</div>
+            <div><strong style="color: var(--text);">4. Escalation Routing:</strong> Supervised TF-IDF Escalation Classifier + multi-signal thresholds + 7 deterministic safety gates.</div>
+            <div><strong style="color: var(--text);">5. Response Synthesis:</strong> Multi-factor Core ML precedent re-ranking + handle/name scrubbing + verified policy templates.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Golden Set Benchmarks (N = 200)</div>
+          <div class="bench-grid" id="bench-grid">
+            <div class="bench-item"><div class="bench-val" id="b-acc">-</div><div class="bench-lbl">Intent Accuracy</div></div>
+            <div class="bench-item"><div class="bench-val" id="b-f1">-</div><div class="bench-lbl">Intent Macro F1</div></div>
+            <div class="bench-item"><div class="bench-val" id="b-hit3">-</div><div class="bench-lbl">Retrieval Hit@3</div></div>
+            <div class="bench-item"><div class="bench-val" id="b-mrr">-</div><div class="bench-lbl">Retrieval MRR</div></div>
+            <div class="bench-item"><div class="bench-val" id="b-esc">-</div><div class="bench-lbl">Escalation Recall</div></div>
+            <div class="bench-item"><div class="bench-val" id="b-lat">-</div><div class="bench-lbl">Avg Pipeline Latency</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const queryInput = document.getElementById("query-input");
+    const topkSelect = document.getElementById("topk-select");
+    const analyzeBtn = document.getElementById("analyze-btn");
+    const resultSection = document.getElementById("result-section");
+
+    async function loadHealthAndMetrics() {
+      try {
+        const hRes = await fetch("/health");
+        const hData = await hRes.json();
+        const pill = document.getElementById("health-pill");
+        pill.innerHTML = `<span class="dot"></span> Ready (${(hData.knowledge_base_records || 12000).toLocaleString()} cases)`;
+      } catch {
+        document.getElementById("health-pill").textContent = "API Offline";
+      }
+
+      try {
+        const mRes = await fetch("/api/metrics");
+        const m = await mRes.json();
+        if (m.available) {
+          document.getElementById("b-acc").textContent = `${(m.intent_classification.accuracy * 100).toFixed(1)}%`;
+          document.getElementById("b-f1").textContent = `${(m.intent_classification.macro_f1 * 100).toFixed(1)}%`;
+          document.getElementById("b-hit3").textContent = `${(m.retrieval_quality.hit_at_3 * 100).toFixed(1)}%`;
+          document.getElementById("b-mrr").textContent = m.retrieval_quality.mean_reciprocal_rank.toFixed(3);
+          document.getElementById("b-esc").textContent = `${(m.escalation_routing.escalate_metrics.recall * 100).toFixed(1)}%`;
+          document.getElementById("b-lat").textContent = `${m.response_synthesis.average_end_to_end_latency_ms.toFixed(1)} ms`;
+        }
+      } catch (e) {
+        console.warn("Could not load metrics", e);
+      }
+    }
+
+    async function runAnalysis() {
+      const msg = queryInput.value;
+      analyzeBtn.disabled = true;
+      analyzeBtn.textContent = "Analyzing...";
+      try {
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: msg,
+            top_k: Number(topkSelect.value),
+            include_signals: true
+          })
+        });
+        const data = await res.json();
+        renderResult(data);
+      } catch (err) {
+        alert("Failed to analyze message: " + err.message);
+      } finally {
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = "Analyze with Core ML";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderResult(data) {
+      resultSection.classList.add("visible");
+      const banner = document.getElementById("verdict-banner");
+      banner.className = `verdict-banner ${data.decision}`;
+      document.getElementById("verdict-title").textContent =
+        data.decision === "AUTO_HANDLE" ? "AUTO_HANDLE — Safe Automated Resolution" : "ESCALATE — Route to Human Specialist";
+      document.getElementById("verdict-reason").textContent = data.reason;
+      document.getElementById("latency-badge").textContent = `${data.latency_ms} ms`;
+
+      document.getElementById("reply-text").textContent = data.reply;
+      document.getElementById("response-source").textContent = `Source: ${data.response_source || "-"}`;
+      document.getElementById("evidence-ids").textContent =
+        data.evidence_ids?.length ? `Evidence: ${data.evidence_ids.join(", ")}` : "Evidence: None";
+
+      document.getElementById("stat-intent").textContent = data.intent;
+      document.getElementById("stat-conf").textContent = `${(data.intent_confidence * 100).toFixed(1)}%`;
+      const topSim = data.signals?.retrieval_score ?? data.retrieved_cases?.[0]?.similarity_score ?? 0;
+      document.getElementById("stat-sim").textContent = topSim.toFixed(3);
+      document.getElementById("stat-esc").textContent = `${((data.escalation_probability || 0) * 100).toFixed(1)}%`;
+
+      const flagsEl = document.getElementById("risk-flags");
+      const flags = data.signals?.risk_flags || [];
+      flagsEl.innerHTML = flags.length
+        ? flags.map(f => `<span class="flag-chip">${escapeHtml(f)}</span>`).join("")
+        : `<span class="flag-chip none">No Safety Risk Triggers</span>`;
+
+      const barsEl = document.getElementById("intent-bars");
+      barsEl.innerHTML = (data.top_intents || []).map(item => `
+        <div class="bar-row">
+          <div class="bar-header">
+            <span>${escapeHtml(item.intent)}</span>
+            <span>${(item.probability * 100).toFixed(1)}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${Math.max(2, item.probability * 100)}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      const casesEl = document.getElementById("retrieved-cases");
+      casesEl.innerHTML = (data.retrieved_cases || []).map((c, idx) => `
+        <div class="case-card">
+          <div class="case-head">
+            <span>#${idx + 1} • ${escapeHtml(c.conversation_id)} (${escapeHtml(c.intent)})</span>
+            <span>Cosine Sim: ${Number(c.similarity_score).toFixed(4)}</span>
+          </div>
+          <div class="case-prob"><strong>Problem:</strong> ${escapeHtml(c.customer_problem)}</div>
+          <div class="case-resp"><strong>Historical Resolution:</strong> ${escapeHtml(c.brand_response)}</div>
+        </div>
+      `).join("") || `<div style="color: var(--muted); font-size: 0.85rem;">No precedents retrieved.</div>`;
+
+      document.getElementById("raw-json").textContent = JSON.stringify(data, null, 2);
+    }
+
+    document.querySelectorAll(".sample-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        queryInput.value = btn.getAttribute("data-msg");
+        runAnalysis();
+      });
+    });
+
+    analyzeBtn.addEventListener("click", runAnalysis);
+    document.getElementById("copy-reply-btn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("reply-text").textContent || "");
+    });
+    document.getElementById("toggle-json-btn").addEventListener("click", (e) => {
+      const pre = document.getElementById("raw-json");
+      pre.classList.toggle("visible");
+      e.target.textContent = pre.classList.contains("visible") ? "Hide Raw JSON" : "Show Raw JSON";
+    });
+
+    loadHealthAndMetrics();
+  </script>
+</body>
+</html>

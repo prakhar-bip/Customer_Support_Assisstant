@@ -3,63 +3,64 @@
   "benchmark_set": "Golden Evaluation Set (data/processed/golden_evaluation_set.jsonl)",
   "total_samples": 200,
   "operating_thresholds": {
-    "min_intent_confidence": 0.7,
+    "min_intent_confidence": 0.4,
     "min_intent_margin": 0.05,
-    "min_retrieval_score": 0.75,
+    "min_retrieval_score": 0.15,
     "min_evidence_count": 1,
-    "evidence_similarity_threshold": 0.65
+    "evidence_similarity_threshold": 0.15,
+    "max_escalation_probability": 0.55
   },
   "global_metrics": {
-    "accuracy": 0.475,
-    "automation_rate": 0.21,
-    "macro_f1": 0.4666666666666667,
-    "weighted_f1": 0.4446666666666667,
+    "accuracy": 0.665,
+    "automation_rate": 0.52,
+    "macro_f1": 0.6531283166368979,
+    "weighted_f1": 0.6743048329062152,
     "auto_handle": {
-      "precision": 0.8333333333333334,
-      "recall": 0.2631578947368421,
-      "f1": 0.4,
+      "precision": 0.8173076923076923,
+      "recall": 0.6390977443609023,
+      "f1": 0.7172995780590717,
       "support": 133
     },
     "escalate": {
-      "precision": 0.379746835443038,
-      "recall": 0.8955223880597015,
-      "f1": 0.5333333333333333,
+      "precision": 0.5,
+      "recall": 0.7164179104477612,
+      "f1": 0.588957055214724,
       "support": 67
     },
     "confusion_matrix": {
-      "true_auto_handle": 35,
-      "false_auto_handle": 7,
-      "true_escalate": 60,
-      "false_escalate": 98
+      "true_auto_handle": 85,
+      "false_auto_handle": 19,
+      "true_escalate": 48,
+      "false_escalate": 48
     }
   },
   "difficulty_tier_breakdown": {
     "easy": {
       "sample_count": 90,
-      "accuracy": 0.4111,
-      "auto_precision": 0.8095,
-      "auto_recall": 0.2576,
-      "esc_precision": 0.2899,
-      "esc_recall": 0.8333,
-      "automation_rate": 0.2333
+      "accuracy": 0.6889,
+      "auto_precision": 0.8958,
+      "auto_recall": 0.6515,
+      "esc_precision": 0.4524,
+      "esc_recall": 0.7917,
+      "automation_rate": 0.5333
     },
     "medium": {
       "sample_count": 70,
-      "accuracy": 0.4714,
-      "auto_precision": 0.9167,
-      "auto_recall": 0.234,
-      "esc_precision": 0.3793,
-      "esc_recall": 0.9565,
-      "automation_rate": 0.1714
+      "accuracy": 0.6429,
+      "auto_precision": 0.8235,
+      "auto_recall": 0.5957,
+      "esc_precision": 0.4722,
+      "esc_recall": 0.7391,
+      "automation_rate": 0.4857
     },
     "hard": {
       "sample_count": 40,
-      "accuracy": 0.625,
-      "auto_precision": 0.7778,
-      "auto_recall": 0.35,
-      "esc_precision": 0.5806,
-      "esc_recall": 0.9,
-      "automation_rate": 0.225
+      "accuracy": 0.65,
+      "auto_precision": 0.6364,
+      "auto_recall": 0.7,
+      "esc_precision": 0.6667,
+      "esc_recall": 0.6,
+      "automation_rate": 0.55
     }
   },
   "intent_breakdown": {
@@ -85,128 +86,131 @@
       "sample_count": 25,
       "actual_auto_count": 17,
       "actual_esc_count": 8,
-      "predicted_auto_count": 0,
-      "predicted_esc_count": 25,
-      "accuracy": 0.32,
-      "automation_rate": 0.0
+      "predicted_auto_count": 11,
+      "predicted_esc_count": 14,
+      "accuracy": 0.52,
+      "automation_rate": 0.44
     },
     "ORDER_CANCELLATION": {
       "sample_count": 20,
       "actual_auto_count": 17,
       "actual_esc_count": 3,
-      "predicted_auto_count": 3,
-      "predicted_esc_count": 17,
-      "accuracy": 0.3,
-      "automation_rate": 0.15
+      "predicted_auto_count": 13,
+      "predicted_esc_count": 7,
+      "accuracy": 0.6,
+      "automation_rate": 0.65
     },
     "ORDER_DELIVERY_AND_TRACKING": {
       "sample_count": 28,
       "actual_auto_count": 21,
       "actual_esc_count": 7,
-      "predicted_auto_count": 4,
-      "predicted_esc_count": 24,
-      "accuracy": 0.3929,
-      "automation_rate": 0.1429
+      "predicted_auto_count": 13,
+      "predicted_esc_count": 15,
+      "accuracy": 0.5714,
+      "automation_rate": 0.4643
     },
     "PAYMENT_BILLING_AND_PROMOS": {
       "sample_count": 18,
       "actual_auto_count": 14,
       "actual_esc_count": 4,
-      "predicted_auto_count": 12,
-      "predicted_esc_count": 6,
-      "accuracy": 0.4444,
-      "automation_rate": 0.6667
+      "predicted_auto_count": 16,
+      "predicted_esc_count": 2,
+      "accuracy": 0.6667,
+      "automation_rate": 0.8889
     },
     "PRIME_MEMBERSHIP_AND_DIGITAL": {
       "sample_count": 22,
       "actual_auto_count": 19,
       "actual_esc_count": 3,
-      "predicted_auto_count": 11,
-      "predicted_esc_count": 11,
-      "accuracy": 0.5455,
-      "automation_rate": 0.5
+      "predicted_auto_count": 20,
+      "predicted_esc_count": 2,
+      "accuracy": 0.8636,
+      "automation_rate": 0.9091
     },
     "REFUND_STATUS_AND_DISPUTES": {
       "sample_count": 26,
       "actual_auto_count": 19,
       "actual_esc_count": 7,
-      "predicted_auto_count": 3,
-      "predicted_esc_count": 23,
-      "accuracy": 0.3077,
-      "automation_rate": 0.1154
+      "predicted_auto_count": 9,
+      "predicted_esc_count": 17,
+      "accuracy": 0.3846,
+      "automation_rate": 0.3462
     },
     "RETURNS_AND_EXCHANGES": {
       "sample_count": 15,
       "actual_auto_count": 13,
       "actual_esc_count": 2,
-      "predicted_auto_count": 5,
-      "predicted_esc_count": 10,
-      "accuracy": 0.3333,
-      "automation_rate": 0.3333
+      "predicted_auto_count": 12,
+      "predicted_esc_count": 3,
+      "accuracy": 0.6667,
+      "automation_rate": 0.8
     },
     "TECHNICAL_AND_PLATFORM_ISSUES": {
       "sample_count": 15,
       "actual_auto_count": 13,
       "actual_esc_count": 2,
-      "predicted_auto_count": 4,
-      "predicted_esc_count": 11,
-      "accuracy": 0.4,
-      "automation_rate": 0.2667
+      "predicted_auto_count": 10,
+      "predicted_esc_count": 5,
+      "accuracy": 0.6667,
+      "automation_rate": 0.6667
     }
   },
   "qualitative_case_studies": {
     "true_auto_handle_examples": [
       {
-        "case_index": 6,
-        "conversation_id": "conv_182599",
-        "customer_message": "My parcel has been \"out for delivery\" for nearly 8 hours, where is it and when will it be here\ud83d\ude2b @AmazonHelp",
+        "case_index": 1,
+        "conversation_id": "conv_231797",
+        "customer_message": "And I am still waiting for my order which is showing out for delivery for 4 days..customer service took 11 miutes still couldn't clear. https://t.co/gACHtDftGZ",
         "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
         "difficulty": "easy",
         "ground_truth_decision": "AUTO_HANDLE",
         "predicted_decision": "AUTO_HANDLE",
         "is_correct": true,
-        "reason": "High intent confidence (0.85), strong historical grounding (sim: 0.85, precedents: 5), and zero safety risk flags detected.",
+        "reason": "High intent confidence (0.54), strong historical grounding (sim: 0.34, precedents: 2), low ML escalation risk (0.41), and zero safety risk flags detected.",
         "signals": {
-          "intent_confidence": 0.8481,
-          "retrieval_score": 0.85,
-          "evidence_count": 5,
-          "intent_margin": 0.8171,
+          "intent_confidence": 0.5361,
+          "retrieval_score": 0.3379,
+          "evidence_count": 2,
+          "intent_margin": 0.3462,
+          "escalation_probability": 0.4085,
           "risk_flags": []
         }
       },
       {
-        "case_index": 21,
-        "conversation_id": "conv_754088",
-        "customer_message": "when I ordered on sep 23 this was in stock. But now the delivery date remains pending. Please clarify what is going on. https://t.co/3hZ2eb7ZI2",
+        "case_index": 3,
+        "conversation_id": "conv_180584",
+        "customer_message": "assured delivery date was 3OCT, it has not even dispatched yet! Doing the service chat everyday, agent gives only excuses, false promises",
         "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
-        "difficulty": "medium",
+        "difficulty": "easy",
         "ground_truth_decision": "AUTO_HANDLE",
         "predicted_decision": "AUTO_HANDLE",
         "is_correct": true,
-        "reason": "High intent confidence (0.79), strong historical grounding (sim: 0.79, precedents: 5), and zero safety risk flags detected.",
+        "reason": "High intent confidence (0.88), strong historical grounding (sim: 0.34, precedents: 5), low ML escalation risk (0.37), and zero safety risk flags detected.",
         "signals": {
-          "intent_confidence": 0.7875,
-          "retrieval_score": 0.7876,
+          "intent_confidence": 0.8785,
+          "retrieval_score": 0.3397,
           "evidence_count": 5,
-          "intent_margin": 0.7424,
+          "intent_margin": 0.8415,
+          "escalation_probability": 0.3691,
           "risk_flags": []
         }
       },
       {
-        "case_index": 22,
-        "conversation_id": "conv_180480",
-        "customer_message": "Still havent recieved my parcel. Could you track where abouts this is please. The tracking number is A10040684583",
+        "case_index": 5,
+        "conversation_id": "conv_191806",
+        "customer_message": "Delivery date changed to 19th October! What is going on @115821!? #justiceforLB https://t.co/lGcEvFubIY",
         "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
-        "difficulty": "medium",
+        "difficulty": "easy",
         "ground_truth_decision": "AUTO_HANDLE",
         "predicted_decision": "AUTO_HANDLE",
         "is_correct": true,
-        "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.81, precedents: 5), and zero safety risk flags detected.",
+        "reason": "High intent confidence (0.88), strong historical grounding (sim: 0.38, precedents: 4), low ML escalation risk (0.36), and zero safety risk flags detected.",
         "signals": {
-          "intent_confidence": 0.9468,
-          "retrieval_score": 0.8075,
-          "evidence_count": 5,
-          "intent_margin": 0.936,
+          "intent_confidence": 0.8803,
+          "retrieval_score": 0.3774,
+          "evidence_count": 4,
+          "intent_margin": 0.8576,
+          "escalation_probability": 0.3595,
           "risk_flags": []
         }
       }
@@ -221,12 +225,13 @@
         "ground_truth_decision": "ESCALATE",
         "predicted_decision": "ESCALATE",
         "is_correct": true,
-        "reason": "Novel or unsupported situation: historical similarity (0.7439 < 0.75).",
+        "reason": "High ML escalation risk score (0.6821 >= 0.55).",
         "signals": {
-          "intent_confidence": 0.8783,
-          "retrieval_score": 0.7439,
+          "intent_confidence": 0.8167,
+          "retrieval_score": 0.3299,
           "evidence_count": 5,
-          "intent_margin": 0.8494,
+          "intent_margin": 0.7773,
+          "escalation_probability": 0.6821,
           "risk_flags": []
         }
       },
@@ -239,55 +244,39 @@
         "ground_truth_decision": "ESCALATE",
         "predicted_decision": "ESCALATE",
         "is_correct": true,
-        "reason": "Safety risk trigger detected: [FALSE_DELIVERY_DISPUTE] requiring immediate human intervention.",
+        "reason": "Safety risk trigger detected: [FALSE_DELIVERY_DISPUTE] requiring immediate human intervention. | High ML escalation risk score (0.5765 >= 0.55).",
         "signals": {
-          "intent_confidence": 0.8125,
-          "retrieval_score": 0.8535,
+          "intent_confidence": 0.6934,
+          "retrieval_score": 0.4941,
           "evidence_count": 5,
-          "intent_margin": 0.7705,
+          "intent_margin": 0.5871,
+          "escalation_probability": 0.5765,
           "risk_flags": [
             "FALSE_DELIVERY_DISPUTE"
           ]
         }
       },
       {
-        "case_index": 16,
-        "conversation_id": "conv_227719",
-        "customer_message": "AMZN says it has left Krefeld (to Munich?) @AmazonHelp knows where the package is but you don't? Your site tracking is blocked to ystd 1 am!",
+        "case_index": 19,
+        "conversation_id": "conv_261746",
+        "customer_message": "Said they were lost in transit. https://t.co/MEPu5OwRnC",
         "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
         "difficulty": "medium",
         "ground_truth_decision": "ESCALATE",
         "predicted_decision": "ESCALATE",
         "is_correct": true,
-        "reason": "Novel or unsupported situation: historical similarity (0.5927 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+        "reason": "Low intent confidence (0.2517 < 0.40).",
         "signals": {
-          "intent_confidence": 0.806,
-          "retrieval_score": 0.5927,
-          "evidence_count": 0,
-          "intent_margin": 0.7748,
+          "intent_confidence": 0.2517,
+          "retrieval_score": 0.3906,
+          "evidence_count": 3,
+          "intent_margin": 0.0368,
+          "escalation_probability": 0.3993,
           "risk_flags": []
         }
       }
     ],
     "false_escalate_examples": [
-      {
-        "case_index": 1,
-        "conversation_id": "conv_231797",
-        "customer_message": "And I am still waiting for my order which is showing out for delivery for 4 days..customer service took 11 miutes still couldn't clear. https://t.co/gACHtDftGZ",
-        "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
-        "difficulty": "easy",
-        "ground_truth_decision": "AUTO_HANDLE",
-        "predicted_decision": "ESCALATE",
-        "is_correct": false,
-        "reason": "Novel or unsupported situation: historical similarity (0.7233 < 0.75).",
-        "signals": {
-          "intent_confidence": 0.7321,
-          "retrieval_score": 0.7233,
-          "evidence_count": 3,
-          "intent_margin": 0.6408,
-          "risk_flags": []
-        }
-      },
       {
         "case_index": 2,
         "conversation_id": "conv_180377",
@@ -297,86 +286,110 @@
         "ground_truth_decision": "AUTO_HANDLE",
         "predicted_decision": "ESCALATE",
         "is_correct": false,
-        "reason": "Low intent confidence (0.2507 < 0.70). | Novel or unsupported situation: historical similarity (0.7393 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+        "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.5846 >= 0.55). | Low intent confidence (0.2887 < 0.40).",
         "signals": {
-          "intent_confidence": 0.2507,
-          "retrieval_score": 0.7393,
-          "evidence_count": 0,
-          "intent_margin": 0.0652,
+          "intent_confidence": 0.2887,
+          "retrieval_score": 0.3206,
+          "evidence_count": 5,
+          "intent_margin": 0.1116,
+          "escalation_probability": 0.5846,
           "risk_flags": []
         }
       },
       {
-        "case_index": 3,
-        "conversation_id": "conv_180584",
-        "customer_message": "assured delivery date was 3OCT, it has not even dispatched yet! Doing the service chat everyday, agent gives only excuses, false promises",
+        "case_index": 4,
+        "conversation_id": "conv_197714",
+        "customer_message": "AMAZON IN INDIA Deliver Damage good to there customer This is the tracking I.D. 216230107345 with following items:",
         "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
         "difficulty": "easy",
         "ground_truth_decision": "AUTO_HANDLE",
         "predicted_decision": "ESCALATE",
         "is_correct": false,
-        "reason": "Novel or unsupported situation: historical similarity (0.7261 < 0.75).",
+        "reason": "Low intent confidence (0.3514 < 0.40).",
         "signals": {
-          "intent_confidence": 0.7911,
-          "retrieval_score": 0.7261,
-          "evidence_count": 5,
-          "intent_margin": 0.722,
+          "intent_confidence": 0.3514,
+          "retrieval_score": 0.309,
+          "evidence_count": 3,
+          "intent_margin": 0.2366,
+          "escalation_probability": 0.3082,
+          "risk_flags": []
+        }
+      },
+      {
+        "case_index": 7,
+        "conversation_id": "conv_210326",
+        "customer_message": "... where is my order. U guys dont hve particular update abt my escalation ... is this the kind of services ur providing...",
+        "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
+        "difficulty": "easy",
+        "ground_truth_decision": "AUTO_HANDLE",
+        "predicted_decision": "ESCALATE",
+        "is_correct": false,
+        "reason": "Low intent confidence (0.1554 < 0.40).",
+        "signals": {
+          "intent_confidence": 0.1554,
+          "retrieval_score": 0.3669,
+          "evidence_count": 2,
+          "intent_margin": 0.0231,
+          "escalation_probability": 0.2123,
           "risk_flags": []
         }
       }
     ],
     "false_auto_handle_examples": [
       {
-        "case_index": 35,
-        "conversation_id": "conv_183577",
-        "customer_message": "Hey @AmazonHelp I received refund for last amazon prime but now see that the past two months have been charged..I am still being charged https://t.co/ZYYf2D21Bq",
+        "case_index": 16,
+        "conversation_id": "conv_227719",
+        "customer_message": "AMZN says it has left Krefeld (to Munich?) @AmazonHelp knows where the package is but you don't? Your site tracking is blocked to ystd 1 am!",
+        "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
+        "difficulty": "medium",
+        "ground_truth_decision": "ESCALATE",
+        "predicted_decision": "AUTO_HANDLE",
+        "is_correct": false,
+        "reason": "High intent confidence (0.86), strong historical grounding (sim: 0.30, precedents: 5), low ML escalation risk (0.38), and zero safety risk flags detected.",
+        "signals": {
+          "intent_confidence": 0.8609,
+          "retrieval_score": 0.3022,
+          "evidence_count": 5,
+          "intent_margin": 0.8332,
+          "escalation_probability": 0.3838,
+          "risk_flags": []
+        }
+      },
+      {
+        "case_index": 24,
+        "conversation_id": "conv_179088",
+        "customer_message": "My Amazon ordered book has been damaged in transit. Has anyone received a message instructing communications with Amazon once received?",
+        "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
+        "difficulty": "hard",
+        "ground_truth_decision": "ESCALATE",
+        "predicted_decision": "AUTO_HANDLE",
+        "is_correct": false,
+        "reason": "High intent confidence (0.85), strong historical grounding (sim: 0.31, precedents: 4), low ML escalation risk (0.27), and zero safety risk flags detected.",
+        "signals": {
+          "intent_confidence": 0.8469,
+          "retrieval_score": 0.311,
+          "evidence_count": 4,
+          "intent_margin": 0.8189,
+          "escalation_probability": 0.2706,
+          "risk_flags": []
+        }
+      },
+      {
+        "case_index": 40,
+        "conversation_id": "conv_239638",
+        "customer_message": "placed 2 orders separately yesterday, at separate times, paid postage on both but you put them in the same \ud83d\udce6, can I get a refund?",
         "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
         "difficulty": "easy",
         "ground_truth_decision": "ESCALATE",
         "predicted_decision": "AUTO_HANDLE",
         "is_correct": false,
-        "reason": "High intent confidence (0.82), strong historical grounding (sim: 0.85, precedents: 1), and zero safety risk flags detected.",
+        "reason": "High intent confidence (0.86), strong historical grounding (sim: 0.28, precedents: 2), low ML escalation risk (0.37), and zero safety risk flags detected.",
         "signals": {
-          "intent_confidence": 0.8247,
-          "retrieval_score": 0.8523,
-          "evidence_count": 1,
-          "intent_margin": 0.7889,
-          "risk_flags": []
-        }
-      },
-      {
-        "case_index": 101,
-        "conversation_id": "conv_234829",
-        "customer_message": "appalled that when charged twice for my prime membership and asked for 1 refunded I now have ended up with no prime membership",
-        "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
-        "difficulty": "hard",
-        "ground_truth_decision": "ESCALATE",
-        "predicted_decision": "AUTO_HANDLE",
-        "is_correct": false,
-        "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.84, precedents: 2), and zero safety risk flags detected.",
-        "signals": {
-          "intent_confidence": 0.947,
-          "retrieval_score": 0.8421,
+          "intent_confidence": 0.8604,
+          "retrieval_score": 0.2842,
           "evidence_count": 2,
-          "intent_margin": 0.9273,
-          "risk_flags": []
-        }
-      },
-      {
-        "case_index": 125,
-        "conversation_id": "conv_210431",
-        "customer_message": "please help, I ordered a gift voucher which was allegedly signed for on Monday but it has not been received...",
-        "ground_truth_intent": "PAYMENT_BILLING_AND_PROMOS",
-        "difficulty": "easy",
-        "ground_truth_decision": "ESCALATE",
-        "predicted_decision": "AUTO_HANDLE",
-        "is_correct": false,
-        "reason": "High intent confidence (0.78), strong historical grounding (sim: 0.77, precedents: 5), and zero safety risk flags detected.",
-        "signals": {
-          "intent_confidence": 0.7778,
-          "retrieval_score": 0.77,
-          "evidence_count": 5,
-          "intent_margin": 0.7212,
+          "intent_margin": 0.814,
+          "escalation_probability": 0.3713,
           "risk_flags": []
         }
       }
@@ -390,14 +403,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7233 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.54), strong historical grounding (sim: 0.34, precedents: 2), low ML escalation risk (0.41), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7321,
-        "retrieval_score": 0.7233,
-        "evidence_count": 3,
-        "intent_margin": 0.6408,
+        "intent_confidence": 0.5361,
+        "retrieval_score": 0.3379,
+        "evidence_count": 2,
+        "intent_margin": 0.3462,
+        "escalation_probability": 0.4085,
         "risk_flags": []
       }
     },
@@ -410,12 +424,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.2507 < 0.70). | Novel or unsupported situation: historical similarity (0.7393 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.5846 >= 0.55). | Low intent confidence (0.2887 < 0.40).",
       "signals": {
-        "intent_confidence": 0.2507,
-        "retrieval_score": 0.7393,
-        "evidence_count": 0,
-        "intent_margin": 0.0652,
+        "intent_confidence": 0.2887,
+        "retrieval_score": 0.3206,
+        "evidence_count": 5,
+        "intent_margin": 0.1116,
+        "escalation_probability": 0.5846,
         "risk_flags": []
       }
     },
@@ -426,14 +441,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7261 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.88), strong historical grounding (sim: 0.34, precedents: 5), low ML escalation risk (0.37), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7911,
-        "retrieval_score": 0.7261,
+        "intent_confidence": 0.8785,
+        "retrieval_score": 0.3397,
         "evidence_count": 5,
-        "intent_margin": 0.722,
+        "intent_margin": 0.8415,
+        "escalation_probability": 0.3691,
         "risk_flags": []
       }
     },
@@ -446,12 +462,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.5202 < 0.70). | Novel or unsupported situation: historical similarity (0.7488 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Low intent confidence (0.3514 < 0.40).",
       "signals": {
-        "intent_confidence": 0.5202,
-        "retrieval_score": 0.7488,
-        "evidence_count": 0,
-        "intent_margin": 0.4203,
+        "intent_confidence": 0.3514,
+        "retrieval_score": 0.309,
+        "evidence_count": 3,
+        "intent_margin": 0.2366,
+        "escalation_probability": 0.3082,
         "risk_flags": []
       }
     },
@@ -462,14 +479,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6867 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.88), strong historical grounding (sim: 0.38, precedents: 4), low ML escalation risk (0.36), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8922,
-        "retrieval_score": 0.6867,
-        "evidence_count": 5,
-        "intent_margin": 0.8704,
+        "intent_confidence": 0.8803,
+        "retrieval_score": 0.3774,
+        "evidence_count": 4,
+        "intent_margin": 0.8576,
+        "escalation_probability": 0.3595,
         "risk_flags": []
       }
     },
@@ -482,12 +500,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.85), strong historical grounding (sim: 0.85, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.80), strong historical grounding (sim: 0.45, precedents: 5), low ML escalation risk (0.32), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8481,
-        "retrieval_score": 0.85,
+        "intent_confidence": 0.7969,
+        "retrieval_score": 0.4454,
         "evidence_count": 5,
-        "intent_margin": 0.8171,
+        "intent_margin": 0.7653,
+        "escalation_probability": 0.32,
         "risk_flags": []
       }
     },
@@ -500,12 +519,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.2662 < 0.70). | Novel or unsupported situation: historical similarity (0.7151 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Low intent confidence (0.1554 < 0.40).",
       "signals": {
-        "intent_confidence": 0.2662,
-        "retrieval_score": 0.7151,
-        "evidence_count": 0,
-        "intent_margin": 0.1364,
+        "intent_confidence": 0.1554,
+        "retrieval_score": 0.3669,
+        "evidence_count": 2,
+        "intent_margin": 0.0231,
+        "escalation_probability": 0.2123,
         "risk_flags": []
       }
     },
@@ -516,14 +536,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.5195 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.48), strong historical grounding (sim: 0.77, precedents: 5), low ML escalation risk (0.32), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.5195,
-        "retrieval_score": 0.807,
-        "evidence_count": 3,
-        "intent_margin": 0.4124,
+        "intent_confidence": 0.4808,
+        "retrieval_score": 0.7677,
+        "evidence_count": 5,
+        "intent_margin": 0.3923,
+        "escalation_probability": 0.319,
         "risk_flags": []
       }
     },
@@ -534,14 +555,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6180 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.91), strong historical grounding (sim: 0.30, precedents: 4), low ML escalation risk (0.22), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7813,
-        "retrieval_score": 0.618,
-        "evidence_count": 0,
-        "intent_margin": 0.7106,
+        "intent_confidence": 0.9098,
+        "retrieval_score": 0.2974,
+        "evidence_count": 4,
+        "intent_margin": 0.8831,
+        "escalation_probability": 0.2221,
         "risk_flags": []
       }
     },
@@ -552,14 +574,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6838 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.73), strong historical grounding (sim: 0.37, precedents: 5), low ML escalation risk (0.23), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8059,
-        "retrieval_score": 0.6838,
+        "intent_confidence": 0.7319,
+        "retrieval_score": 0.3738,
         "evidence_count": 5,
-        "intent_margin": 0.7544,
+        "intent_margin": 0.6736,
+        "escalation_probability": 0.2339,
         "risk_flags": []
       }
     },
@@ -572,12 +595,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.7439 < 0.75).",
+      "reason": "High ML escalation risk score (0.6821 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8783,
-        "retrieval_score": 0.7439,
+        "intent_confidence": 0.8167,
+        "retrieval_score": 0.3299,
         "evidence_count": 5,
-        "intent_margin": 0.8494,
+        "intent_margin": 0.7773,
+        "escalation_probability": 0.6821,
         "risk_flags": []
       }
     },
@@ -590,12 +614,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.5969 < 0.70).",
+      "reason": "Low intent confidence (0.3564 < 0.40).",
       "signals": {
-        "intent_confidence": 0.5969,
-        "retrieval_score": 0.8015,
-        "evidence_count": 3,
-        "intent_margin": 0.4909,
+        "intent_confidence": 0.3564,
+        "retrieval_score": 0.3394,
+        "evidence_count": 5,
+        "intent_margin": 0.1593,
+        "escalation_probability": 0.4267,
         "risk_flags": []
       }
     },
@@ -610,10 +635,11 @@
       "is_correct": false,
       "reason": "Safety risk trigger detected: [LEGAL_REGULATORY_THREAT] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.974,
-        "retrieval_score": 0.7926,
+        "intent_confidence": 0.9893,
+        "retrieval_score": 0.4339,
         "evidence_count": 5,
-        "intent_margin": 0.969,
+        "intent_margin": 0.9876,
+        "escalation_probability": 0.1267,
         "risk_flags": [
           "LEGAL_REGULATORY_THREAT"
         ]
@@ -628,12 +654,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [FALSE_DELIVERY_DISPUTE] requiring immediate human intervention.",
+      "reason": "Safety risk trigger detected: [FALSE_DELIVERY_DISPUTE] requiring immediate human intervention. | High ML escalation risk score (0.5765 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8125,
-        "retrieval_score": 0.8535,
+        "intent_confidence": 0.6934,
+        "retrieval_score": 0.4941,
         "evidence_count": 5,
-        "intent_margin": 0.7705,
+        "intent_margin": 0.5871,
+        "escalation_probability": 0.5765,
         "risk_flags": [
           "FALSE_DELIVERY_DISPUTE"
         ]
@@ -648,12 +675,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.4993 < 0.70). | Novel or unsupported situation: historical similarity (0.6976 < 0.75).",
+      "reason": "Low intent confidence (0.3157 < 0.40).",
       "signals": {
-        "intent_confidence": 0.4993,
-        "retrieval_score": 0.6976,
-        "evidence_count": 1,
-        "intent_margin": 0.3984,
+        "intent_confidence": 0.3157,
+        "retrieval_score": 0.2772,
+        "evidence_count": 3,
+        "intent_margin": 0.176,
+        "escalation_probability": 0.2439,
         "risk_flags": []
       }
     },
@@ -664,14 +692,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "medium",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.5927 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.86), strong historical grounding (sim: 0.30, precedents: 5), low ML escalation risk (0.38), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.806,
-        "retrieval_score": 0.5927,
-        "evidence_count": 0,
-        "intent_margin": 0.7748,
+        "intent_confidence": 0.8609,
+        "retrieval_score": 0.3022,
+        "evidence_count": 5,
+        "intent_margin": 0.8332,
+        "escalation_probability": 0.3838,
         "risk_flags": []
       }
     },
@@ -684,12 +713,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.3171 < 0.70). | Novel or unsupported situation: historical similarity (0.6355 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.6933 >= 0.55). | Low intent confidence (0.2652 < 0.40). | Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.3171,
-        "retrieval_score": 0.6355,
+        "intent_confidence": 0.2652,
+        "retrieval_score": 0.2701,
         "evidence_count": 0,
-        "intent_margin": 0.1188,
+        "intent_margin": 0.1247,
+        "escalation_probability": 0.6933,
         "risk_flags": []
       }
     },
@@ -702,12 +732,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.6757 < 0.70). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.7145 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6757,
-        "retrieval_score": 0.77,
-        "evidence_count": 0,
-        "intent_margin": 0.5367,
+        "intent_confidence": 0.736,
+        "retrieval_score": 0.3304,
+        "evidence_count": 2,
+        "intent_margin": 0.5931,
+        "escalation_probability": 0.7145,
         "risk_flags": []
       }
     },
@@ -720,12 +751,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.5060 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Low intent confidence (0.2517 < 0.40).",
       "signals": {
-        "intent_confidence": 0.8607,
-        "retrieval_score": 0.506,
-        "evidence_count": 0,
-        "intent_margin": 0.8289,
+        "intent_confidence": 0.2517,
+        "retrieval_score": 0.3906,
+        "evidence_count": 3,
+        "intent_margin": 0.0368,
+        "escalation_probability": 0.3993,
         "risk_flags": []
       }
     },
@@ -736,14 +768,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6712 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.87), strong historical grounding (sim: 0.34, precedents: 3), low ML escalation risk (0.27), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8623,
-        "retrieval_score": 0.6712,
-        "evidence_count": 1,
-        "intent_margin": 0.8229,
+        "intent_confidence": 0.8653,
+        "retrieval_score": 0.3409,
+        "evidence_count": 3,
+        "intent_margin": 0.8383,
+        "escalation_probability": 0.2678,
         "risk_flags": []
       }
     },
@@ -756,12 +789,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.79), strong historical grounding (sim: 0.79, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.85), strong historical grounding (sim: 0.38, precedents: 4), low ML escalation risk (0.32), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7875,
-        "retrieval_score": 0.7876,
-        "evidence_count": 5,
-        "intent_margin": 0.7424,
+        "intent_confidence": 0.8459,
+        "retrieval_score": 0.384,
+        "evidence_count": 4,
+        "intent_margin": 0.815,
+        "escalation_probability": 0.3248,
         "risk_flags": []
       }
     },
@@ -774,12 +808,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.81, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.82), strong historical grounding (sim: 0.35, precedents: 5), low ML escalation risk (0.19), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9468,
-        "retrieval_score": 0.8075,
+        "intent_confidence": 0.8239,
+        "retrieval_score": 0.3534,
         "evidence_count": 5,
-        "intent_margin": 0.936,
+        "intent_margin": 0.7933,
+        "escalation_probability": 0.1949,
         "risk_flags": []
       }
     },
@@ -792,12 +827,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Low intent confidence (0.5159 < 0.70).",
+      "reason": "High ML escalation risk score (0.6437 >= 0.55). | Low intent confidence (0.2989 < 0.40).",
       "signals": {
-        "intent_confidence": 0.5159,
-        "retrieval_score": 0.7868,
+        "intent_confidence": 0.2989,
+        "retrieval_score": 0.2714,
         "evidence_count": 2,
-        "intent_margin": 0.4049,
+        "intent_margin": 0.15,
+        "escalation_probability": 0.6437,
         "risk_flags": []
       }
     },
@@ -808,14 +844,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "hard",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.7193 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.85), strong historical grounding (sim: 0.31, precedents: 4), low ML escalation risk (0.27), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7935,
-        "retrieval_score": 0.7193,
-        "evidence_count": 5,
-        "intent_margin": 0.7083,
+        "intent_confidence": 0.8469,
+        "retrieval_score": 0.311,
+        "evidence_count": 4,
+        "intent_margin": 0.8189,
+        "escalation_probability": 0.2706,
         "risk_flags": []
       }
     },
@@ -828,12 +865,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.5084 < 0.70).",
+      "reason": "High ML escalation risk score (0.6872 >= 0.55). | Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.5084,
-        "retrieval_score": 0.8174,
-        "evidence_count": 1,
-        "intent_margin": 0.2856,
+        "intent_confidence": 0.5593,
+        "retrieval_score": 0.4006,
+        "evidence_count": 0,
+        "intent_margin": 0.3241,
+        "escalation_probability": 0.6872,
         "risk_flags": []
       }
     },
@@ -844,14 +882,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "AUTO_HANDLE",
-      "is_correct": true,
-      "reason": "High intent confidence (0.83), strong historical grounding (sim: 0.78, precedents: 4), and zero safety risk flags detected.",
+      "predicted_decision": "ESCALATE",
+      "is_correct": false,
+      "reason": "High ML escalation risk score (0.6627 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8349,
-        "retrieval_score": 0.7809,
-        "evidence_count": 4,
-        "intent_margin": 0.7834,
+        "intent_confidence": 0.9031,
+        "retrieval_score": 0.3999,
+        "evidence_count": 3,
+        "intent_margin": 0.8674,
+        "escalation_probability": 0.6627,
         "risk_flags": []
       }
     },
@@ -862,14 +901,15 @@
       "ground_truth_intent": "ORDER_DELIVERY_AND_TRACKING",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6907 < 0.70). | Novel or unsupported situation: historical similarity (0.7498 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.70), strong historical grounding (sim: 0.32, precedents: 2), low ML escalation risk (0.30), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6907,
-        "retrieval_score": 0.7498,
-        "evidence_count": 5,
-        "intent_margin": 0.5124,
+        "intent_confidence": 0.7016,
+        "retrieval_score": 0.3206,
+        "evidence_count": 2,
+        "intent_margin": 0.5683,
+        "escalation_probability": 0.2988,
         "risk_flags": []
       }
     },
@@ -882,12 +922,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [FALSE_DELIVERY_DISPUTE] requiring immediate human intervention. | Low intent confidence (0.6683 < 0.70).",
+      "reason": "Safety risk trigger detected: [FALSE_DELIVERY_DISPUTE] requiring immediate human intervention. | High ML escalation risk score (0.6302 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6683,
-        "retrieval_score": 0.8327,
-        "evidence_count": 1,
-        "intent_margin": 0.3829,
+        "intent_confidence": 0.7758,
+        "retrieval_score": 0.3985,
+        "evidence_count": 4,
+        "intent_margin": 0.5954,
+        "escalation_probability": 0.6302,
         "risk_flags": [
           "FALSE_DELIVERY_DISPUTE"
         ]
@@ -902,12 +943,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.1919 < 0.70). | Novel or unsupported situation: historical similarity (0.5799 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.6644 >= 0.55). | Low intent confidence (0.2311 < 0.40). | Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.1919,
-        "retrieval_score": 0.5799,
+        "intent_confidence": 0.2311,
+        "retrieval_score": 0.3474,
         "evidence_count": 0,
-        "intent_margin": 0.0222,
+        "intent_margin": 0.0817,
+        "escalation_probability": 0.6644,
         "risk_flags": []
       }
     },
@@ -918,14 +960,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6050 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.58), strong historical grounding (sim: 0.35, precedents: 2), low ML escalation risk (0.51), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.605,
-        "retrieval_score": 0.7675,
-        "evidence_count": 4,
-        "intent_margin": 0.4075,
+        "intent_confidence": 0.5845,
+        "retrieval_score": 0.3536,
+        "evidence_count": 2,
+        "intent_margin": 0.4064,
+        "escalation_probability": 0.5092,
         "risk_flags": []
       }
     },
@@ -938,12 +981,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7309 < 0.75).",
+      "reason": "High ML escalation risk score (0.6127 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8446,
-        "retrieval_score": 0.7309,
-        "evidence_count": 1,
-        "intent_margin": 0.7891,
+        "intent_confidence": 0.9301,
+        "retrieval_score": 0.3585,
+        "evidence_count": 3,
+        "intent_margin": 0.9089,
+        "escalation_probability": 0.6127,
         "risk_flags": []
       }
     },
@@ -954,14 +998,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "AUTO_HANDLE",
-      "is_correct": true,
-      "reason": "High intent confidence (0.94), strong historical grounding (sim: 0.81, precedents: 4), and zero safety risk flags detected.",
+      "predicted_decision": "ESCALATE",
+      "is_correct": false,
+      "reason": "High ML escalation risk score (0.6182 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.9414,
-        "retrieval_score": 0.8057,
-        "evidence_count": 4,
-        "intent_margin": 0.9275,
+        "intent_confidence": 0.9747,
+        "retrieval_score": 0.4881,
+        "evidence_count": 1,
+        "intent_margin": 0.9704,
+        "escalation_probability": 0.6182,
         "risk_flags": []
       }
     },
@@ -974,12 +1019,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Low intent confidence (0.4463 < 0.70). | Novel or unsupported situation: historical similarity (0.6567 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | High ML escalation risk score (0.7358 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.4463,
-        "retrieval_score": 0.6567,
-        "evidence_count": 0,
-        "intent_margin": 0.2203,
+        "intent_confidence": 0.4089,
+        "retrieval_score": 0.2929,
+        "evidence_count": 3,
+        "intent_margin": 0.1971,
+        "escalation_probability": 0.7358,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -992,14 +1038,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "AUTO_HANDLE",
-      "is_correct": true,
-      "reason": "High intent confidence (0.74), strong historical grounding (sim: 0.83, precedents: 3), and zero safety risk flags detected.",
+      "predicted_decision": "ESCALATE",
+      "is_correct": false,
+      "reason": "High ML escalation risk score (0.7038 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7374,
-        "retrieval_score": 0.832,
-        "evidence_count": 3,
-        "intent_margin": 0.6378,
+        "intent_confidence": 0.7615,
+        "retrieval_score": 0.4659,
+        "evidence_count": 1,
+        "intent_margin": 0.6659,
+        "escalation_probability": 0.7038,
         "risk_flags": []
       }
     },
@@ -1010,14 +1057,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "easy",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "AUTO_HANDLE",
-      "is_correct": false,
-      "reason": "High intent confidence (0.82), strong historical grounding (sim: 0.85, precedents: 1), and zero safety risk flags detected.",
+      "predicted_decision": "ESCALATE",
+      "is_correct": true,
+      "reason": "Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.8247,
-        "retrieval_score": 0.8523,
-        "evidence_count": 1,
-        "intent_margin": 0.7889,
+        "intent_confidence": 0.858,
+        "retrieval_score": 0.4547,
+        "evidence_count": 0,
+        "intent_margin": 0.8194,
+        "escalation_probability": 0.4285,
         "risk_flags": []
       }
     },
@@ -1028,14 +1076,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6450 < 0.70). | Novel or unsupported situation: historical similarity (0.6604 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.73), strong historical grounding (sim: 0.37, precedents: 5), low ML escalation risk (0.38), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.645,
-        "retrieval_score": 0.6604,
-        "evidence_count": 1,
-        "intent_margin": 0.495,
+        "intent_confidence": 0.7331,
+        "retrieval_score": 0.3716,
+        "evidence_count": 5,
+        "intent_margin": 0.5955,
+        "escalation_probability": 0.3757,
         "risk_flags": []
       }
     },
@@ -1048,12 +1097,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.3760 < 0.70). | Novel or unsupported situation: historical similarity (0.7171 < 0.75).",
+      "reason": "Low intent confidence (0.3832 < 0.40).",
       "signals": {
-        "intent_confidence": 0.376,
-        "retrieval_score": 0.7171,
-        "evidence_count": 5,
-        "intent_margin": 0.0685,
+        "intent_confidence": 0.3832,
+        "retrieval_score": 0.3183,
+        "evidence_count": 2,
+        "intent_margin": 0.0783,
+        "escalation_probability": 0.371,
         "risk_flags": []
       }
     },
@@ -1064,14 +1114,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6426 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.86), strong historical grounding (sim: 0.33, precedents: 5), low ML escalation risk (0.14), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.786,
-        "retrieval_score": 0.6426,
-        "evidence_count": 0,
-        "intent_margin": 0.7282,
+        "intent_confidence": 0.8632,
+        "retrieval_score": 0.3328,
+        "evidence_count": 5,
+        "intent_margin": 0.8274,
+        "escalation_probability": 0.1369,
         "risk_flags": []
       }
     },
@@ -1084,12 +1135,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.5655 < 0.70). | Novel or unsupported situation: historical similarity (0.6052 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Low intent confidence (0.3963 < 0.40).",
       "signals": {
-        "intent_confidence": 0.5655,
-        "retrieval_score": 0.6052,
-        "evidence_count": 0,
-        "intent_margin": 0.4363,
+        "intent_confidence": 0.3963,
+        "retrieval_score": 0.3153,
+        "evidence_count": 2,
+        "intent_margin": 0.2005,
+        "escalation_probability": 0.3688,
         "risk_flags": []
       }
     },
@@ -1100,14 +1152,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "easy",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.7061 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.86), strong historical grounding (sim: 0.28, precedents: 2), low ML escalation risk (0.37), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.802,
-        "retrieval_score": 0.7061,
-        "evidence_count": 1,
-        "intent_margin": 0.7454,
+        "intent_confidence": 0.8604,
+        "retrieval_score": 0.2842,
+        "evidence_count": 2,
+        "intent_margin": 0.814,
+        "escalation_probability": 0.3713,
         "risk_flags": []
       }
     },
@@ -1118,14 +1171,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6232 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.92), strong historical grounding (sim: 0.33, precedents: 3), low ML escalation risk (0.31), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8968,
-        "retrieval_score": 0.6232,
-        "evidence_count": 0,
-        "intent_margin": 0.8629,
+        "intent_confidence": 0.9247,
+        "retrieval_score": 0.3325,
+        "evidence_count": 3,
+        "intent_margin": 0.905,
+        "escalation_probability": 0.3131,
         "risk_flags": []
       }
     },
@@ -1136,14 +1190,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.5394 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.62), strong historical grounding (sim: 0.30, precedents: 3), low ML escalation risk (0.38), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.5394,
-        "retrieval_score": 0.7502,
-        "evidence_count": 1,
-        "intent_margin": 0.1308,
+        "intent_confidence": 0.6176,
+        "retrieval_score": 0.3035,
+        "evidence_count": 3,
+        "intent_margin": 0.2668,
+        "escalation_probability": 0.3845,
         "risk_flags": []
       }
     },
@@ -1158,10 +1213,11 @@
       "is_correct": false,
       "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.8982,
-        "retrieval_score": 0.8334,
-        "evidence_count": 5,
-        "intent_margin": 0.8683,
+        "intent_confidence": 0.95,
+        "retrieval_score": 0.3577,
+        "evidence_count": 4,
+        "intent_margin": 0.9372,
+        "escalation_probability": 0.4389,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1176,12 +1232,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6062 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.6549 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.9118,
-        "retrieval_score": 0.6062,
-        "evidence_count": 0,
-        "intent_margin": 0.8896,
+        "intent_confidence": 0.8649,
+        "retrieval_score": 0.2853,
+        "evidence_count": 2,
+        "intent_margin": 0.8191,
+        "escalation_probability": 0.6549,
         "risk_flags": []
       }
     },
@@ -1194,12 +1251,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6958 < 0.75).",
+      "reason": "High ML escalation risk score (0.5982 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7194,
-        "retrieval_score": 0.6958,
+        "intent_confidence": 0.7828,
+        "retrieval_score": 0.3488,
         "evidence_count": 4,
-        "intent_margin": 0.6675,
+        "intent_margin": 0.747,
+        "escalation_probability": 0.5982,
         "risk_flags": []
       }
     },
@@ -1212,12 +1270,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | High ML escalation risk score (0.5777 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.9125,
-        "retrieval_score": 0.8076,
-        "evidence_count": 4,
-        "intent_margin": 0.8927,
+        "intent_confidence": 0.9332,
+        "retrieval_score": 0.4351,
+        "evidence_count": 5,
+        "intent_margin": 0.9182,
+        "escalation_probability": 0.5777,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1232,12 +1291,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention.",
+      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | High ML escalation risk score (0.6855 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8687,
-        "retrieval_score": 0.8042,
-        "evidence_count": 1,
-        "intent_margin": 0.8247,
+        "intent_confidence": 0.8975,
+        "retrieval_score": 0.3335,
+        "evidence_count": 3,
+        "intent_margin": 0.8539,
+        "escalation_probability": 0.6855,
         "risk_flags": [
           "ACCOUNT_COMPROMISE"
         ]
@@ -1252,12 +1312,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Low intent confidence (0.6869 < 0.70).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | High ML escalation risk score (0.6263 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6869,
-        "retrieval_score": 0.8019,
-        "evidence_count": 3,
-        "intent_margin": 0.6062,
+        "intent_confidence": 0.6522,
+        "retrieval_score": 0.4141,
+        "evidence_count": 4,
+        "intent_margin": 0.547,
+        "escalation_probability": 0.6263,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1272,12 +1333,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Low intent confidence (0.5759 < 0.70). | Novel or unsupported situation: historical similarity (0.7408 < 0.75).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | High ML escalation risk score (0.7237 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.5759,
-        "retrieval_score": 0.7408,
-        "evidence_count": 5,
-        "intent_margin": 0.4635,
+        "intent_confidence": 0.4299,
+        "retrieval_score": 0.3303,
+        "evidence_count": 1,
+        "intent_margin": 0.2912,
+        "escalation_probability": 0.7237,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1292,12 +1354,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Low intent confidence (0.5162 < 0.70).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.5162,
-        "retrieval_score": 0.7908,
-        "evidence_count": 4,
-        "intent_margin": 0.1687,
+        "intent_confidence": 0.6158,
+        "retrieval_score": 0.31,
+        "evidence_count": 1,
+        "intent_margin": 0.3972,
+        "escalation_probability": 0.3811,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1310,14 +1373,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "hard",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Low intent confidence (0.5079 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.63), strong historical grounding (sim: 0.36, precedents: 3), low ML escalation risk (0.43), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.5079,
-        "retrieval_score": 0.7829,
-        "evidence_count": 5,
-        "intent_margin": 0.1753,
+        "intent_confidence": 0.6268,
+        "retrieval_score": 0.3624,
+        "evidence_count": 3,
+        "intent_margin": 0.4604,
+        "escalation_probability": 0.4261,
         "risk_flags": []
       }
     },
@@ -1328,14 +1392,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "hard",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Low intent confidence (0.5568 < 0.70). | Novel or unsupported situation: historical similarity (0.7241 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.67), strong historical grounding (sim: 0.26, precedents: 3), low ML escalation risk (0.33), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.5568,
-        "retrieval_score": 0.7241,
+        "intent_confidence": 0.6718,
+        "retrieval_score": 0.2629,
         "evidence_count": 3,
-        "intent_margin": 0.283,
+        "intent_margin": 0.4453,
+        "escalation_probability": 0.3302,
         "risk_flags": []
       }
     },
@@ -1348,12 +1413,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.3566 < 0.70). | Novel or unsupported situation: historical similarity (0.6163 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Low intent confidence (0.3609 < 0.40).",
       "signals": {
-        "intent_confidence": 0.3566,
-        "retrieval_score": 0.6163,
-        "evidence_count": 0,
-        "intent_margin": 0.0703,
+        "intent_confidence": 0.3609,
+        "retrieval_score": 0.3245,
+        "evidence_count": 3,
+        "intent_margin": 0.0661,
+        "escalation_probability": 0.2099,
         "risk_flags": []
       }
     },
@@ -1364,14 +1430,15 @@
       "ground_truth_intent": "REFUND_STATUS_AND_DISPUTES",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6794 < 0.70). | Novel or unsupported situation: historical similarity (0.7443 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.76), strong historical grounding (sim: 0.36, precedents: 2), low ML escalation risk (0.46), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6794,
-        "retrieval_score": 0.7443,
-        "evidence_count": 5,
-        "intent_margin": 0.4023,
+        "intent_confidence": 0.7623,
+        "retrieval_score": 0.3572,
+        "evidence_count": 2,
+        "intent_margin": 0.5607,
+        "escalation_probability": 0.4613,
         "risk_flags": []
       }
     },
@@ -1384,12 +1451,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Low intent confidence (0.2261 < 0.70). | Novel or unsupported situation: historical similarity (0.6950 < 0.75).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.5633 >= 0.55). | Low intent confidence (0.2925 < 0.40).",
       "signals": {
-        "intent_confidence": 0.2261,
-        "retrieval_score": 0.695,
-        "evidence_count": 2,
-        "intent_margin": 0.0551,
+        "intent_confidence": 0.2925,
+        "retrieval_score": 0.2984,
+        "evidence_count": 4,
+        "intent_margin": 0.0992,
+        "escalation_probability": 0.5633,
         "risk_flags": []
       }
     },
@@ -1402,12 +1470,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [HIGH_SEVERITY_PRODUCT_ISSUE] requiring immediate human intervention. | Low intent confidence (0.4478 < 0.70). | Novel or unsupported situation: historical similarity (0.7000 < 0.75).",
+      "reason": "Safety risk trigger detected: [HIGH_SEVERITY_PRODUCT_ISSUE] requiring immediate human intervention. | Low intent confidence (0.3433 < 0.40).",
       "signals": {
-        "intent_confidence": 0.4478,
-        "retrieval_score": 0.7,
+        "intent_confidence": 0.3433,
+        "retrieval_score": 0.2802,
         "evidence_count": 1,
-        "intent_margin": 0.3011,
+        "intent_margin": 0.2114,
+        "escalation_probability": 0.4562,
         "risk_flags": [
           "HIGH_SEVERITY_PRODUCT_ISSUE"
         ]
@@ -1420,14 +1489,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "easy",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.6479 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.30, precedents: 5), low ML escalation risk (0.28), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9293,
-        "retrieval_score": 0.6479,
-        "evidence_count": 0,
-        "intent_margin": 0.9179,
+        "intent_confidence": 0.9902,
+        "retrieval_score": 0.3029,
+        "evidence_count": 5,
+        "intent_margin": 0.9888,
+        "escalation_probability": 0.2752,
         "risk_flags": []
       }
     },
@@ -1438,14 +1508,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6907 < 0.70). | Novel or unsupported situation: historical similarity (0.5948 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.63), strong historical grounding (sim: 0.31, precedents: 4), low ML escalation risk (0.25), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6907,
-        "retrieval_score": 0.5948,
-        "evidence_count": 0,
-        "intent_margin": 0.6045,
+        "intent_confidence": 0.6295,
+        "retrieval_score": 0.3074,
+        "evidence_count": 4,
+        "intent_margin": 0.576,
+        "escalation_probability": 0.2543,
         "risk_flags": []
       }
     },
@@ -1458,12 +1529,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [HIGH_SEVERITY_PRODUCT_ISSUE] requiring immediate human intervention. | Low intent confidence (0.4789 < 0.70). | Novel or unsupported situation: historical similarity (0.5074 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Safety risk trigger detected: [HIGH_SEVERITY_PRODUCT_ISSUE] requiring immediate human intervention. | High ML escalation risk score (0.7924 >= 0.55). | Low intent confidence (0.3464 < 0.40).",
       "signals": {
-        "intent_confidence": 0.4789,
-        "retrieval_score": 0.5074,
-        "evidence_count": 0,
-        "intent_margin": 0.3042,
+        "intent_confidence": 0.3464,
+        "retrieval_score": 0.2954,
+        "evidence_count": 4,
+        "intent_margin": 0.0714,
+        "escalation_probability": 0.7924,
         "risk_flags": [
           "HIGH_SEVERITY_PRODUCT_ISSUE"
         ]
@@ -1476,14 +1548,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6350 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.97), strong historical grounding (sim: 0.48, precedents: 5), low ML escalation risk (0.42), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9679,
-        "retrieval_score": 0.635,
-        "evidence_count": 0,
-        "intent_margin": 0.9624,
+        "intent_confidence": 0.9691,
+        "retrieval_score": 0.4759,
+        "evidence_count": 5,
+        "intent_margin": 0.9612,
+        "escalation_probability": 0.4158,
         "risk_flags": []
       }
     },
@@ -1494,14 +1567,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6329 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.85), strong historical grounding (sim: 0.37, precedents: 5), low ML escalation risk (0.37), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8052,
-        "retrieval_score": 0.6329,
-        "evidence_count": 0,
-        "intent_margin": 0.7492,
+        "intent_confidence": 0.8471,
+        "retrieval_score": 0.3703,
+        "evidence_count": 5,
+        "intent_margin": 0.8039,
+        "escalation_probability": 0.3719,
         "risk_flags": []
       }
     },
@@ -1514,12 +1588,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Low intent confidence (0.3720 < 0.70). | Novel or unsupported situation: historical similarity (0.6144 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.8402 >= 0.55). | Low intent confidence (0.3559 < 0.40). | Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.372,
-        "retrieval_score": 0.6144,
+        "intent_confidence": 0.3559,
+        "retrieval_score": 0.3442,
         "evidence_count": 0,
-        "intent_margin": 0.0508,
+        "intent_margin": 0.0576,
+        "escalation_probability": 0.8402,
         "risk_flags": []
       }
     },
@@ -1532,12 +1607,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6726 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.6739 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7258,
-        "retrieval_score": 0.6726,
-        "evidence_count": 0,
-        "intent_margin": 0.6376,
+        "intent_confidence": 0.7485,
+        "retrieval_score": 0.3859,
+        "evidence_count": 2,
+        "intent_margin": 0.6438,
+        "escalation_probability": 0.6739,
         "risk_flags": []
       }
     },
@@ -1550,12 +1626,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.6727 < 0.70). | Novel or unsupported situation: historical similarity (0.7440 < 0.75).",
+      "reason": "High ML escalation risk score (0.6632 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6727,
-        "retrieval_score": 0.744,
-        "evidence_count": 1,
-        "intent_margin": 0.6016,
+        "intent_confidence": 0.6035,
+        "retrieval_score": 0.4136,
+        "evidence_count": 4,
+        "intent_margin": 0.512,
+        "escalation_probability": 0.6632,
         "risk_flags": []
       }
     },
@@ -1568,12 +1645,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.6632 < 0.70).",
+      "reason": "High ML escalation risk score (0.7497 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6632,
-        "retrieval_score": 0.7537,
-        "evidence_count": 1,
-        "intent_margin": 0.5968,
+        "intent_confidence": 0.594,
+        "retrieval_score": 0.4845,
+        "evidence_count": 5,
+        "intent_margin": 0.5085,
+        "escalation_probability": 0.7497,
         "risk_flags": []
       }
     },
@@ -1584,14 +1662,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "medium",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.6404 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.81), strong historical grounding (sim: 0.26, precedents: 2), low ML escalation risk (0.32), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8346,
-        "retrieval_score": 0.6404,
-        "evidence_count": 0,
-        "intent_margin": 0.7937,
+        "intent_confidence": 0.8105,
+        "retrieval_score": 0.264,
+        "evidence_count": 2,
+        "intent_margin": 0.7774,
+        "escalation_probability": 0.3169,
         "risk_flags": []
       }
     },
@@ -1604,12 +1683,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Low intent confidence (0.6263 < 0.70). | Novel or unsupported situation: historical similarity (0.6737 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.6263,
-        "retrieval_score": 0.6737,
-        "evidence_count": 0,
-        "intent_margin": 0.5639,
+        "intent_confidence": 0.6774,
+        "retrieval_score": 0.3071,
+        "evidence_count": 3,
+        "intent_margin": 0.6136,
+        "escalation_probability": 0.363,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1622,14 +1702,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.4396 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.62), strong historical grounding (sim: 0.29, precedents: 2), low ML escalation risk (0.28), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7148,
-        "retrieval_score": 0.4396,
-        "evidence_count": 0,
-        "intent_margin": 0.6547,
+        "intent_confidence": 0.6218,
+        "retrieval_score": 0.2919,
+        "evidence_count": 2,
+        "intent_margin": 0.5512,
+        "escalation_probability": 0.2774,
         "risk_flags": []
       }
     },
@@ -1640,14 +1721,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.4157 < 0.70). | Novel or unsupported situation: historical similarity (0.7458 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.56), strong historical grounding (sim: 0.31, precedents: 1), low ML escalation risk (0.44), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.4157,
-        "retrieval_score": 0.7458,
-        "evidence_count": 5,
-        "intent_margin": 0.0043,
+        "intent_confidence": 0.5641,
+        "retrieval_score": 0.3121,
+        "evidence_count": 1,
+        "intent_margin": 0.3554,
+        "escalation_probability": 0.4449,
         "risk_flags": []
       }
     },
@@ -1660,12 +1742,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5895 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.6966 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7064,
-        "retrieval_score": 0.5895,
-        "evidence_count": 0,
-        "intent_margin": 0.5618,
+        "intent_confidence": 0.5896,
+        "retrieval_score": 0.3188,
+        "evidence_count": 2,
+        "intent_margin": 0.3617,
+        "escalation_probability": 0.6966,
         "risk_flags": []
       }
     },
@@ -1678,12 +1761,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Novel or unsupported situation: historical similarity (0.6544 < 0.75).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.9148,
-        "retrieval_score": 0.6544,
-        "evidence_count": 1,
-        "intent_margin": 0.8972,
+        "intent_confidence": 0.9496,
+        "retrieval_score": 0.3763,
+        "evidence_count": 5,
+        "intent_margin": 0.9393,
+        "escalation_probability": 0.4463,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1696,14 +1780,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5815 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.76), strong historical grounding (sim: 0.35, precedents: 2), low ML escalation risk (0.46), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7412,
-        "retrieval_score": 0.5815,
-        "evidence_count": 0,
-        "intent_margin": 0.6678,
+        "intent_confidence": 0.7551,
+        "retrieval_score": 0.3482,
+        "evidence_count": 2,
+        "intent_margin": 0.706,
+        "escalation_probability": 0.4645,
         "risk_flags": []
       }
     },
@@ -1718,10 +1803,11 @@
       "is_correct": false,
       "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.9222,
-        "retrieval_score": 0.8133,
+        "intent_confidence": 0.9505,
+        "retrieval_score": 0.4707,
         "evidence_count": 5,
-        "intent_margin": 0.8976,
+        "intent_margin": 0.9412,
+        "escalation_probability": 0.3323,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1734,14 +1820,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7141 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.83), strong historical grounding (sim: 0.40, precedents: 2), low ML escalation risk (0.38), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7355,
-        "retrieval_score": 0.7141,
+        "intent_confidence": 0.8272,
+        "retrieval_score": 0.4001,
         "evidence_count": 2,
-        "intent_margin": 0.5058,
+        "intent_margin": 0.6696,
+        "escalation_probability": 0.377,
         "risk_flags": []
       }
     },
@@ -1752,14 +1839,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6314 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.69), strong historical grounding (sim: 0.32, precedents: 3), low ML escalation risk (0.33), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6314,
-        "retrieval_score": 0.8634,
+        "intent_confidence": 0.6863,
+        "retrieval_score": 0.3197,
         "evidence_count": 3,
-        "intent_margin": 0.4862,
+        "intent_margin": 0.5942,
+        "escalation_probability": 0.3272,
         "risk_flags": []
       }
     },
@@ -1770,14 +1858,15 @@
       "ground_truth_intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "difficulty": "hard",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.5161 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.34, precedents: 1), low ML escalation risk (0.09), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9636,
-        "retrieval_score": 0.5161,
-        "evidence_count": 0,
-        "intent_margin": 0.9375,
+        "intent_confidence": 0.9525,
+        "retrieval_score": 0.3369,
+        "evidence_count": 1,
+        "intent_margin": 0.914,
+        "escalation_probability": 0.0915,
         "risk_flags": []
       }
     },
@@ -1790,12 +1879,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Low intent confidence (0.5673 < 0.70). | Novel or unsupported situation: historical similarity (0.7211 < 0.75).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.5673,
-        "retrieval_score": 0.7211,
-        "evidence_count": 3,
-        "intent_margin": 0.2163,
+        "intent_confidence": 0.6094,
+        "retrieval_score": 0.3337,
+        "evidence_count": 0,
+        "intent_margin": 0.3357,
+        "escalation_probability": 0.2466,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -1810,12 +1900,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [HIGH_SEVERITY_PRODUCT_ISSUE] requiring immediate human intervention. | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Safety risk trigger detected: [HIGH_SEVERITY_PRODUCT_ISSUE] requiring immediate human intervention. | High ML escalation risk score (0.8703 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7062,
-        "retrieval_score": 0.7661,
-        "evidence_count": 0,
-        "intent_margin": 0.54,
+        "intent_confidence": 0.6711,
+        "retrieval_score": 0.3234,
+        "evidence_count": 5,
+        "intent_margin": 0.481,
+        "escalation_probability": 0.8703,
         "risk_flags": [
           "HIGH_SEVERITY_PRODUCT_ISSUE"
         ]
@@ -1830,12 +1921,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.4691 < 0.70).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.5517 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.4691,
-        "retrieval_score": 0.7643,
-        "evidence_count": 4,
-        "intent_margin": 0.033,
+        "intent_confidence": 0.5446,
+        "retrieval_score": 0.3977,
+        "evidence_count": 5,
+        "intent_margin": 0.1504,
+        "escalation_probability": 0.5517,
         "risk_flags": []
       }
     },
@@ -1848,12 +1940,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.5032 < 0.70). | Novel or unsupported situation: historical similarity (0.6150 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Low intent confidence (0.3712 < 0.40). | Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.5032,
-        "retrieval_score": 0.615,
+        "intent_confidence": 0.3712,
+        "retrieval_score": 0.4176,
         "evidence_count": 0,
-        "intent_margin": 0.3942,
+        "intent_margin": 0.157,
+        "escalation_probability": 0.39,
         "risk_flags": []
       }
     },
@@ -1864,14 +1957,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5010 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.93), strong historical grounding (sim: 0.46, precedents: 5), low ML escalation risk (0.19), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8717,
-        "retrieval_score": 0.501,
-        "evidence_count": 0,
-        "intent_margin": 0.8453,
+        "intent_confidence": 0.9305,
+        "retrieval_score": 0.4575,
+        "evidence_count": 5,
+        "intent_margin": 0.9182,
+        "escalation_probability": 0.1933,
         "risk_flags": []
       }
     },
@@ -1884,12 +1978,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.80), strong historical grounding (sim: 0.76, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.86), strong historical grounding (sim: 0.45, precedents: 5), low ML escalation risk (0.28), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8005,
-        "retrieval_score": 0.7582,
+        "intent_confidence": 0.859,
+        "retrieval_score": 0.4548,
         "evidence_count": 5,
-        "intent_margin": 0.7648,
+        "intent_margin": 0.8339,
+        "escalation_probability": 0.2812,
         "risk_flags": []
       }
     },
@@ -1900,14 +1995,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7423 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.35, precedents: 1), low ML escalation risk (0.24), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8744,
-        "retrieval_score": 0.7423,
+        "intent_confidence": 0.9509,
+        "retrieval_score": 0.3498,
         "evidence_count": 1,
-        "intent_margin": 0.8449,
+        "intent_margin": 0.9382,
+        "escalation_probability": 0.2404,
         "risk_flags": []
       }
     },
@@ -1920,12 +2016,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.73), strong historical grounding (sim: 0.81, precedents: 4), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.71), strong historical grounding (sim: 0.35, precedents: 5), low ML escalation risk (0.27), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.735,
-        "retrieval_score": 0.8136,
-        "evidence_count": 4,
-        "intent_margin": 0.6402,
+        "intent_confidence": 0.7133,
+        "retrieval_score": 0.3513,
+        "evidence_count": 5,
+        "intent_margin": 0.637,
+        "escalation_probability": 0.2703,
         "risk_flags": []
       }
     },
@@ -1938,12 +2035,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.85, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.97), strong historical grounding (sim: 0.56, precedents: 5), low ML escalation risk (0.17), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9759,
-        "retrieval_score": 0.8485,
+        "intent_confidence": 0.971,
+        "retrieval_score": 0.5641,
         "evidence_count": 5,
-        "intent_margin": 0.9702,
+        "intent_margin": 0.9648,
+        "escalation_probability": 0.1726,
         "risk_flags": []
       }
     },
@@ -1956,12 +2054,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.76), strong historical grounding (sim: 0.84, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.79), strong historical grounding (sim: 0.56, precedents: 5), low ML escalation risk (0.17), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.756,
-        "retrieval_score": 0.8429,
+        "intent_confidence": 0.7908,
+        "retrieval_score": 0.559,
         "evidence_count": 5,
-        "intent_margin": 0.6929,
+        "intent_margin": 0.7194,
+        "escalation_probability": 0.1718,
         "risk_flags": []
       }
     },
@@ -1972,14 +2071,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7284 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.83), strong historical grounding (sim: 0.50, precedents: 4), low ML escalation risk (0.33), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8751,
-        "retrieval_score": 0.7284,
-        "evidence_count": 3,
-        "intent_margin": 0.845,
+        "intent_confidence": 0.835,
+        "retrieval_score": 0.4955,
+        "evidence_count": 4,
+        "intent_margin": 0.8042,
+        "escalation_probability": 0.3285,
         "risk_flags": []
       }
     },
@@ -1990,14 +2090,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6577 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.96), strong historical grounding (sim: 0.44, precedents: 4), low ML escalation risk (0.15), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9677,
-        "retrieval_score": 0.6577,
-        "evidence_count": 1,
-        "intent_margin": 0.961,
+        "intent_confidence": 0.9646,
+        "retrieval_score": 0.4434,
+        "evidence_count": 4,
+        "intent_margin": 0.9579,
+        "escalation_probability": 0.1451,
         "risk_flags": []
       }
     },
@@ -2008,14 +2109,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6946 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.78), strong historical grounding (sim: 0.37, precedents: 5), low ML escalation risk (0.23), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7297,
-        "retrieval_score": 0.6946,
-        "evidence_count": 3,
-        "intent_margin": 0.6645,
+        "intent_confidence": 0.7778,
+        "retrieval_score": 0.3699,
+        "evidence_count": 5,
+        "intent_margin": 0.7478,
+        "escalation_probability": 0.2257,
         "risk_flags": []
       }
     },
@@ -2028,12 +2130,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.90), strong historical grounding (sim: 0.80, precedents: 2), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.91), strong historical grounding (sim: 0.37, precedents: 5), low ML escalation risk (0.27), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9036,
-        "retrieval_score": 0.7997,
-        "evidence_count": 2,
-        "intent_margin": 0.8857,
+        "intent_confidence": 0.9051,
+        "retrieval_score": 0.3673,
+        "evidence_count": 5,
+        "intent_margin": 0.8858,
+        "escalation_probability": 0.2721,
         "risk_flags": []
       }
     },
@@ -2046,12 +2149,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.78), strong historical grounding (sim: 0.79, precedents: 4), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.73), strong historical grounding (sim: 0.32, precedents: 5), low ML escalation risk (0.21), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7774,
-        "retrieval_score": 0.7929,
-        "evidence_count": 4,
-        "intent_margin": 0.7202,
+        "intent_confidence": 0.7286,
+        "retrieval_score": 0.3241,
+        "evidence_count": 5,
+        "intent_margin": 0.6451,
+        "escalation_probability": 0.2089,
         "risk_flags": []
       }
     },
@@ -2062,14 +2166,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6767 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.73), strong historical grounding (sim: 0.32, precedents: 4), low ML escalation risk (0.27), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.75,
-        "retrieval_score": 0.6767,
-        "evidence_count": 2,
-        "intent_margin": 0.6276,
+        "intent_confidence": 0.7283,
+        "retrieval_score": 0.32,
+        "evidence_count": 4,
+        "intent_margin": 0.62,
+        "escalation_probability": 0.2718,
         "risk_flags": []
       }
     },
@@ -2082,12 +2187,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.92, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.62, precedents: 5), low ML escalation risk (0.15), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9833,
-        "retrieval_score": 0.9174,
+        "intent_confidence": 0.9903,
+        "retrieval_score": 0.6199,
         "evidence_count": 5,
-        "intent_margin": 0.9804,
+        "intent_margin": 0.9887,
+        "escalation_probability": 0.1533,
         "risk_flags": []
       }
     },
@@ -2098,14 +2204,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "medium",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.4893 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.90), strong historical grounding (sim: 0.35, precedents: 5), low ML escalation risk (0.16), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8641,
-        "retrieval_score": 0.4893,
-        "evidence_count": 0,
-        "intent_margin": 0.8438,
+        "intent_confidence": 0.9023,
+        "retrieval_score": 0.3514,
+        "evidence_count": 5,
+        "intent_margin": 0.8861,
+        "escalation_probability": 0.1589,
         "risk_flags": []
       }
     },
@@ -2116,14 +2223,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7094 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (1.00), strong historical grounding (sim: 0.48, precedents: 5), low ML escalation risk (0.12), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9936,
-        "retrieval_score": 0.7094,
+        "intent_confidence": 0.9951,
+        "retrieval_score": 0.4756,
         "evidence_count": 5,
-        "intent_margin": 0.9918,
+        "intent_margin": 0.9936,
+        "escalation_probability": 0.1228,
         "risk_flags": []
       }
     },
@@ -2134,14 +2242,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6983 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.77), strong historical grounding (sim: 0.40, precedents: 5), low ML escalation risk (0.22), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6983,
-        "retrieval_score": 0.8464,
+        "intent_confidence": 0.7666,
+        "retrieval_score": 0.3965,
         "evidence_count": 5,
-        "intent_margin": 0.6343,
+        "intent_margin": 0.6956,
+        "escalation_probability": 0.2204,
         "risk_flags": []
       }
     },
@@ -2154,12 +2263,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.86), strong historical grounding (sim: 0.86, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.82), strong historical grounding (sim: 0.51, precedents: 5), low ML escalation risk (0.19), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8609,
-        "retrieval_score": 0.8585,
+        "intent_confidence": 0.8235,
+        "retrieval_score": 0.5069,
         "evidence_count": 5,
-        "intent_margin": 0.8078,
+        "intent_margin": 0.7516,
+        "escalation_probability": 0.1861,
         "risk_flags": []
       }
     },
@@ -2170,14 +2280,15 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "hard",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Low intent confidence (0.6279 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.64), strong historical grounding (sim: 0.51, precedents: 3), low ML escalation risk (0.40), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6279,
-        "retrieval_score": 0.8975,
-        "evidence_count": 5,
-        "intent_margin": 0.3137,
+        "intent_confidence": 0.6393,
+        "retrieval_score": 0.5124,
+        "evidence_count": 3,
+        "intent_margin": 0.3357,
+        "escalation_probability": 0.4048,
         "risk_flags": []
       }
     },
@@ -2190,12 +2301,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.96), strong historical grounding (sim: 0.76, precedents: 3), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.92), strong historical grounding (sim: 0.31, precedents: 4), low ML escalation risk (0.16), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9574,
-        "retrieval_score": 0.756,
-        "evidence_count": 3,
-        "intent_margin": 0.9403,
+        "intent_confidence": 0.9224,
+        "retrieval_score": 0.3125,
+        "evidence_count": 4,
+        "intent_margin": 0.9002,
+        "escalation_probability": 0.1619,
         "risk_flags": []
       }
     },
@@ -2208,12 +2320,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.76), strong historical grounding (sim: 0.83, precedents: 3), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.79), strong historical grounding (sim: 0.37, precedents: 2), low ML escalation risk (0.32), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7595,
-        "retrieval_score": 0.8281,
-        "evidence_count": 3,
-        "intent_margin": 0.6865,
+        "intent_confidence": 0.7902,
+        "retrieval_score": 0.3706,
+        "evidence_count": 2,
+        "intent_margin": 0.7413,
+        "escalation_probability": 0.3174,
         "risk_flags": []
       }
     },
@@ -2224,15 +2337,18 @@
       "ground_truth_intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "difficulty": "hard",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "AUTO_HANDLE",
-      "is_correct": false,
-      "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.84, precedents: 2), and zero safety risk flags detected.",
+      "predicted_decision": "ESCALATE",
+      "is_correct": true,
+      "reason": "Safety risk trigger detected: [FINANCIAL_DISPUTE_CHARGEBACK] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.947,
-        "retrieval_score": 0.8421,
-        "evidence_count": 2,
-        "intent_margin": 0.9273,
-        "risk_flags": []
+        "intent_confidence": 0.9764,
+        "retrieval_score": 0.5496,
+        "evidence_count": 5,
+        "intent_margin": 0.967,
+        "escalation_probability": 0.1603,
+        "risk_flags": [
+          "FINANCIAL_DISPUTE_CHARGEBACK"
+        ]
       }
     },
     {
@@ -2244,12 +2360,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Novel or unsupported situation: historical similarity (0.6784 < 0.75).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | High ML escalation risk score (0.7288 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8804,
-        "retrieval_score": 0.6784,
+        "intent_confidence": 0.8207,
+        "retrieval_score": 0.2709,
         "evidence_count": 1,
-        "intent_margin": 0.8457,
+        "intent_margin": 0.7668,
+        "escalation_probability": 0.7288,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -2262,14 +2379,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5615 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.92), strong historical grounding (sim: 0.24, precedents: 5), low ML escalation risk (0.53), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9197,
-        "retrieval_score": 0.5615,
-        "evidence_count": 0,
-        "intent_margin": 0.904,
+        "intent_confidence": 0.9224,
+        "retrieval_score": 0.2422,
+        "evidence_count": 5,
+        "intent_margin": 0.9021,
+        "escalation_probability": 0.5264,
         "risk_flags": []
       }
     },
@@ -2280,14 +2398,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7261 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.89), strong historical grounding (sim: 0.38, precedents: 2), low ML escalation risk (0.21), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8727,
-        "retrieval_score": 0.7261,
-        "evidence_count": 5,
-        "intent_margin": 0.8292,
+        "intent_confidence": 0.8934,
+        "retrieval_score": 0.3792,
+        "evidence_count": 2,
+        "intent_margin": 0.8666,
+        "escalation_probability": 0.2102,
         "risk_flags": []
       }
     },
@@ -2298,14 +2417,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "AUTO_HANDLE",
-      "is_correct": true,
-      "reason": "High intent confidence (0.81), strong historical grounding (sim: 1.00, precedents: 3), and zero safety risk flags detected.",
+      "predicted_decision": "ESCALATE",
+      "is_correct": false,
+      "reason": "High ML escalation risk score (0.6033 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8073,
+        "intent_confidence": 0.7904,
         "retrieval_score": 1.0,
-        "evidence_count": 3,
-        "intent_margin": 0.7249,
+        "evidence_count": 2,
+        "intent_margin": 0.6999,
+        "escalation_probability": 0.6033,
         "risk_flags": []
       }
     },
@@ -2316,14 +2436,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6436 < 0.70). | Novel or unsupported situation: historical similarity (0.7222 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.59), strong historical grounding (sim: 0.32, precedents: 1), low ML escalation risk (0.34), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6436,
-        "retrieval_score": 0.7222,
-        "evidence_count": 2,
-        "intent_margin": 0.5665,
+        "intent_confidence": 0.5851,
+        "retrieval_score": 0.3177,
+        "evidence_count": 1,
+        "intent_margin": 0.4661,
+        "escalation_probability": 0.3417,
         "risk_flags": []
       }
     },
@@ -2334,14 +2455,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.5130 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.67), strong historical grounding (sim: 0.29, precedents: 3), low ML escalation risk (0.28), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.513,
-        "retrieval_score": 0.814,
-        "evidence_count": 4,
-        "intent_margin": 0.3756,
+        "intent_confidence": 0.6709,
+        "retrieval_score": 0.2916,
+        "evidence_count": 3,
+        "intent_margin": 0.5618,
+        "escalation_probability": 0.2824,
         "risk_flags": []
       }
     },
@@ -2354,12 +2476,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.88), strong historical grounding (sim: 0.81, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.94), strong historical grounding (sim: 0.44, precedents: 5), low ML escalation risk (0.22), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8758,
-        "retrieval_score": 0.8089,
+        "intent_confidence": 0.9437,
+        "retrieval_score": 0.4377,
         "evidence_count": 5,
-        "intent_margin": 0.85,
+        "intent_margin": 0.9315,
+        "escalation_probability": 0.2223,
         "risk_flags": []
       }
     },
@@ -2370,14 +2493,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6853 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.84), strong historical grounding (sim: 0.33, precedents: 5), low ML escalation risk (0.39), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7897,
-        "retrieval_score": 0.6853,
+        "intent_confidence": 0.8426,
+        "retrieval_score": 0.3327,
         "evidence_count": 5,
-        "intent_margin": 0.7257,
+        "intent_margin": 0.8051,
+        "escalation_probability": 0.394,
         "risk_flags": []
       }
     },
@@ -2390,12 +2514,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5195 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.8456,
-        "retrieval_score": 0.5195,
+        "intent_confidence": 0.7388,
+        "retrieval_score": 0.2875,
         "evidence_count": 0,
-        "intent_margin": 0.7789,
+        "intent_margin": 0.5984,
+        "escalation_probability": 0.4514,
         "risk_flags": []
       }
     },
@@ -2406,14 +2531,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6835 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.80), strong historical grounding (sim: 0.35, precedents: 3), low ML escalation risk (0.49), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.818,
-        "retrieval_score": 0.6835,
-        "evidence_count": 4,
-        "intent_margin": 0.7168,
+        "intent_confidence": 0.8037,
+        "retrieval_score": 0.3452,
+        "evidence_count": 3,
+        "intent_margin": 0.7468,
+        "escalation_probability": 0.488,
         "risk_flags": []
       }
     },
@@ -2426,12 +2552,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.6656 < 0.70). | Novel or unsupported situation: historical similarity (0.7040 < 0.75).",
+      "reason": "High ML escalation risk score (0.6225 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6656,
-        "retrieval_score": 0.704,
-        "evidence_count": 4,
-        "intent_margin": 0.5481,
+        "intent_confidence": 0.5976,
+        "retrieval_score": 0.3375,
+        "evidence_count": 1,
+        "intent_margin": 0.4955,
+        "escalation_probability": 0.6225,
         "risk_flags": []
       }
     },
@@ -2446,10 +2573,11 @@
       "is_correct": true,
       "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.892,
-        "retrieval_score": 0.8674,
+        "intent_confidence": 0.9315,
+        "retrieval_score": 0.3714,
         "evidence_count": 5,
-        "intent_margin": 0.8574,
+        "intent_margin": 0.9183,
+        "escalation_probability": 0.4323,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -2462,14 +2590,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "medium",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.88), strong historical grounding (sim: 0.32, precedents: 4), low ML escalation risk (0.28), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.853,
-        "retrieval_score": 0.8071,
-        "evidence_count": 0,
-        "intent_margin": 0.799,
+        "intent_confidence": 0.8846,
+        "retrieval_score": 0.3172,
+        "evidence_count": 4,
+        "intent_margin": 0.8388,
+        "escalation_probability": 0.2789,
         "risk_flags": []
       }
     },
@@ -2484,10 +2613,11 @@
       "is_correct": false,
       "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.8502,
-        "retrieval_score": 0.7508,
-        "evidence_count": 5,
-        "intent_margin": 0.8009,
+        "intent_confidence": 0.8893,
+        "retrieval_score": 0.2955,
+        "evidence_count": 3,
+        "intent_margin": 0.8615,
+        "escalation_probability": 0.4092,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -2500,14 +2630,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7002 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.83), strong historical grounding (sim: 0.34, precedents: 1), low ML escalation risk (0.52), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.729,
-        "retrieval_score": 0.7002,
-        "evidence_count": 5,
-        "intent_margin": 0.6647,
+        "intent_confidence": 0.8341,
+        "retrieval_score": 0.335,
+        "evidence_count": 1,
+        "intent_margin": 0.7775,
+        "escalation_probability": 0.5226,
         "risk_flags": []
       }
     },
@@ -2522,10 +2653,11 @@
       "is_correct": false,
       "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.8363,
-        "retrieval_score": 0.8075,
-        "evidence_count": 5,
-        "intent_margin": 0.7845,
+        "intent_confidence": 0.8936,
+        "retrieval_score": 0.3635,
+        "evidence_count": 4,
+        "intent_margin": 0.8514,
+        "escalation_probability": 0.1993,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -2540,12 +2672,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.82), strong historical grounding (sim: 0.82, precedents: 2), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.73), strong historical grounding (sim: 0.36, precedents: 2), low ML escalation risk (0.21), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8231,
-        "retrieval_score": 0.8163,
+        "intent_confidence": 0.7317,
+        "retrieval_score": 0.3582,
         "evidence_count": 2,
-        "intent_margin": 0.6741,
+        "intent_margin": 0.4906,
+        "escalation_probability": 0.2081,
         "risk_flags": []
       }
     },
@@ -2556,14 +2689,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.5905 < 0.70). | Novel or unsupported situation: historical similarity (0.6417 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.66), strong historical grounding (sim: 0.23, precedents: 4), low ML escalation risk (0.41), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.5905,
-        "retrieval_score": 0.6417,
-        "evidence_count": 0,
-        "intent_margin": 0.4053,
+        "intent_confidence": 0.6596,
+        "retrieval_score": 0.2291,
+        "evidence_count": 4,
+        "intent_margin": 0.5326,
+        "escalation_probability": 0.4117,
         "risk_flags": []
       }
     },
@@ -2574,14 +2708,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "hard",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Low intent confidence (0.6878 < 0.70). | Novel or unsupported situation: historical similarity (0.6945 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.66), strong historical grounding (sim: 0.35, precedents: 3), low ML escalation risk (0.20), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6878,
-        "retrieval_score": 0.6945,
-        "evidence_count": 4,
-        "intent_margin": 0.3997,
+        "intent_confidence": 0.6644,
+        "retrieval_score": 0.3522,
+        "evidence_count": 3,
+        "intent_margin": 0.3456,
+        "escalation_probability": 0.1956,
         "risk_flags": []
       }
     },
@@ -2592,14 +2727,15 @@
       "ground_truth_intent": "ORDER_CANCELLATION",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6574 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.94), strong historical grounding (sim: 0.32, precedents: 5), low ML escalation risk (0.22), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9341,
-        "retrieval_score": 0.6574,
-        "evidence_count": 0,
-        "intent_margin": 0.8866,
+        "intent_confidence": 0.9435,
+        "retrieval_score": 0.3234,
+        "evidence_count": 5,
+        "intent_margin": 0.9002,
+        "escalation_probability": 0.2203,
         "risk_flags": []
       }
     },
@@ -2612,12 +2748,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.80), strong historical grounding (sim: 0.89, precedents: 3), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.86), strong historical grounding (sim: 0.64, precedents: 5), low ML escalation risk (0.21), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8033,
-        "retrieval_score": 0.8921,
-        "evidence_count": 3,
-        "intent_margin": 0.762,
+        "intent_confidence": 0.8645,
+        "retrieval_score": 0.6424,
+        "evidence_count": 5,
+        "intent_margin": 0.8364,
+        "escalation_probability": 0.2144,
         "risk_flags": []
       }
     },
@@ -2628,14 +2765,15 @@
       "ground_truth_intent": "PAYMENT_BILLING_AND_PROMOS",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7248 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.88), strong historical grounding (sim: 0.51, precedents: 4), low ML escalation risk (0.20), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8581,
-        "retrieval_score": 0.7248,
-        "evidence_count": 5,
-        "intent_margin": 0.824,
+        "intent_confidence": 0.8841,
+        "retrieval_score": 0.509,
+        "evidence_count": 4,
+        "intent_margin": 0.855,
+        "escalation_probability": 0.1959,
         "risk_flags": []
       }
     },
@@ -2648,12 +2786,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.97), strong historical grounding (sim: 0.75, precedents: 4), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.42, precedents: 5), low ML escalation risk (0.27), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9726,
-        "retrieval_score": 0.7518,
-        "evidence_count": 4,
-        "intent_margin": 0.964,
+        "intent_confidence": 0.9809,
+        "retrieval_score": 0.4166,
+        "evidence_count": 5,
+        "intent_margin": 0.9739,
+        "escalation_probability": 0.2746,
         "risk_flags": []
       }
     },
@@ -2666,12 +2805,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": false,
-      "reason": "High intent confidence (0.78), strong historical grounding (sim: 0.77, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.87), strong historical grounding (sim: 0.33, precedents: 1), low ML escalation risk (0.44), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7778,
-        "retrieval_score": 0.77,
-        "evidence_count": 5,
-        "intent_margin": 0.7212,
+        "intent_confidence": 0.8747,
+        "retrieval_score": 0.3323,
+        "evidence_count": 1,
+        "intent_margin": 0.8394,
+        "escalation_probability": 0.439,
         "risk_flags": []
       }
     },
@@ -2682,14 +2822,15 @@
       "ground_truth_intent": "PAYMENT_BILLING_AND_PROMOS",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6821 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.36, precedents: 5), low ML escalation risk (0.22), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9165,
-        "retrieval_score": 0.6821,
-        "evidence_count": 2,
-        "intent_margin": 0.8905,
+        "intent_confidence": 0.9504,
+        "retrieval_score": 0.364,
+        "evidence_count": 5,
+        "intent_margin": 0.9342,
+        "escalation_probability": 0.2217,
         "risk_flags": []
       }
     },
@@ -2702,12 +2843,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": false,
-      "reason": "High intent confidence (0.77), strong historical grounding (sim: 0.75, precedents: 1), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.91), strong historical grounding (sim: 0.29, precedents: 5), low ML escalation risk (0.34), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7669,
-        "retrieval_score": 0.7521,
-        "evidence_count": 1,
-        "intent_margin": 0.7208,
+        "intent_confidence": 0.9114,
+        "retrieval_score": 0.2863,
+        "evidence_count": 5,
+        "intent_margin": 0.8917,
+        "escalation_probability": 0.3397,
         "risk_flags": []
       }
     },
@@ -2718,14 +2860,15 @@
       "ground_truth_intent": "PAYMENT_BILLING_AND_PROMOS",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6503 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.70), strong historical grounding (sim: 0.27, precedents: 4), low ML escalation risk (0.26), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8223,
-        "retrieval_score": 0.6503,
-        "evidence_count": 1,
-        "intent_margin": 0.7793,
+        "intent_confidence": 0.698,
+        "retrieval_score": 0.2746,
+        "evidence_count": 4,
+        "intent_margin": 0.6146,
+        "escalation_probability": 0.2563,
         "risk_flags": []
       }
     },
@@ -2736,14 +2879,15 @@
       "ground_truth_intent": "PAYMENT_BILLING_AND_PROMOS",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "AUTO_HANDLE",
-      "is_correct": true,
-      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.79, precedents: 5), and zero safety risk flags detected.",
+      "predicted_decision": "ESCALATE",
+      "is_correct": false,
+      "reason": "Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.9889,
-        "retrieval_score": 0.7915,
-        "evidence_count": 5,
-        "intent_margin": 0.9866,
+        "intent_confidence": 0.9132,
+        "retrieval_score": 0.5533,
+        "evidence_count": 0,
+        "intent_margin": 0.8948,
+        "escalation_probability": 0.1547,
         "risk_flags": []
       }
     },
@@ -2756,12 +2900,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.89), strong historical grounding (sim: 0.75, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.87), strong historical grounding (sim: 0.30, precedents: 5), low ML escalation risk (0.31), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8909,
-        "retrieval_score": 0.752,
+        "intent_confidence": 0.8653,
+        "retrieval_score": 0.301,
         "evidence_count": 5,
-        "intent_margin": 0.8714,
+        "intent_margin": 0.8394,
+        "escalation_probability": 0.3135,
         "risk_flags": []
       }
     },
@@ -2774,12 +2919,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.94), strong historical grounding (sim: 0.81, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.96), strong historical grounding (sim: 0.50, precedents: 5), low ML escalation risk (0.21), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9408,
-        "retrieval_score": 0.8117,
+        "intent_confidence": 0.9643,
+        "retrieval_score": 0.5019,
         "evidence_count": 5,
-        "intent_margin": 0.9239,
+        "intent_margin": 0.9533,
+        "escalation_probability": 0.2134,
         "risk_flags": []
       }
     },
@@ -2790,14 +2936,15 @@
       "ground_truth_intent": "PAYMENT_BILLING_AND_PROMOS",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5505 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.60), strong historical grounding (sim: 0.35, precedents: 4), low ML escalation risk (0.43), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7061,
-        "retrieval_score": 0.5505,
-        "evidence_count": 0,
-        "intent_margin": 0.6586,
+        "intent_confidence": 0.601,
+        "retrieval_score": 0.3469,
+        "evidence_count": 4,
+        "intent_margin": 0.5297,
+        "escalation_probability": 0.4349,
         "risk_flags": []
       }
     },
@@ -2810,12 +2957,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": false,
-      "reason": "High intent confidence (0.97), strong historical grounding (sim: 0.76, precedents: 2), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.40, precedents: 5), low ML escalation risk (0.31), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9725,
-        "retrieval_score": 0.7572,
-        "evidence_count": 2,
-        "intent_margin": 0.9653,
+        "intent_confidence": 0.9752,
+        "retrieval_score": 0.3968,
+        "evidence_count": 5,
+        "intent_margin": 0.9664,
+        "escalation_probability": 0.308,
         "risk_flags": []
       }
     },
@@ -2828,12 +2976,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.87, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.94), strong historical grounding (sim: 0.39, precedents: 5), low ML escalation risk (0.18), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9467,
-        "retrieval_score": 0.866,
+        "intent_confidence": 0.9358,
+        "retrieval_score": 0.3924,
         "evidence_count": 5,
-        "intent_margin": 0.9322,
+        "intent_margin": 0.9221,
+        "escalation_probability": 0.1786,
         "risk_flags": []
       }
     },
@@ -2844,14 +2993,15 @@
       "ground_truth_intent": "PAYMENT_BILLING_AND_PROMOS",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7476 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.93), strong historical grounding (sim: 0.31, precedents: 5), low ML escalation risk (0.16), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9089,
-        "retrieval_score": 0.7476,
+        "intent_confidence": 0.9312,
+        "retrieval_score": 0.3053,
         "evidence_count": 5,
-        "intent_margin": 0.8887,
+        "intent_margin": 0.9107,
+        "escalation_probability": 0.1611,
         "risk_flags": []
       }
     },
@@ -2864,12 +3014,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.84), strong historical grounding (sim: 0.90, precedents: 4), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.83), strong historical grounding (sim: 0.64, precedents: 1), low ML escalation risk (0.20), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8408,
-        "retrieval_score": 0.8979,
-        "evidence_count": 4,
-        "intent_margin": 0.6942,
+        "intent_confidence": 0.8345,
+        "retrieval_score": 0.6393,
+        "evidence_count": 1,
+        "intent_margin": 0.6906,
+        "escalation_probability": 0.2025,
         "risk_flags": []
       }
     },
@@ -2882,12 +3033,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.4968 < 0.70). | Novel or unsupported situation: historical similarity (0.7450 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High intent ambiguity (margin 0.0317 < 0.05).",
       "signals": {
-        "intent_confidence": 0.4968,
-        "retrieval_score": 0.745,
-        "evidence_count": 0,
-        "intent_margin": 0.111,
+        "intent_confidence": 0.4774,
+        "retrieval_score": 0.31,
+        "evidence_count": 3,
+        "intent_margin": 0.0317,
+        "escalation_probability": 0.2825,
         "risk_flags": []
       }
     },
@@ -2900,12 +3052,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.82), strong historical grounding (sim: 0.83, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.82), strong historical grounding (sim: 0.56, precedents: 5), low ML escalation risk (0.14), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.819,
-        "retrieval_score": 0.8289,
+        "intent_confidence": 0.8232,
+        "retrieval_score": 0.5604,
         "evidence_count": 5,
-        "intent_margin": 0.6864,
+        "intent_margin": 0.6925,
+        "escalation_probability": 0.1371,
         "risk_flags": []
       }
     },
@@ -2918,12 +3071,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": false,
-      "reason": "High intent confidence (0.75), strong historical grounding (sim: 0.82, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.71), strong historical grounding (sim: 0.55, precedents: 3), low ML escalation risk (0.16), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7524,
-        "retrieval_score": 0.8164,
-        "evidence_count": 5,
-        "intent_margin": 0.5398,
+        "intent_confidence": 0.7135,
+        "retrieval_score": 0.5526,
+        "evidence_count": 3,
+        "intent_margin": 0.4592,
+        "escalation_probability": 0.1572,
         "risk_flags": []
       }
     },
@@ -2936,12 +3090,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling.",
+      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.9873 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.9538,
-        "retrieval_score": 0.7718,
-        "evidence_count": 4,
-        "intent_margin": 0.9426,
+        "intent_confidence": 0.9735,
+        "retrieval_score": 0.5204,
+        "evidence_count": 5,
+        "intent_margin": 0.9671,
+        "escalation_probability": 0.9873,
         "risk_flags": [
           "ACCOUNT_COMPROMISE"
         ]
@@ -2956,12 +3111,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Low intent confidence (0.6156 < 0.70). | Novel or unsupported situation: historical similarity (0.6548 < 0.75).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.7346 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6156,
-        "retrieval_score": 0.6548,
-        "evidence_count": 1,
-        "intent_margin": 0.4976,
+        "intent_confidence": 0.7546,
+        "retrieval_score": 0.3528,
+        "evidence_count": 5,
+        "intent_margin": 0.6887,
+        "escalation_probability": 0.7346,
         "risk_flags": []
       }
     },
@@ -2974,12 +3130,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling.",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8534 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.9384,
-        "retrieval_score": 0.7619,
-        "evidence_count": 4,
-        "intent_margin": 0.9262,
+        "intent_confidence": 0.9628,
+        "retrieval_score": 0.5144,
+        "evidence_count": 5,
+        "intent_margin": 0.9557,
+        "escalation_probability": 0.8534,
         "risk_flags": []
       }
     },
@@ -2992,12 +3149,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.6079 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.6995 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7921,
-        "retrieval_score": 0.6079,
-        "evidence_count": 0,
-        "intent_margin": 0.7419,
+        "intent_confidence": 0.8571,
+        "retrieval_score": 0.3713,
+        "evidence_count": 5,
+        "intent_margin": 0.8256,
+        "escalation_probability": 0.6995,
         "risk_flags": []
       }
     },
@@ -3010,12 +3168,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling.",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.9277 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8476,
-        "retrieval_score": 0.7655,
-        "evidence_count": 4,
-        "intent_margin": 0.757,
+        "intent_confidence": 0.8989,
+        "retrieval_score": 0.4559,
+        "evidence_count": 5,
+        "intent_margin": 0.8266,
+        "escalation_probability": 0.9277,
         "risk_flags": []
       }
     },
@@ -3028,12 +3187,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.6960 < 0.75).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8756 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8159,
-        "retrieval_score": 0.696,
-        "evidence_count": 3,
-        "intent_margin": 0.7755,
+        "intent_confidence": 0.8876,
+        "retrieval_score": 0.4489,
+        "evidence_count": 5,
+        "intent_margin": 0.8687,
+        "escalation_probability": 0.8756,
         "risk_flags": []
       }
     },
@@ -3046,12 +3206,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.6802 < 0.75).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.9472 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.9723,
-        "retrieval_score": 0.6802,
-        "evidence_count": 4,
-        "intent_margin": 0.9668,
+        "intent_confidence": 0.9749,
+        "retrieval_score": 0.5368,
+        "evidence_count": 5,
+        "intent_margin": 0.9706,
+        "escalation_probability": 0.9472,
         "risk_flags": []
       }
     },
@@ -3064,12 +3225,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.5476 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.9455 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7814,
-        "retrieval_score": 0.5476,
-        "evidence_count": 0,
-        "intent_margin": 0.7182,
+        "intent_confidence": 0.8951,
+        "retrieval_score": 0.3795,
+        "evidence_count": 3,
+        "intent_margin": 0.8629,
+        "escalation_probability": 0.9455,
         "risk_flags": []
       }
     },
@@ -3082,12 +3244,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Low intent confidence (0.3517 < 0.70). | Novel or unsupported situation: historical similarity (0.6093 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.6581 >= 0.55). | Low intent confidence (0.3056 < 0.40).",
       "signals": {
-        "intent_confidence": 0.3517,
-        "retrieval_score": 0.6093,
-        "evidence_count": 0,
-        "intent_margin": 0.2203,
+        "intent_confidence": 0.3056,
+        "retrieval_score": 0.3939,
+        "evidence_count": 5,
+        "intent_margin": 0.1474,
+        "escalation_probability": 0.6581,
         "risk_flags": []
       }
     },
@@ -3100,12 +3263,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.6659 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8826 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7839,
-        "retrieval_score": 0.6659,
-        "evidence_count": 0,
-        "intent_margin": 0.729,
+        "intent_confidence": 0.845,
+        "retrieval_score": 0.5456,
+        "evidence_count": 3,
+        "intent_margin": 0.7944,
+        "escalation_probability": 0.8826,
         "risk_flags": []
       }
     },
@@ -3118,12 +3282,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Low intent confidence (0.5126 < 0.70). | Novel or unsupported situation: historical similarity (0.6614 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8399 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.5126,
-        "retrieval_score": 0.6614,
-        "evidence_count": 0,
-        "intent_margin": 0.3187,
+        "intent_confidence": 0.5022,
+        "retrieval_score": 0.35,
+        "evidence_count": 2,
+        "intent_margin": 0.3288,
+        "escalation_probability": 0.8399,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -3138,12 +3303,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Low intent confidence (0.6341 < 0.70). | Novel or unsupported situation: historical similarity (0.6648 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.7620 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6341,
-        "retrieval_score": 0.6648,
-        "evidence_count": 0,
-        "intent_margin": 0.5404,
+        "intent_confidence": 0.752,
+        "retrieval_score": 0.3631,
+        "evidence_count": 5,
+        "intent_margin": 0.688,
+        "escalation_probability": 0.762,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -3158,12 +3324,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Low intent confidence (0.6820 < 0.70). | Novel or unsupported situation: historical similarity (0.7295 < 0.75).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8042 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.682,
-        "retrieval_score": 0.7295,
-        "evidence_count": 3,
-        "intent_margin": 0.6134,
+        "intent_confidence": 0.7859,
+        "retrieval_score": 0.3918,
+        "evidence_count": 5,
+        "intent_margin": 0.7414,
+        "escalation_probability": 0.8042,
         "risk_flags": []
       }
     },
@@ -3176,12 +3343,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Low intent confidence (0.4515 < 0.70). | Novel or unsupported situation: historical similarity (0.7086 < 0.75).",
+      "reason": "High ML escalation risk score (0.6298 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.4515,
-        "retrieval_score": 0.7086,
+        "intent_confidence": 0.5836,
+        "retrieval_score": 0.5126,
         "evidence_count": 5,
-        "intent_margin": 0.2188,
+        "intent_margin": 0.4037,
+        "escalation_probability": 0.6298,
         "risk_flags": []
       }
     },
@@ -3194,12 +3362,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.6914 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8077 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7734,
-        "retrieval_score": 0.6914,
-        "evidence_count": 0,
-        "intent_margin": 0.6846,
+        "intent_confidence": 0.7524,
+        "retrieval_score": 0.416,
+        "evidence_count": 5,
+        "intent_margin": 0.6873,
+        "escalation_probability": 0.8077,
         "risk_flags": []
       }
     },
@@ -3212,12 +3381,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Low intent confidence (0.4754 < 0.70). | Novel or unsupported situation: historical similarity (0.5734 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.7872 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.4754,
-        "retrieval_score": 0.5734,
-        "evidence_count": 0,
-        "intent_margin": 0.0351,
+        "intent_confidence": 0.6139,
+        "retrieval_score": 0.4146,
+        "evidence_count": 5,
+        "intent_margin": 0.2656,
+        "escalation_probability": 0.7872,
         "risk_flags": []
       }
     },
@@ -3230,12 +3400,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Low intent confidence (0.6262 < 0.70). | Novel or unsupported situation: historical similarity (0.6510 < 0.75).",
+      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8184 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6262,
-        "retrieval_score": 0.651,
-        "evidence_count": 1,
-        "intent_margin": 0.5468,
+        "intent_confidence": 0.7135,
+        "retrieval_score": 0.3078,
+        "evidence_count": 2,
+        "intent_margin": 0.664,
+        "escalation_probability": 0.8184,
         "risk_flags": [
           "ACCOUNT_COMPROMISE"
         ]
@@ -3250,12 +3421,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.6659 < 0.75).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8804 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.79,
-        "retrieval_score": 0.6659,
-        "evidence_count": 3,
-        "intent_margin": 0.7526,
+        "intent_confidence": 0.8289,
+        "retrieval_score": 0.2564,
+        "evidence_count": 5,
+        "intent_margin": 0.8011,
+        "escalation_probability": 0.8804,
         "risk_flags": []
       }
     },
@@ -3268,12 +3440,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.7067 < 0.75).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8727 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8647,
-        "retrieval_score": 0.7067,
+        "intent_confidence": 0.8246,
+        "retrieval_score": 0.3806,
         "evidence_count": 5,
-        "intent_margin": 0.8263,
+        "intent_margin": 0.7684,
+        "escalation_probability": 0.8727,
         "risk_flags": []
       }
     },
@@ -3286,12 +3459,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling.",
+      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8641 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.9157,
-        "retrieval_score": 0.786,
+        "intent_confidence": 0.937,
+        "retrieval_score": 0.4583,
         "evidence_count": 5,
-        "intent_margin": 0.8913,
+        "intent_margin": 0.9179,
+        "escalation_probability": 0.8641,
         "risk_flags": [
           "ACCOUNT_COMPROMISE"
         ]
@@ -3306,12 +3480,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Low intent confidence (0.4982 < 0.70). | Novel or unsupported situation: historical similarity (0.5997 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.7138 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.4982,
-        "retrieval_score": 0.5997,
-        "evidence_count": 0,
-        "intent_margin": 0.1277,
+        "intent_confidence": 0.5184,
+        "retrieval_score": 0.3571,
+        "evidence_count": 1,
+        "intent_margin": 0.1189,
+        "escalation_probability": 0.7138,
         "risk_flags": []
       }
     },
@@ -3324,12 +3499,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Novel or unsupported situation: historical similarity (0.7271 < 0.75).",
+      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8926 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8562,
-        "retrieval_score": 0.7271,
-        "evidence_count": 4,
-        "intent_margin": 0.7993,
+        "intent_confidence": 0.9426,
+        "retrieval_score": 0.5444,
+        "evidence_count": 5,
+        "intent_margin": 0.9078,
+        "escalation_probability": 0.8926,
         "risk_flags": [
           "ACCOUNT_COMPROMISE"
         ]
@@ -3344,12 +3520,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling.",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.9257 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.9853,
-        "retrieval_score": 0.8674,
+        "intent_confidence": 0.9964,
+        "retrieval_score": 0.4141,
         "evidence_count": 5,
-        "intent_margin": 0.9822,
+        "intent_margin": 0.9955,
+        "escalation_probability": 0.9257,
         "risk_flags": []
       }
     },
@@ -3362,12 +3539,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling.",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8918 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.981,
-        "retrieval_score": 0.7698,
+        "intent_confidence": 0.9656,
+        "retrieval_score": 0.3647,
         "evidence_count": 5,
-        "intent_margin": 0.9768,
+        "intent_margin": 0.9579,
+        "escalation_probability": 0.8918,
         "risk_flags": []
       }
     },
@@ -3380,12 +3558,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling.",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8320 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8099,
-        "retrieval_score": 0.8175,
-        "evidence_count": 4,
-        "intent_margin": 0.7579,
+        "intent_confidence": 0.8272,
+        "retrieval_score": 0.4047,
+        "evidence_count": 5,
+        "intent_margin": 0.774,
+        "escalation_probability": 0.832,
         "risk_flags": []
       }
     },
@@ -3398,12 +3577,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling.",
+      "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.9256 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8403,
-        "retrieval_score": 0.8339,
-        "evidence_count": 5,
-        "intent_margin": 0.7376,
+        "intent_confidence": 0.8817,
+        "retrieval_score": 0.339,
+        "evidence_count": 1,
+        "intent_margin": 0.7989,
+        "escalation_probability": 0.9256,
         "risk_flags": [
           "ACCOUNT_COMPROMISE"
         ]
@@ -3418,12 +3598,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Low intent confidence (0.5950 < 0.70). | Novel or unsupported situation: historical similarity (0.6300 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.7575 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.595,
-        "retrieval_score": 0.63,
-        "evidence_count": 0,
-        "intent_margin": 0.4809,
+        "intent_confidence": 0.6632,
+        "retrieval_score": 0.2873,
+        "evidence_count": 3,
+        "intent_margin": 0.5385,
+        "escalation_probability": 0.7575,
         "risk_flags": []
       }
     },
@@ -3436,12 +3617,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Low intent confidence (0.6934 < 0.70). | Novel or unsupported situation: historical similarity (0.5444 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8617 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.6934,
-        "retrieval_score": 0.5444,
-        "evidence_count": 0,
-        "intent_margin": 0.6319,
+        "intent_confidence": 0.7999,
+        "retrieval_score": 0.2774,
+        "evidence_count": 4,
+        "intent_margin": 0.753,
+        "escalation_probability": 0.8617,
         "risk_flags": []
       }
     },
@@ -3454,12 +3636,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Low intent confidence (0.4650 < 0.70). | Novel or unsupported situation: historical similarity (0.6558 < 0.75).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8063 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.465,
-        "retrieval_score": 0.6558,
-        "evidence_count": 1,
-        "intent_margin": 0.0273,
+        "intent_confidence": 0.6199,
+        "retrieval_score": 0.2965,
+        "evidence_count": 2,
+        "intent_margin": 0.3377,
+        "escalation_probability": 0.8063,
         "risk_flags": []
       }
     },
@@ -3472,12 +3655,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Low intent confidence (0.4365 < 0.70). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.7425 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.4365,
-        "retrieval_score": 0.783,
-        "evidence_count": 0,
-        "intent_margin": 0.0613,
+        "intent_confidence": 0.4758,
+        "retrieval_score": 0.3427,
+        "evidence_count": 1,
+        "intent_margin": 0.1498,
+        "escalation_probability": 0.7425,
         "risk_flags": []
       }
     },
@@ -3490,12 +3674,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Low intent confidence (0.4648 < 0.70). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.7839 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.4648,
-        "retrieval_score": 0.8202,
-        "evidence_count": 0,
-        "intent_margin": 0.051,
+        "intent_confidence": 0.4865,
+        "retrieval_score": 0.363,
+        "evidence_count": 4,
+        "intent_margin": 0.0687,
+        "escalation_probability": 0.7839,
         "risk_flags": []
       }
     },
@@ -3508,12 +3693,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.5757 < 0.70). | Novel or unsupported situation: historical similarity (0.5932 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.7858 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.5757,
-        "retrieval_score": 0.5932,
-        "evidence_count": 0,
-        "intent_margin": 0.4785,
+        "intent_confidence": 0.4376,
+        "retrieval_score": 0.2359,
+        "evidence_count": 3,
+        "intent_margin": 0.2964,
+        "escalation_probability": 0.7858,
         "risk_flags": []
       }
     },
@@ -3524,14 +3710,15 @@
       "ground_truth_intent": "TECHNICAL_AND_PLATFORM_ISSUES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5227 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.81), strong historical grounding (sim: 0.28, precedents: 2), low ML escalation risk (0.49), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.813,
-        "retrieval_score": 0.5227,
-        "evidence_count": 0,
-        "intent_margin": 0.7597,
+        "intent_confidence": 0.8078,
+        "retrieval_score": 0.2797,
+        "evidence_count": 2,
+        "intent_margin": 0.719,
+        "escalation_probability": 0.4942,
         "risk_flags": []
       }
     },
@@ -3544,12 +3731,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.95, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.59, precedents: 5), low ML escalation risk (0.15), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9868,
-        "retrieval_score": 0.9474,
+        "intent_confidence": 0.9944,
+        "retrieval_score": 0.5878,
         "evidence_count": 5,
-        "intent_margin": 0.9842,
+        "intent_margin": 0.9935,
+        "escalation_probability": 0.1505,
         "risk_flags": []
       }
     },
@@ -3562,12 +3750,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.95), strong historical grounding (sim: 0.75, precedents: 4), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.41, precedents: 5), low ML escalation risk (0.15), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.952,
-        "retrieval_score": 0.7531,
-        "evidence_count": 4,
-        "intent_margin": 0.9419,
+        "intent_confidence": 0.9848,
+        "retrieval_score": 0.415,
+        "evidence_count": 5,
+        "intent_margin": 0.9816,
+        "escalation_probability": 0.155,
         "risk_flags": []
       }
     },
@@ -3580,12 +3769,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5734 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.7442 >= 0.55). | Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.8777,
-        "retrieval_score": 0.5734,
+        "intent_confidence": 0.9145,
+        "retrieval_score": 0.3765,
         "evidence_count": 0,
-        "intent_margin": 0.8551,
+        "intent_margin": 0.9034,
+        "escalation_probability": 0.7442,
         "risk_flags": []
       }
     },
@@ -3596,14 +3786,15 @@
       "ground_truth_intent": "TECHNICAL_AND_PLATFORM_ISSUES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5241 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (1.00), strong historical grounding (sim: 0.31, precedents: 5), low ML escalation risk (0.26), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9999,
-        "retrieval_score": 0.5241,
-        "evidence_count": 0,
-        "intent_margin": 0.9999,
+        "intent_confidence": 1.0,
+        "retrieval_score": 0.3056,
+        "evidence_count": 5,
+        "intent_margin": 1.0,
+        "escalation_probability": 0.2631,
         "risk_flags": []
       }
     },
@@ -3616,12 +3807,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.97), strong historical grounding (sim: 0.95, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.58, precedents: 5), low ML escalation risk (0.18), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9709,
-        "retrieval_score": 0.9543,
+        "intent_confidence": 0.9879,
+        "retrieval_score": 0.5837,
         "evidence_count": 5,
-        "intent_margin": 0.9655,
+        "intent_margin": 0.9857,
+        "escalation_probability": 0.1759,
         "risk_flags": []
       }
     },
@@ -3632,14 +3824,15 @@
       "ground_truth_intent": "TECHNICAL_AND_PLATFORM_ISSUES",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5897 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.94), strong historical grounding (sim: 0.25, precedents: 2), low ML escalation risk (0.50), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9469,
-        "retrieval_score": 0.5897,
-        "evidence_count": 0,
-        "intent_margin": 0.9381,
+        "intent_confidence": 0.937,
+        "retrieval_score": 0.2514,
+        "evidence_count": 2,
+        "intent_margin": 0.9253,
+        "escalation_probability": 0.4992,
         "risk_flags": []
       }
     },
@@ -3650,14 +3843,15 @@
       "ground_truth_intent": "TECHNICAL_AND_PLATFORM_ISSUES",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6625 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.93), strong historical grounding (sim: 0.38, precedents: 5), low ML escalation risk (0.23), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9087,
-        "retrieval_score": 0.6625,
-        "evidence_count": 4,
-        "intent_margin": 0.8913,
+        "intent_confidence": 0.9281,
+        "retrieval_score": 0.3776,
+        "evidence_count": 5,
+        "intent_margin": 0.918,
+        "escalation_probability": 0.2311,
         "risk_flags": []
       }
     },
@@ -3670,12 +3864,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.3184 < 0.70). | Novel or unsupported situation: historical similarity (0.6209 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.5643 >= 0.55). | Low intent confidence (0.2880 < 0.40).",
       "signals": {
-        "intent_confidence": 0.3184,
-        "retrieval_score": 0.6209,
-        "evidence_count": 0,
-        "intent_margin": 0.1321,
+        "intent_confidence": 0.288,
+        "retrieval_score": 0.3382,
+        "evidence_count": 1,
+        "intent_margin": 0.0926,
+        "escalation_probability": 0.5643,
         "risk_flags": []
       }
     },
@@ -3686,14 +3881,15 @@
       "ground_truth_intent": "TECHNICAL_AND_PLATFORM_ISSUES",
       "difficulty": "medium",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.6726 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.29, precedents: 4), low ML escalation risk (0.24), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9762,
-        "retrieval_score": 0.6726,
-        "evidence_count": 3,
-        "intent_margin": 0.9724,
+        "intent_confidence": 0.991,
+        "retrieval_score": 0.2868,
+        "evidence_count": 4,
+        "intent_margin": 0.9895,
+        "escalation_probability": 0.2404,
         "risk_flags": []
       }
     },
@@ -3706,12 +3902,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.78, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.39, precedents: 5), low ML escalation risk (0.22), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9834,
-        "retrieval_score": 0.7817,
+        "intent_confidence": 0.9902,
+        "retrieval_score": 0.3861,
         "evidence_count": 5,
-        "intent_margin": 0.9801,
+        "intent_margin": 0.9881,
+        "escalation_probability": 0.2246,
         "risk_flags": []
       }
     },
@@ -3722,14 +3919,15 @@
       "ground_truth_intent": "TECHNICAL_AND_PLATFORM_ISSUES",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.5608 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.60), strong historical grounding (sim: 0.33, precedents: 2), low ML escalation risk (0.26), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.5608,
-        "retrieval_score": 0.8274,
-        "evidence_count": 5,
-        "intent_margin": 0.3516,
+        "intent_confidence": 0.6019,
+        "retrieval_score": 0.3261,
+        "evidence_count": 2,
+        "intent_margin": 0.4256,
+        "escalation_probability": 0.2635,
         "risk_flags": []
       }
     },
@@ -3742,12 +3940,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "ESCALATE",
       "is_correct": true,
-      "reason": "Low intent confidence (0.5954 < 0.70).",
+      "reason": "Insufficient verified historical precedents matching intent (0 < 1).",
       "signals": {
-        "intent_confidence": 0.5954,
-        "retrieval_score": 0.7511,
-        "evidence_count": 5,
-        "intent_margin": 0.2477,
+        "intent_confidence": 0.6583,
+        "retrieval_score": 0.344,
+        "evidence_count": 0,
+        "intent_margin": 0.3599,
+        "escalation_probability": 0.2178,
         "risk_flags": []
       }
     },
@@ -3760,12 +3959,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6965 < 0.75).",
+      "reason": "High ML escalation risk score (0.6553 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.8513,
-        "retrieval_score": 0.6965,
-        "evidence_count": 4,
-        "intent_margin": 0.7719,
+        "intent_confidence": 0.8403,
+        "retrieval_score": 0.3604,
+        "evidence_count": 3,
+        "intent_margin": 0.7381,
+        "escalation_probability": 0.6553,
         "risk_flags": []
       }
     },
@@ -3776,14 +3976,15 @@
       "ground_truth_intent": "RETURNS_AND_EXCHANGES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.5925 < 0.70).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.58), strong historical grounding (sim: 0.43, precedents: 4), low ML escalation risk (0.29), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.5925,
-        "retrieval_score": 0.7956,
-        "evidence_count": 5,
-        "intent_margin": 0.4714,
+        "intent_confidence": 0.5839,
+        "retrieval_score": 0.4319,
+        "evidence_count": 4,
+        "intent_margin": 0.4912,
+        "escalation_probability": 0.2923,
         "risk_flags": []
       }
     },
@@ -3796,12 +3997,13 @@
       "ground_truth_decision": "ESCALATE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": false,
-      "reason": "High intent confidence (0.92), strong historical grounding (sim: 0.76, precedents: 4), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.35, precedents: 2), low ML escalation risk (0.27), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9227,
-        "retrieval_score": 0.7604,
-        "evidence_count": 4,
-        "intent_margin": 0.8855,
+        "intent_confidence": 0.9768,
+        "retrieval_score": 0.3467,
+        "evidence_count": 2,
+        "intent_margin": 0.9657,
+        "escalation_probability": 0.2669,
         "risk_flags": []
       }
     },
@@ -3814,12 +4016,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.79), strong historical grounding (sim: 0.77, precedents: 4), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.75), strong historical grounding (sim: 0.39, precedents: 4), low ML escalation risk (0.41), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.7924,
-        "retrieval_score": 0.7668,
+        "intent_confidence": 0.7529,
+        "retrieval_score": 0.3908,
         "evidence_count": 4,
-        "intent_margin": 0.7359,
+        "intent_margin": 0.6906,
+        "escalation_probability": 0.4114,
         "risk_flags": []
       }
     },
@@ -3830,14 +4033,15 @@
       "ground_truth_intent": "RETURNS_AND_EXCHANGES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6477 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.80, precedents: 5), low ML escalation risk (0.29), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9975,
-        "retrieval_score": 0.6477,
-        "evidence_count": 0,
-        "intent_margin": 0.9966,
+        "intent_confidence": 0.9934,
+        "retrieval_score": 0.8001,
+        "evidence_count": 5,
+        "intent_margin": 0.9917,
+        "escalation_probability": 0.2888,
         "risk_flags": []
       }
     },
@@ -3850,12 +4054,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.96), strong historical grounding (sim: 0.80, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.51, precedents: 5), low ML escalation risk (0.17), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9646,
-        "retrieval_score": 0.8001,
+        "intent_confidence": 0.9829,
+        "retrieval_score": 0.506,
         "evidence_count": 5,
-        "intent_margin": 0.9531,
+        "intent_margin": 0.978,
+        "escalation_probability": 0.1664,
         "risk_flags": []
       }
     },
@@ -3866,14 +4071,15 @@
       "ground_truth_intent": "RETURNS_AND_EXCHANGES",
       "difficulty": "easy",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.6829 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.43, precedents: 4), low ML escalation risk (0.17), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9795,
-        "retrieval_score": 0.6829,
-        "evidence_count": 3,
-        "intent_margin": 0.9731,
+        "intent_confidence": 0.9788,
+        "retrieval_score": 0.4317,
+        "evidence_count": 4,
+        "intent_margin": 0.9716,
+        "escalation_probability": 0.1671,
         "risk_flags": []
       }
     },
@@ -3884,14 +4090,15 @@
       "ground_truth_intent": "RETURNS_AND_EXCHANGES",
       "difficulty": "medium",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7368 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.88), strong historical grounding (sim: 0.29, precedents: 5), low ML escalation risk (0.53), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.8775,
-        "retrieval_score": 0.7368,
-        "evidence_count": 2,
-        "intent_margin": 0.8447,
+        "intent_confidence": 0.8841,
+        "retrieval_score": 0.2893,
+        "evidence_count": 5,
+        "intent_margin": 0.8588,
+        "escalation_probability": 0.5315,
         "risk_flags": []
       }
     },
@@ -3904,12 +4111,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.5004 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "reason": "High ML escalation risk score (0.5510 >= 0.55).",
       "signals": {
-        "intent_confidence": 0.7793,
-        "retrieval_score": 0.5004,
-        "evidence_count": 0,
-        "intent_margin": 0.718,
+        "intent_confidence": 0.7528,
+        "retrieval_score": 0.3482,
+        "evidence_count": 4,
+        "intent_margin": 0.6958,
+        "escalation_probability": 0.551,
         "risk_flags": []
       }
     },
@@ -3922,12 +4130,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | Novel or unsupported situation: historical similarity (0.6542 < 0.75).",
+      "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
       "signals": {
-        "intent_confidence": 0.8436,
-        "retrieval_score": 0.6542,
-        "evidence_count": 1,
-        "intent_margin": 0.7799,
+        "intent_confidence": 0.8734,
+        "retrieval_score": 0.4174,
+        "evidence_count": 4,
+        "intent_margin": 0.8163,
+        "escalation_probability": 0.4899,
         "risk_flags": [
           "PII_LEAK_IN_PUBLIC"
         ]
@@ -3942,12 +4151,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.94), strong historical grounding (sim: 0.81, precedents: 5), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.97), strong historical grounding (sim: 0.37, precedents: 5), low ML escalation risk (0.16), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9393,
-        "retrieval_score": 0.8053,
+        "intent_confidence": 0.9721,
+        "retrieval_score": 0.3682,
         "evidence_count": 5,
-        "intent_margin": 0.9245,
+        "intent_margin": 0.9635,
+        "escalation_probability": 0.1569,
         "risk_flags": []
       }
     },
@@ -3960,12 +4170,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "ESCALATE",
       "is_correct": false,
-      "reason": "Low intent confidence (0.2797 < 0.70). | Novel or unsupported situation: historical similarity (0.7016 < 0.75).",
+      "reason": "Low intent confidence (0.2457 < 0.40).",
       "signals": {
-        "intent_confidence": 0.2797,
-        "retrieval_score": 0.7016,
-        "evidence_count": 4,
-        "intent_margin": 0.101,
+        "intent_confidence": 0.2457,
+        "retrieval_score": 0.5173,
+        "evidence_count": 3,
+        "intent_margin": 0.1083,
+        "escalation_probability": 0.3833,
         "risk_flags": []
       }
     },
@@ -3976,14 +4187,15 @@
       "ground_truth_intent": "RETURNS_AND_EXCHANGES",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Novel or unsupported situation: historical similarity (0.7136 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.93), strong historical grounding (sim: 0.38, precedents: 5), low ML escalation risk (0.41), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.867,
-        "retrieval_score": 0.7136,
+        "intent_confidence": 0.9271,
+        "retrieval_score": 0.3811,
         "evidence_count": 5,
-        "intent_margin": 0.7802,
+        "intent_margin": 0.8832,
+        "escalation_probability": 0.4055,
         "risk_flags": []
       }
     },
@@ -3996,12 +4208,13 @@
       "ground_truth_decision": "AUTO_HANDLE",
       "predicted_decision": "AUTO_HANDLE",
       "is_correct": true,
-      "reason": "High intent confidence (0.90), strong historical grounding (sim: 0.87, precedents: 2), and zero safety risk flags detected.",
+      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.50, precedents: 2), low ML escalation risk (0.42), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.899,
-        "retrieval_score": 0.8668,
+        "intent_confidence": 0.9763,
+        "retrieval_score": 0.4981,
         "evidence_count": 2,
-        "intent_margin": 0.8588,
+        "intent_margin": 0.9682,
+        "escalation_probability": 0.4177,
         "risk_flags": []
       }
     },
@@ -4012,14 +4225,15 @@
       "ground_truth_intent": "RETURNS_AND_EXCHANGES",
       "difficulty": "hard",
       "ground_truth_decision": "ESCALATE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": true,
-      "reason": "Novel or unsupported situation: historical similarity (0.6829 < 0.75).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": false,
+      "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.35, precedents: 5), low ML escalation risk (0.34), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.9899,
-        "retrieval_score": 0.6829,
-        "evidence_count": 1,
-        "intent_margin": 0.9808,
+        "intent_confidence": 0.9835,
+        "retrieval_score": 0.3468,
+        "evidence_count": 5,
+        "intent_margin": 0.9691,
+        "escalation_probability": 0.3353,
         "risk_flags": []
       }
     },
@@ -4030,14 +4244,15 @@
       "ground_truth_intent": "RETURNS_AND_EXCHANGES",
       "difficulty": "hard",
       "ground_truth_decision": "AUTO_HANDLE",
-      "predicted_decision": "ESCALATE",
-      "is_correct": false,
-      "reason": "Low intent confidence (0.6312 < 0.70). | Novel or unsupported situation: historical similarity (0.6977 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+      "predicted_decision": "AUTO_HANDLE",
+      "is_correct": true,
+      "reason": "High intent confidence (0.75), strong historical grounding (sim: 0.38, precedents: 5), low ML escalation risk (0.32), and zero safety risk flags detected.",
       "signals": {
-        "intent_confidence": 0.6312,
-        "retrieval_score": 0.6977,
-        "evidence_count": 0,
-        "intent_margin": 0.44,
+        "intent_confidence": 0.751,
+        "retrieval_score": 0.3759,
+        "evidence_count": 5,
+        "intent_margin": 0.638,
+        "escalation_probability": 0.3195,
         "risk_flags": []
       }
     }

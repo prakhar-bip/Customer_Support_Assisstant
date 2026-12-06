@@ -61,16 +61,22 @@ def run_baseline():
     y_true = [r["intent"] for r in golden_records]
 
     # 2. Prevent Data Leakage & Determine Majority Intent from Training Pool
-    if not os.path.exists(CLEAN_DATA_PATH):
-        print(f"Error: Clean dataset not found at {CLEAN_DATA_PATH}")
+    kb_fallback_path = "data/processed/historical_knowledge_base.jsonl"
+    if os.path.exists(CLEAN_DATA_PATH):
+        print(f"\nLoading clean dataset from {CLEAN_DATA_PATH}...")
+        df_clean = pd.read_csv(CLEAN_DATA_PATH)
+        total_clean = len(df_clean)
+        df_train = df_clean[~df_clean["conversation_id"].isin(golden_ids)].copy()
+    elif os.path.exists(kb_fallback_path):
+        print(f"\nClean CSV not found; loading quarantined knowledge base from {kb_fallback_path}...")
+        with open(kb_fallback_path, "r", encoding="utf-8") as f:
+            kb_rows = [json.loads(line) for line in f if line.strip()]
+        df_clean = pd.DataFrame(kb_rows)
+        total_clean = len(df_clean)
+        df_train = df_clean[~df_clean["conversation_id"].isin(golden_ids)].copy()
+    else:
+        print(f"Error: Neither {CLEAN_DATA_PATH} nor {kb_fallback_path} found.")
         sys.exit(1)
-
-    print(f"\nLoading clean dataset from {CLEAN_DATA_PATH}...")
-    df_clean = pd.read_csv(CLEAN_DATA_PATH)
-    total_clean = len(df_clean)
-
-    # Strictly isolate training data
-    df_train = df_clean[~df_clean["conversation_id"].isin(golden_ids)].copy()
     train_count = len(df_train)
     leaked_ids = set(df_train["conversation_id"]).intersection(golden_ids)
 
@@ -185,7 +191,7 @@ def run_baseline():
             "A model that always predicts the majority intent achieves 14.0% accuracy on this "
             "stratified golden set solely by exploiting class prior frequency, but scores an abysmal "
             "2.46% Macro F1 because it has zero recall and zero precision across all other 9 customer "
-            "support intents. Any viable operational ML/LLM system must comfortably surpass these scores."
+            "support intents. Any viable operational ML system must comfortably surpass these scores."
         )
     }
 

@@ -1,22 +1,13 @@
 """
-Escalation Policy and Routing Engine for Customer Support Assistant (@AmazonHelp).
+Core ML Escalation Policy and Multi-Signal Routing Engine (@AmazonHelp).
 
-Implements an explicit, multi-signal decision policy to deterministically route
+Combines supervised ML signals with deterministic safety guardrails to route
 incoming messages to either:
-  - 'AUTO_HANDLE': Safe for automated resolution based on high intent confidence,
-                   strong historical precedent, and zero safety risk flags.
-  - 'ESCALATE': Requires human agent intervention due to low confidence,
-                high ambiguity, novel/unsupported situation, or safety-critical risks.
+  - 'AUTO_HANDLE': Safe for automated retrieval-grounded response synthesis.
+  - 'ESCALATE': Requires human agent intervention due to safety triggers,
+                high ML escalation risk, low intent confidence, or weak precedent match.
 
-Guarantees:
-  - Zero unconstrained LLM hallucinations.
-  - Transparent, auditable reasons for every routing decision.
-  - Measurable quantitative signals:
-      * intent_confidence: calibrated classifier probability P(y_top1|x)
-      * intent_margin: probability difference (P1 - P2) detecting ambiguity
-      * retrieval_score: top-1 FAISS cosine similarity
-      * evidence_count: count of high-similarity precedents (>= tau_sim) matching intent
-      * risk_flags: safety-critical pattern triggers
+Zero LLM dependencies.
 """
 
 import argparse
@@ -24,7 +15,8 @@ import json
 import os
 import re
 import sys
-from typing import Dict, Any, Optional, List
+from typing import Any, Dict, List, Optional
+import joblib
 
 # Ensure project root is on sys.path
 sys.path.insert(0, os.path.abspath("."))
@@ -32,61 +24,85 @@ sys.path.insert(0, os.path.abspath("."))
 from src.predict_intent import predict_intent
 from src.retrieve_resolutions import ResolutionRetriever
 
-# Default operating thresholds (calibrated on held-out validation data)
+DEFAULT_ESCALATION_MODEL_PATH = "models/escalation_classifier.joblib"
+
+# Default operating thresholds calibrated for Core ML TF-IDF + LSA similarity & ML signals
 DEFAULT_THRESHOLDS = {
-    "min_intent_confidence": 0.55,
-    "min_intent_margin": 0.20,
-    "min_retrieval_score": 0.65,
+    "min_intent_confidence": 0.45,
+    "min_intent_margin": 0.08,
+    "min_retrieval_score": 0.18,
     "min_evidence_count": 1,
-    "evidence_similarity_threshold": 0.65,
+    "evidence_similarity_threshold": 0.18,
+    "max_escalation_probability": 0.62,
 }
 
 # Safety Risk Patterns requiring mandatory human escalation
 SAFETY_PATTERNS = {
     "ACCOUNT_COMPROMISE": re.compile(
-        r'\b(hacked|compromised|unauthorized access|scammed|fraud|someone used my account|phishing|stolen account)\b',
-        re.I
+        r"\b(hacked|compromised|unauthorized access|scammed|fraud|someone used my account|phishing|stolen account)\b",
+        re.I,
     ),
     "LEGAL_REGULATORY_THREAT": re.compile(
-        r'\b(lawyer|attorney|legal action|court|consumer forum|consumer court|police|fir|sue you|suing|police complaint)\b',
-        re.I
+        r"\b(lawyer|attorney|legal action|court|consumer forum|consumer court|police|fir|sue you|suing|police complaint)\b",
+        re.I,
     ),
     "COURIER_MISCONDUCT": re.compile(
-        r'\b(driver.*(rude|abusive|threatened|assaulted|misbehaved|harass)|courier.*(stole|threw|dumped))\b',
-        re.I
+        r"\b(driver.*(rude|abusive|threatened|assaulted|misbehaved|harass)|courier.*(stole|threw|dumped))\b",
+        re.I,
     ),
     "FINANCIAL_DISPUTE_CHARGEBACK": re.compile(
-        r'\b(chargeback|bank dispute|disputed with bank|unauthorized charge|card fraud|a-?to-?z\s+claim|a\s+to\s+z\s+guarantee|guarantee\s+claim)\b',
-        re.I
+        r"\b(chargeback|bank dispute|disput(e|ed|ing)\s+(it\s+)?with\s+(my\s+)?bank|charged\s+twice|double\s+charged|unauthorized charge|card fraud|a-?to-?z\s+claim|a\s+to\s+z\s+guarantee|guarantee\s+claim)\b",
+        re.I,
     ),
     "FALSE_DELIVERY_DISPUTE": re.compile(
-        r'(\b(marked|says?|showing|status)\s+(as\s+)?delivered\b.*\b(not|never|hasn\'?t|haven\'?t|didn\'?t|where|arrived|received)\b|\b(not|never|hasn\'?t|haven\'?t|didn\'?t)\s+(delivered|received|arrived)\b.*\b(showing|says?|marked|status)\b)',
-        re.I
+        r"(\b(marked|says?|showing|status)\s+(as\s+)?delivered\b.*\b(not|never|hasn\'?t|haven\'?t|didn\'?t|where|arrived|received)\b|"
+        r"\b(not|never|hasn\'?t|haven\'?t|didn\'?t)\s+(delivered|received|arrived)\b.*\b(showing|says?|marked|status)\b)",
+        re.I,
     ),
     "HIGH_SEVERITY_PRODUCT_ISSUE": re.compile(
-        r'\b(tampered|counterfeit|fake|wrong item|dead on arrival|empty box|missing item inside)\b',
-        re.I
+        r"\b(tampered|counterfeit|fake|wrong item|dead on arrival|empty box|missing item inside)\b",
+        re.I,
     ),
     "PII_LEAK_IN_PUBLIC": re.compile(
-        r'(\b\d{3}-\d{7}-\d{7}\b|[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)',
-        re.I
-    )
+        r"(\b\d{3}-\d{7}-\d{7}\b|[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)",
+        re.I,
+    ),
 }
 
-# Mandatory Human Escalation Intents (categories that legally/operationally require humans)
+# Mandatory Human Escalation Intents
 MANDATORY_ESCALATION_INTENTS = {
     "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
-    "ACCOUNT_ACCESS_AND_SECURITY"
+    "ACCOUNT_ACCESS_AND_SECURITY",
 }
 
-_retriever_instance = None
+_retriever_instance: Optional[ResolutionRetriever] = None
+_escalation_model_cache: Dict[str, Any] = {}
+
 
 def get_retriever() -> ResolutionRetriever:
-    """Lazy load and cache FAISS ResolutionRetriever."""
+    """Lazy load and cache Core ML ResolutionRetriever."""
     global _retriever_instance
     if _retriever_instance is None:
         _retriever_instance = ResolutionRetriever()
     return _retriever_instance
+
+
+def get_escalation_model(model_path: str = DEFAULT_ESCALATION_MODEL_PATH):
+    """Lazy load and cache Core ML escalation classifier if present."""
+    if model_path not in _escalation_model_cache:
+        if os.path.exists(model_path):
+            _escalation_model_cache[model_path] = joblib.load(model_path)
+        else:
+            _escalation_model_cache[model_path] = None
+    return _escalation_model_cache[model_path]
+
+
+def clear_escalation_caches() -> None:
+    """Clear cached retriever and escalation model instances."""
+    global _retriever_instance
+    _retriever_instance = None
+    _escalation_model_cache.clear()
+
 
 def detect_safety_risks(text: str) -> List[str]:
     """Scan incoming customer message for safety-critical pattern triggers."""
@@ -96,28 +112,26 @@ def detect_safety_risks(text: str) -> List[str]:
             detected.append(risk_name)
     return detected
 
+
+def predict_escalation_probability(text: str, model_path: str = DEFAULT_ESCALATION_MODEL_PATH) -> float:
+    """Predict Core ML escalation risk probability P(ESCALATE | text)."""
+    if not text or not text.strip():
+        return 0.0
+    model = get_escalation_model(model_path)
+    if model is None:
+        return 0.0
+    prob = float(model.predict_proba([text])[0][1])
+    return round(prob, 4)
+
+
 def extract_decision_signals(
     text: str,
     top_k: int = 5,
-    evidence_sim_threshold: float = 0.65,
-    retriever: Optional[ResolutionRetriever] = None
+    evidence_sim_threshold: float = 0.18,
+    retriever: Optional[ResolutionRetriever] = None,
+    escalation_model_path: str = DEFAULT_ESCALATION_MODEL_PATH,
 ) -> Dict[str, Any]:
-    """
-    Extract all measurable signals required for the routing decision.
-
-    Returns:
-        dict: {
-            "predicted_intent": str,
-            "intent_confidence": float,
-            "intent_margin": float,
-            "top_probabilities": dict,
-            "retrieval_score": float,
-            "evidence_count": int,
-            "retrieved_cases": list,
-            "risk_flags": list,
-            "is_mandatory_intent": bool
-        }
-    """
+    """Extract all measurable Core ML signals required for the routing decision."""
     # 1. Intent Classifier Signals
     intent_res = predict_intent(text)
     pred_intent = intent_res["predicted_intent"]
@@ -129,21 +143,24 @@ def extract_decision_signals(
     p2 = prob_values[1] if len(prob_values) > 1 else 0.0
     intent_margin = round(p1 - p2, 4)
 
-    # 2. Retrieval Signals from Historical Knowledge Base
+    # 2. Core ML Retrieval Signals from Historical Knowledge Base
     if retriever is None:
         retriever = get_retriever()
 
     retrieved = retriever.retrieve(text, top_k=top_k)
-    top_sim = round(retrieved[0].get("similarity_score", retrieved[0].get("similarity", 0.0)), 4) if retrieved else 0.0
+    top_sim = round(retrieved[0].get("similarity_score", 0.0), 4) if retrieved else 0.0
 
-    # Evidence count: precedents with sim >= threshold AND matching predicted intent
     matching_evidence = [
-        c for c in retrieved
-        if c.get("similarity_score", c.get("similarity", 0.0)) >= evidence_sim_threshold and c.get("intent") == pred_intent
+        c
+        for c in retrieved
+        if c.get("similarity_score", 0.0) >= evidence_sim_threshold and c.get("intent") == pred_intent
     ]
     evidence_count = len(matching_evidence)
 
-    # 3. Safety Risk Signals
+    # 3. Core ML Escalation Risk Classifier Signal
+    esc_prob = predict_escalation_probability(text, model_path=escalation_model_path)
+
+    # 4. Deterministic Safety Risk Signals
     risk_flags = detect_safety_risks(text)
     is_mandatory_intent = pred_intent in MANDATORY_ESCALATION_INTENTS
 
@@ -154,40 +171,20 @@ def extract_decision_signals(
         "top_probabilities": dict(list(all_probs.items())[:3]),
         "retrieval_score": top_sim,
         "evidence_count": evidence_count,
+        "escalation_probability": esc_prob,
         "retrieved_cases": retrieved,
         "risk_flags": risk_flags,
-        "is_mandatory_intent": is_mandatory_intent
+        "is_mandatory_intent": is_mandatory_intent,
     }
+
 
 def make_routing_decision(
     text: str,
     thresholds: Optional[Dict[str, float]] = None,
     signals: Optional[Dict[str, Any]] = None,
-    retriever: Optional[ResolutionRetriever] = None
+    retriever: Optional[ResolutionRetriever] = None,
 ) -> Dict[str, Any]:
-    """
-    Apply the explicit multi-signal decision policy to route customer query.
-
-    Args:
-        text (str): Customer message.
-        thresholds (dict, optional): Custom thresholds dictionary.
-        signals (dict, optional): Pre-computed signals dictionary to avoid recomputation.
-        retriever (ResolutionRetriever, optional): Shared retriever instance.
-
-    Returns:
-        dict: Standardized output schema:
-        {
-          "decision": "AUTO_HANDLE" | "ESCALATE",
-          "reason": "...",
-          "signals": {
-              "intent_confidence": float,
-              "retrieval_score": float,
-              "evidence_count": int,
-              "intent_margin": float,
-              "risk_flags": list
-          }
-        }
-    """
+    """Apply the multi-signal Core ML + safety decision policy to route a customer query."""
     t = DEFAULT_THRESHOLDS.copy()
     if thresholds:
         t.update(thresholds)
@@ -196,22 +193,19 @@ def make_routing_decision(
         signals = extract_decision_signals(
             text,
             top_k=5,
-            evidence_sim_threshold=t["evidence_similarity_threshold"],
-            retriever=retriever
+            evidence_sim_threshold=t.get("evidence_similarity_threshold", 0.18),
+            retriever=retriever,
         )
 
-    # Signal variables
     pred_intent = signals["predicted_intent"]
     conf = signals["intent_confidence"]
     margin = signals["intent_margin"]
     sim = signals["retrieval_score"]
     ev_count = signals["evidence_count"]
+    esc_prob = signals.get("escalation_probability", 0.0)
     risk_flags = signals["risk_flags"]
     is_mandatory = signals["is_mandatory_intent"]
 
-    # -------------------------------------------------------------
-    # Explicit Decision Policy Evaluation
-    # -------------------------------------------------------------
     escalate_reasons = []
 
     # Check 1: Deterministic Safety Risk Triggers
@@ -227,7 +221,14 @@ def make_routing_decision(
             f"Intent '{pred_intent}' is a sensitive category requiring verified human handling."
         )
 
-    # Check 3: Intent Classification Ambiguity / Low Confidence
+    # Check 3: Core ML Escalation Risk Classifier
+    max_esc_prob = t.get("max_escalation_probability", 0.62)
+    if esc_prob >= max_esc_prob:
+        escalate_reasons.append(
+            f"High ML escalation risk score ({esc_prob:.4f} >= {max_esc_prob:.2f})."
+        )
+
+    # Check 4: Intent Classification Ambiguity / Low Confidence
     if conf < t["min_intent_confidence"]:
         escalate_reasons.append(
             f"Low intent confidence ({conf:.4f} < {t['min_intent_confidence']:.2f})."
@@ -237,21 +238,18 @@ def make_routing_decision(
             f"High intent ambiguity (margin {margin:.4f} < {t['min_intent_margin']:.2f})."
         )
 
-    # Check 4: Retrieval Precedent Coverage (Novel or unsupported situation)
+    # Check 5: Retrieval Precedent Coverage
     if sim < t["min_retrieval_score"]:
         escalate_reasons.append(
             f"Novel or unsupported situation: historical similarity ({sim:.4f} < {t['min_retrieval_score']:.2f})."
         )
 
-    # Check 5: Evidence Grounding Density
+    # Check 6: Evidence Grounding Density
     if ev_count < t["min_evidence_count"]:
         escalate_reasons.append(
             f"Insufficient verified historical precedents matching intent ({ev_count} < {t['min_evidence_count']})."
         )
 
-    # -------------------------------------------------------------
-    # Synthesize Final Routing Verdict
-    # -------------------------------------------------------------
     if escalate_reasons:
         decision = "ESCALATE"
         reason = " | ".join(escalate_reasons)
@@ -259,7 +257,8 @@ def make_routing_decision(
         decision = "AUTO_HANDLE"
         reason = (
             f"High intent confidence ({conf:.2f}), strong historical grounding "
-            f"(sim: {sim:.2f}, precedents: {ev_count}), and zero safety risk flags detected."
+            f"(sim: {sim:.2f}, precedents: {ev_count}), low ML escalation risk ({esc_prob:.2f}), "
+            "and zero safety risk flags detected."
         )
 
     return {
@@ -270,18 +269,19 @@ def make_routing_decision(
             "retrieval_score": sim,
             "evidence_count": ev_count,
             "intent_margin": margin,
-            "risk_flags": risk_flags
+            "escalation_probability": esc_prob,
+            "risk_flags": risk_flags,
         },
-        # Metadata for downstream pipeline inspection
         "metadata": {
             "predicted_intent": pred_intent,
             "is_mandatory_intent": is_mandatory,
-            "top_probabilities": signals["top_probabilities"]
-        }
+            "top_probabilities": signals["top_probabilities"],
+        },
     }
 
+
 def main():
-    parser = argparse.ArgumentParser(description="Multi-Signal Escalation Routing Engine (@AmazonHelp)")
+    parser = argparse.ArgumentParser(description="Multi-Signal Core ML Escalation Routing Engine (@AmazonHelp)")
     parser.add_argument("--text", type=str, required=True, help="Customer message text.")
     parser.add_argument("--json", action="store_true", help="Output raw JSON format.")
     args = parser.parse_args()
@@ -289,11 +289,10 @@ def main():
     result = make_routing_decision(args.text)
 
     if args.json:
-        # Output clean schema requested in specification
         clean_out = {
             "decision": result["decision"],
             "reason": result["reason"],
-            "signals": result["signals"]
+            "signals": result["signals"],
         }
         print(json.dumps(clean_out, indent=2))
     else:
@@ -304,8 +303,9 @@ def main():
         print("-" * 70)
         print("Measurable Signals:")
         for k, v in result["signals"].items():
-            print(f"  {k:<20} : {v}")
+            print(f"  {k:<24} : {v}")
         print("=" * 70)
+
 
 if __name__ == "__main__":
     main()

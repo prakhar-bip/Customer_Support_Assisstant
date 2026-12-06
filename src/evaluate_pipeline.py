@@ -1,18 +1,9 @@
 """
-End-to-End Pipeline Evaluation & Verification Suite (@AmazonHelp).
+End-to-End Core ML Pipeline Evaluation & Verification Suite (@AmazonHelp).
 
-Runs the complete hybrid customer support agent pipeline on 20 diverse
-sample inquiries covering:
-  - All 10 intent taxonomy categories
-  - Multi-difficulty tiers (easy, medium, hard)
-  - Safe auto-handle queries vs safety-critical escalations
-  - Boundary cases and edge inputs
-
-Verifies that every stage (preprocessing, classification, retrieval,
-escalation routing, response generation) produces valid, schema-compliant output.
-
-Exports results to:
-  data/analysis/pipeline_verification_results.json
+Runs the complete Core ML customer support agent pipeline on 20 diverse
+sample inquiries covering all 10 intent taxonomy categories, difficulty tiers,
+and safe auto-handle vs safety-critical escalation cases (zero LLMs).
 """
 
 import argparse
@@ -25,7 +16,7 @@ from typing import List, Dict, Any
 # Ensure project root is on sys.path
 sys.path.insert(0, os.path.abspath("."))
 
-from src.pipeline import HybridSupportAgent
+from src.pipeline import CoreMLSupportAgent
 
 SAMPLE_TEST_QUERIES = [
     # 1. ORDER_DELIVERY_AND_TRACKING (Easy / Auto-Handle)
@@ -172,10 +163,10 @@ SAMPLE_TEST_QUERIES = [
 
 def run_verification(output_path: str = "data/analysis/pipeline_verification_results.json"):
     print("=" * 80)
-    print("MILESTONE 11: FULL PIPELINE VERIFICATION SUITE (@AmazonHelp)")
+    print("CORE ML END-TO-END PIPELINE VERIFICATION SUITE (@AmazonHelp)")
     print("=" * 80)
 
-    agent = HybridSupportAgent()
+    agent = CoreMLSupportAgent()
     results = []
 
     stage_successes = {
@@ -260,7 +251,7 @@ def run_verification(output_path: str = "data/analysis/pipeline_verification_res
     print("=" * 80)
 
     output_payload = {
-        "milestone": "Milestone 11: Final Hybrid Support Agent",
+        "milestone": "Core ML End-to-End Support Agent",
         "verification_timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
         "total_test_queries": len(results),
         "total_duration_seconds": total_duration,

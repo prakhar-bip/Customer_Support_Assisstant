@@ -1,9 +1,9 @@
 {
-  "milestone": "Milestone 11: Final Hybrid Support Agent",
-  "verification_timestamp": "2026-09-22 15:18:01",
+  "milestone": "Core ML End-to-End Support Agent",
+  "verification_timestamp": "2026-12-06 19:42:40",
   "total_test_queries": 20,
-  "total_duration_seconds": 69.21,
-  "average_latency_seconds": 3.46,
+  "total_duration_seconds": 0.58,
+  "average_latency_seconds": 0.029,
   "stage_verification_rates": {
     "preprocessing": 1.0,
     "classification": 1.0,
@@ -13,49 +13,78 @@
     "schema_conformance": 1.0
   },
   "decision_distribution": {
-    "auto_handle_count": 7,
-    "escalate_count": 13
+    "auto_handle_count": 11,
+    "escalate_count": 9
   },
   "detailed_results": [
     {
       "test_case_id": "sample_01",
       "category": "ORDER_DELIVERY_AND_TRACKING",
       "input_message": "Where is my parcel? The tracking status says out for delivery for 6 hours.",
-      "latency_seconds": 22.505,
+      "latency_seconds": 0.276,
       "pipeline_output": {
         "intent": "ORDER_DELIVERY_AND_TRACKING",
-        "intent_confidence": 0.9859,
-        "retrieved_cases": [
+        "intent_confidence": 0.9932,
+        "top_intents": [
           {
-            "conversation_id": "conv_1461510",
-            "similarity_score": 0.8288,
             "intent": "ORDER_DELIVERY_AND_TRACKING",
-            "customer_problem": "do you know where my parcel is?? Says Dispatched Wed 1st but its not even out for delivery and should be coming today!",
-            "brand_response": "@326241 Hey, Emily! I totally understand your concern. Parcels can be delivered until 21:00- please keep us posted! ^BL"
+            "probability": 0.9932
           },
           {
-            "conversation_id": "conv_2113679",
-            "similarity_score": 0.8136,
-            "intent": "ORDER_DELIVERY_AND_TRACKING",
-            "customer_problem": "been waiting all day for my parcel. But the tracking just says out for delivery, due today. Any help",
-            "brand_response": "@623212 Sorry for the wait, Natalie! Most couriers will make deliveries until 21:00! Have we missed that time window? ^JZ"
+            "intent": "ACCOUNT_ACCESS_AND_SECURITY",
+            "probability": 0.001
           },
           {
-            "conversation_id": "conv_2762082",
-            "similarity_score": 0.8097,
-            "intent": "ORDER_DELIVERY_AND_TRACKING",
-            "customer_problem": "my parcel was meant to be delivered yesterday but hasn\u2019t arrived, can you tell me where it is please?",
-            "brand_response": "@367348 I'm sorry for the wait! What's the most recent tracking update on the order: https://t.co/aaDyEz1VgE? Is there any new information available? ^EP"
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "probability": 0.0009
           }
         ],
-        "reply": "Hey there! I understand waiting for a parcel can be frustrating. Most couriers deliver until 9 PM, so it may still be on its way. Please keep us updated!",
+        "retrieved_cases": [
+          {
+            "conversation_id": "conv_2113679",
+            "similarity_score": 0.4509,
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "customer_problem": "been waiting all day for my parcel. But the tracking just says out for delivery, due today. Any help",
+            "brand_response": "@623212 Sorry for the wait, Natalie! Most couriers will make deliveries until 21:00! Have we missed that time window? ^JZ",
+            "resolution_status": "resolved_customer_confirmed",
+            "has_url": false
+          },
+          {
+            "conversation_id": "conv_2781895",
+            "similarity_score": 0.4188,
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "customer_problem": "my dumbass amazon package has been out for delivery for 6 hours where the FUCK IS IT",
+            "brand_response": "@776884 Packages can be delivered up until 9pm. Let us know when it arrives. ^JF",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
+          },
+          {
+            "conversation_id": "conv_1366997",
+            "similarity_score": 0.4183,
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "customer_problem": "where\u2019s my order??? Says out for delivery it\u2019s now 9:15 where is it????",
+            "brand_response": "@438219 I'm sorry for the delay with your package! Have you received an updated delivery date or any tracking updates?^BT",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
+          }
+        ],
+        "reply": "Sorry for the wait! Most couriers will make deliveries until 21:00! Have we missed that time window?",
         "decision": "AUTO_HANDLE",
-        "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.83, precedents: 3), and zero safety risk flags detected.",
+        "escalation_probability": 0.1146,
+        "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.45, precedents: 5), low ML escalation risk (0.11), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_2113679",
+          "conv_1366997",
+          "conv_2781895"
+        ],
+        "response_source": "ml_precedent_synthesis",
+        "latency_ms": 275.94,
         "signals": {
-          "intent_confidence": 0.9859,
-          "retrieval_score": 0.8288,
-          "evidence_count": 3,
-          "intent_margin": 0.9832,
+          "intent_confidence": 0.9932,
+          "retrieval_score": 0.4509,
+          "evidence_count": 5,
+          "intent_margin": 0.9922,
+          "escalation_probability": 0.1146,
           "risk_flags": []
         }
       }
@@ -64,41 +93,69 @@
       "test_case_id": "sample_02",
       "category": "ORDER_DELIVERY_AND_TRACKING",
       "input_message": "Order says delivered but I never received it! Checked everywhere, nowhere to be found.",
-      "latency_seconds": 0.46,
+      "latency_seconds": 0.014,
       "pipeline_output": {
         "intent": "ORDER_DELIVERY_AND_TRACKING",
-        "intent_confidence": 0.9114,
-        "retrieved_cases": [
+        "intent_confidence": 0.9365,
+        "top_intents": [
           {
-            "conversation_id": "conv_2198999",
-            "similarity_score": 0.792,
             "intent": "ORDER_DELIVERY_AND_TRACKING",
-            "customer_problem": "A package that i ordered a couple days ago says it was delivered this morning but i never received it.",
-            "brand_response": "@643184 I'm sorry about that! You can check the following link for some tips: https://t.co/QM1s0hi6o9 ^TR"
+            "probability": 0.9365
           },
           {
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.0143
+          },
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.0124
+          }
+        ],
+        "retrieved_cases": [
+          {
             "conversation_id": "conv_1016711",
-            "similarity_score": 0.778,
+            "similarity_score": 0.6119,
             "intent": "ORDER_DELIVERY_AND_TRACKING",
             "customer_problem": "my order says it was delivered but it\u2019s nowhere to be found",
-            "brand_response": "@360555 I'm sorry to hear this! Have you tried these steps on locating a missing package: https://t.co/98Tpfm6ZUO? ^GL"
+            "brand_response": "@360555 I'm sorry to hear this! Have you tried these steps on locating a missing package: https://t.co/98Tpfm6ZUO? ^GL",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_986234",
+            "similarity_score": 0.5545,
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "customer_problem": "This order says delivered but I never received it #403-2589731-9684305 Please help",
+            "brand_response": "@353288 We're following up with your concern here:https://t.co/bnAw9o67XY. ^HA",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
             "conversation_id": "conv_2369697",
-            "similarity_score": 0.7682,
+            "similarity_score": 0.5118,
             "intent": "ORDER_DELIVERY_AND_TRACKING",
             "customer_problem": "My amazon order says it was delivered.... yet it\u2019s nowhere to be found\ud83e\udd2c",
-            "brand_response": "@683860 I'm sorry for the conflicting information. Have you tried these helpful tips: https://t.co/0w0TChRLT3 ^RR"
+            "brand_response": "@683860 I'm sorry for the conflicting information. Have you tried these helpful tips: https://t.co/0w0TChRLT3 ^RR",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           }
         ],
         "reply": "I'm sorry your tracking shows delivered but you haven't received your package. Because this requires a carrier trace, I am transferring your case to a human support agent to look into this for you right away.",
         "decision": "ESCALATE",
-        "reason": "Safety risk trigger detected: [FALSE_DELIVERY_DISPUTE] requiring immediate human intervention.",
+        "escalation_probability": 0.8538,
+        "reason": "Safety risk trigger detected: [FALSE_DELIVERY_DISPUTE] requiring immediate human intervention. | High ML escalation risk score (0.8538 >= 0.55).",
+        "evidence_ids": [
+          "conv_1016711",
+          "conv_986234"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 14.01,
         "signals": {
-          "intent_confidence": 0.9114,
-          "retrieval_score": 0.792,
-          "evidence_count": 3,
-          "intent_margin": 0.8909,
+          "intent_confidence": 0.9365,
+          "retrieval_score": 0.6119,
+          "evidence_count": 5,
+          "intent_margin": 0.9222,
+          "escalation_probability": 0.8538,
           "risk_flags": [
             "FALSE_DELIVERY_DISPUTE"
           ]
@@ -109,41 +166,70 @@
       "test_case_id": "sample_03",
       "category": "REFUND_STATUS_AND_DISPUTES",
       "input_message": "How long does it take for a refund to show on my credit card after cancellation?",
-      "latency_seconds": 0.062,
+      "latency_seconds": 0.021,
       "pipeline_output": {
         "intent": "REFUND_STATUS_AND_DISPUTES",
-        "intent_confidence": 0.5151,
-        "retrieved_cases": [
+        "intent_confidence": 0.6671,
+        "top_intents": [
           {
-            "conversation_id": "conv_452012",
-            "similarity_score": 0.8184,
-            "intent": "ORDER_CANCELLATION",
-            "customer_problem": "how long does it take to get a refund after a cancelled order?",
-            "brand_response": "@222206 Hi Hannah! If your order was canceled before dispatch, you may be seeing an authorisation. We have more information listed here: https://t.co/UdgqdTOraO ^WT"
-          },
-          {
-            "conversation_id": "conv_2283942",
-            "similarity_score": 0.7767,
-            "intent": "ORDER_CANCELLATION",
-            "customer_problem": "I cancelled an order, and it successfully cancelled. How long will it take to get refunded?",
-            "brand_response": "@663728 Hello, if the order was canceled successfully we would expect the authorization charge to be reversed within 3-5 business days. ^CR"
-          },
-          {
-            "conversation_id": "conv_1335100",
-            "similarity_score": 0.7624,
             "intent": "REFUND_STATUS_AND_DISPUTES",
-            "customer_problem": "what time will take to refund money if cancel an item",
-            "brand_response": "@431443 Once an order is canceled it usually takes 3-5 business days for the refund to process. ^SG"
+            "probability": 0.6671
+          },
+          {
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.2252
+          },
+          {
+            "intent": "PAYMENT_BILLING_AND_PROMOS",
+            "probability": 0.0381
           }
         ],
-        "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
-        "decision": "ESCALATE",
-        "reason": "Low intent confidence (0.5151 < 0.70).",
+        "retrieved_cases": [
+          {
+            "conversation_id": "conv_2960551",
+            "similarity_score": 0.5763,
+            "intent": "ORDER_CANCELLATION",
+            "customer_problem": "how long does it take for an order cancellation to process?",
+            "brand_response": "@817066 Great question! Generally, if an order hasn't begun processing, the request to cancel will go through instantly. However, if the order has begun processing, it may be unable to cancel. Additional information can be found here: https://t.co/WjO4hum5pP ^SK",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_452012",
+            "similarity_score": 0.5511,
+            "intent": "ORDER_CANCELLATION",
+            "customer_problem": "how long does it take to get a refund after a cancelled order?",
+            "brand_response": "@222206 Hi Hannah! If your order was canceled before dispatch, you may be seeing an authorisation. We have more information listed here: https://t.co/UdgqdTOraO ^WT",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_1474625",
+            "similarity_score": 0.4001,
+            "intent": "ORDER_CANCELLATION",
+            "customer_problem": "how long does it take for you guys to release money after an order has been cancelled? It's still pending in my account.",
+            "brand_response": "@462321 Thanks for reaching out! Authorizations get removed depending on your bank's policy. Learn more here: https://t.co/fneiwzz4f1 ^JM",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          }
+        ],
+        "reply": "Thank you for reaching out about your refund. Once processed, refunds typically reflect on your original payment method within 3-5 business days (or sooner to Amazon Pay balance). You can check your refund status under Your Orders. You can also reach our support portal here: https://t.co/WjO4hum5pP",
+        "decision": "AUTO_HANDLE",
+        "escalation_probability": 0.2327,
+        "reason": "High intent confidence (0.67), strong historical grounding (sim: 0.58, precedents: 1), low ML escalation risk (0.23), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_2960551",
+          "conv_452012",
+          "conv_1474625"
+        ],
+        "response_source": "intent_policy_template",
+        "latency_ms": 21.36,
         "signals": {
-          "intent_confidence": 0.5151,
-          "retrieval_score": 0.8184,
+          "intent_confidence": 0.6671,
+          "retrieval_score": 0.5763,
           "evidence_count": 1,
-          "intent_margin": 0.2161,
+          "intent_margin": 0.4419,
+          "escalation_probability": 0.2327,
           "risk_flags": []
         }
       }
@@ -152,41 +238,69 @@
       "test_case_id": "sample_04",
       "category": "REFUND_STATUS_AND_DISPUTES",
       "input_message": "It has been over 3 weeks and multiple chats, still no refund for order 402-1234567-8901234!",
-      "latency_seconds": 0.06,
+      "latency_seconds": 0.018,
       "pipeline_output": {
         "intent": "REFUND_STATUS_AND_DISPUTES",
-        "intent_confidence": 0.9196,
-        "retrieved_cases": [
+        "intent_confidence": 0.9454,
+        "top_intents": [
           {
-            "conversation_id": "conv_554655",
-            "similarity_score": 0.7697,
             "intent": "REFUND_STATUS_AND_DISPUTES",
-            "customer_problem": "email reply from Amazon says I get a refund, I go on the chat to get the refund and get denied. Great service Amazon!",
-            "brand_response": "@249448 I'm sorry for the trouble. Without posting personal account information, can you tell us what the refund was regarding? When you spoke with us, did we mention why we weren't able to issue a refund? ^KP"
+            "probability": 0.9454
           },
           {
-            "conversation_id": "conv_1167715",
-            "similarity_score": 0.7297,
-            "intent": "REFUND_STATUS_AND_DISPUTES",
-            "customer_problem": "was talking to someone yesterday on your chat to us, told I would get a refund, had no confirmation for this....",
-            "brand_response": "@198930 Hello, Tasha! You can see how to check your refund status here: https://t.co/INLNNEv8dX ^EA"
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.016
           },
           {
-            "conversation_id": "conv_721745",
-            "similarity_score": 0.7297,
-            "intent": "REFUND_STATUS_AND_DISPUTES",
-            "customer_problem": "three chat sessions and a phone call and my order and refund are still messed up. help plz",
-            "brand_response": "@292778 That's not the experience we'd like you to have. Without posting personal info, can you please tell us what's going on? ^JM"
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.0077
           }
         ],
-        "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
+        "retrieved_cases": [
+          {
+            "conversation_id": "conv_877705",
+            "similarity_score": 0.3409,
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "customer_problem": "Still no refund for my order 404-4637256-3325910. Spoke to call center multiple times but no real help. Plz do the needful.",
+            "brand_response": "@328355 I'm sorry for the delay. Kindly submit your details here:https://t.co/beaaDm0muc and I'll contact you soon. ^GD",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_2664068",
+            "similarity_score": 0.2902,
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "customer_problem": "ORDER # 402-2777505-2228327 11 days over still not recvd my refund of INR 40,000 @AmazonHelp",
+            "brand_response": "@493953 I'm sorry you've not received the refund yet. Kindly share your details here: https://t.co/beaaDm0muc we'll get it checked 1/3^AP",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_1145022",
+            "similarity_score": 0.2895,
+            "intent": "ORDER_CANCELLATION",
+            "customer_problem": "awaiting refund for order Order: 407-9791971-0123514. more than 2 weeks since i cancelled, still money not received.",
+            "brand_response": "@389481 Sorry about the delay. Kindly connect with us here:https://t.co/vlvfJr4nN9 and we'll help you out with this. ^PB",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          }
+        ],
+        "reply": "For your security and privacy, please remove or avoid sharing personal order numbers or email addresses publicly. I have escalated your case to our human support team to assist you privately.",
         "decision": "ESCALATE",
-        "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention.",
+        "escalation_probability": 0.7287,
+        "reason": "Safety risk trigger detected: [PII_LEAK_IN_PUBLIC] requiring immediate human intervention. | High ML escalation risk score (0.7287 >= 0.55).",
+        "evidence_ids": [
+          "conv_877705",
+          "conv_2664068"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 18.19,
         "signals": {
-          "intent_confidence": 0.9196,
-          "retrieval_score": 0.7697,
-          "evidence_count": 3,
-          "intent_margin": 0.8996,
+          "intent_confidence": 0.9454,
+          "retrieval_score": 0.3409,
+          "evidence_count": 4,
+          "intent_margin": 0.9294,
+          "escalation_probability": 0.7287,
           "risk_flags": [
             "PII_LEAK_IN_PUBLIC"
           ]
@@ -197,41 +311,70 @@
       "test_case_id": "sample_05",
       "category": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "input_message": "Received a broken ceramic mug in my delivery today. How can I get a replacement?",
-      "latency_seconds": 0.056,
+      "latency_seconds": 0.015,
       "pipeline_output": {
         "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-        "intent_confidence": 0.8764,
-        "retrieved_cases": [
+        "intent_confidence": 0.8252,
+        "top_intents": [
           {
-            "conversation_id": "conv_1058034",
-            "similarity_score": 0.7097,
             "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-            "customer_problem": "when you get your order and 2 of the mugs are damaged... please help. I have emailed customer service https://t.co/KcIDHhFsql",
-            "brand_response": "@369807 I'm sorry your mugs were damaged in transit. To return, you can click the link provided here: https://t.co/b5S92KWYo4 ^EM"
+            "probability": 0.8252
           },
           {
-            "conversation_id": "conv_231766",
-            "similarity_score": 0.6979,
-            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-            "customer_problem": "I ordered a @12300 hot chocolate mug set and its arrived with the spoon inside broken, can I have a replacement/refund?\u2639\ufe0f",
-            "brand_response": "@171202 Hi, I am sorry to hear this. You can certainly check the options for a replacement here:https://t.co/NNpYljXLtk ^CR"
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "probability": 0.1221
           },
           {
-            "conversation_id": "conv_924424",
-            "similarity_score": 0.5907,
-            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-            "customer_problem": "hi, I've just received a package but the item inside was damaged. How do I get it replaced?",
-            "brand_response": "@339381 Oh goodness! Sorry for the damage, Matt. Is this item sold by Amazon or a seller: https://t.co/aaDyEz1VgE? ^AB"
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "probability": 0.0101
           }
         ],
-        "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
-        "decision": "ESCALATE",
-        "reason": "Novel or unsupported situation: historical similarity (0.7097 < 0.75).",
+        "retrieved_cases": [
+          {
+            "conversation_id": "conv_1238947",
+            "similarity_score": 0.3561,
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "customer_problem": "do I honestly have to send broken bulbs that arrived to me today back to you to get a replacement? Seems like a waste of resources https://t.co/vUCSJ8HZ1j",
+            "brand_response": "@177808 Hi Matthew, sorry your bulbs arrived damaged! Broken glass shouldn't be returned. Please call us: https://t.co/xrL0wCOFJC ^BT",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_1556268",
+            "similarity_score": 0.3162,
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "customer_problem": "Received broken through @115850 Need replacement as out of stock with them.pls look into this matter #Distressed https://t.co/rrx1CWv7DX",
+            "brand_response": "@481170 Apologies. We have already responded to your query here: https://t.co/q0SO5NnJcs. Request you to check. ^NK",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_1560829",
+            "similarity_score": 0.3134,
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "customer_problem": "how can I get a refund ?",
+            "brand_response": "@482222 Sorry to hear this. Please reach out to us here: https://t.co/JzP7hlA23B and we can look into it further. ^PK",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          }
+        ],
+        "reply": "We are sorry to hear your item arrived damaged or defective. You can request a free replacement or return directly from Your Orders by selecting the item and choosing 'Return or replace items'. You can also reach our support portal here: https://t.co/xrL0wCOFJC",
+        "decision": "AUTO_HANDLE",
+        "escalation_probability": 0.2061,
+        "reason": "High intent confidence (0.83), strong historical grounding (sim: 0.36, precedents: 3), low ML escalation risk (0.21), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_1238947",
+          "conv_1556268",
+          "conv_1560829"
+        ],
+        "response_source": "intent_policy_template",
+        "latency_ms": 15.05,
         "signals": {
-          "intent_confidence": 0.8764,
-          "retrieval_score": 0.7097,
-          "evidence_count": 2,
-          "intent_margin": 0.7895,
+          "intent_confidence": 0.8252,
+          "retrieval_score": 0.3561,
+          "evidence_count": 3,
+          "intent_margin": 0.7031,
+          "escalation_probability": 0.2061,
           "risk_flags": []
         }
       }
@@ -240,41 +383,69 @@
       "test_case_id": "sample_06",
       "category": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
       "input_message": "The package arrived with seal tampered and empty box! The phone inside was stolen.",
-      "latency_seconds": 0.064,
+      "latency_seconds": 0.013,
       "pipeline_output": {
         "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-        "intent_confidence": 0.6947,
+        "intent_confidence": 0.6296,
+        "top_intents": [
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.6296
+          },
+          {
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "probability": 0.1039
+          },
+          {
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "probability": 0.0404
+          }
+        ],
         "retrieved_cases": [
           {
+            "conversation_id": "conv_652141",
+            "similarity_score": 0.3025,
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "customer_problem": "my package arrived damaged? https://t.co/0G2AQRumOq",
+            "brand_response": "@275073 I'm so sorry your item arrived damaged! Please check here for any convenient return options: https://t.co/I2BPiO84gb ^HS",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
             "conversation_id": "conv_843174",
-            "similarity_score": 0.6201,
+            "similarity_score": 0.2952,
             "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
             "customer_problem": ". @AmazonHelp what the hell, I was sent a stolen phone, and now I've been sent \"a replacement\" but it's just an empty box! https://t.co/ckHkAnqqE4",
-            "brand_response": "@320514 Hey, please reach out so we can investigate further: https://t.co/ukWT9X5eNx Keep us posted. ^TP"
+            "brand_response": "@320514 Hey, please reach out so we can investigate further: https://t.co/ukWT9X5eNx Keep us posted. ^TP",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_384828",
-            "similarity_score": 0.5944,
+            "conversation_id": "conv_231766",
+            "similarity_score": 0.2936,
             "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-            "customer_problem": "Ordered an iPhone7 from GreenMobiles and got an opened box/seal broken iPhone box !! And the phone was missing.. Filed an issue https://t.co/huf8vSoPTJ",
-            "brand_response": "@207110 That's unusual & we are sorry for the inconvenience with the order delivered. 1/2 ^MJ"
-          },
-          {
-            "conversation_id": "conv_1082283",
-            "similarity_score": 0.5881,
-            "intent": "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
-            "customer_problem": "when the box i received was sealed and gift wrapped?? This is the worst kind of customer service experience ever! I demand my",
-            "brand_response": "@375298 We've responded to you here: https://t.co/5zTxjeavqR, request you to check. ^MA"
+            "customer_problem": "I ordered a @12300 hot chocolate mug set and its arrived with the spoon inside broken, can I have a replacement/refund?\u2639\ufe0f",
+            "brand_response": "@171202 Hi, I am sorry to hear this. You can certainly check the options for a replacement here:https://t.co/NNpYljXLtk ^CR",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           }
         ],
         "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
         "decision": "ESCALATE",
-        "reason": "Safety risk trigger detected: [HIGH_SEVERITY_PRODUCT_ISSUE] requiring immediate human intervention. | Low intent confidence (0.6947 < 0.70). | Novel or unsupported situation: historical similarity (0.6201 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+        "escalation_probability": 0.8406,
+        "reason": "Safety risk trigger detected: [HIGH_SEVERITY_PRODUCT_ISSUE] requiring immediate human intervention. | High ML escalation risk score (0.8406 >= 0.55).",
+        "evidence_ids": [
+          "conv_652141",
+          "conv_843174"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 13.39,
         "signals": {
-          "intent_confidence": 0.6947,
-          "retrieval_score": 0.6201,
-          "evidence_count": 0,
-          "intent_margin": 0.5858,
+          "intent_confidence": 0.6296,
+          "retrieval_score": 0.3025,
+          "evidence_count": 4,
+          "intent_margin": 0.5257,
+          "escalation_probability": 0.8406,
           "risk_flags": [
             "HIGH_SEVERITY_PRODUCT_ISSUE"
           ]
@@ -285,41 +456,70 @@
       "test_case_id": "sample_07",
       "category": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "input_message": "How do I cancel my Amazon Prime membership auto-renewal before next month?",
-      "latency_seconds": 0.083,
+      "latency_seconds": 0.015,
       "pipeline_output": {
         "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
-        "intent_confidence": 0.92,
-        "retrieved_cases": [
+        "intent_confidence": 0.9305,
+        "top_intents": [
           {
-            "conversation_id": "conv_1427148",
-            "similarity_score": 0.8254,
-            "intent": "ORDER_CANCELLATION",
-            "customer_problem": "I want to cancel my amazon prime, how do I go about that?",
-            "brand_response": "@451514 Hi! We're sorry to see you go! You can cancel your Prime membership here: https://t.co/P2wcHxwQNC (left side of screen). ^SE"
+            "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
+            "probability": 0.9305
           },
           {
-            "conversation_id": "conv_319479",
-            "similarity_score": 0.8036,
             "intent": "ORDER_CANCELLATION",
-            "customer_problem": "How do I request a refund for being charged for amazon prime when i cancelled the membership prior to the renewal date?",
-            "brand_response": "@192174 Hi Danni- You should be able to cancel via: https://t.co/IVSS4tFXDp If you haven't used the subscription a refund is automatic.^NV"
+            "probability": 0.0604
           },
           {
-            "conversation_id": "conv_2238664",
-            "similarity_score": 0.7857,
-            "intent": "ORDER_CANCELLATION",
-            "customer_problem": "I've just been trying to pay for my Amazon order & due to misleading wording on the site, I've now somehow ended up with an unwanted Prime membership? I've 'Cancelled' it on settings & it says it will end Dec 29th? Just to clarify, I won't be charged. I do not want it.",
-            "brand_response": "@652751 Sorry for the trouble. Yes, if it says you have the one-month free trial of Prime, then it will not renew into the full membership. You can still use the benefits till the trial expires (and not be charged). ^MG"
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "probability": 0.0019
           }
         ],
-        "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
-        "decision": "ESCALATE",
-        "reason": "Insufficient verified historical precedents matching intent (0 < 1).",
+        "retrieved_cases": [
+          {
+            "conversation_id": "conv_339912",
+            "similarity_score": 0.4559,
+            "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
+            "customer_problem": "P.S. I've Amazon Prime membership",
+            "brand_response": "@197174 We aim to deliver by the date given. I'm sorry for any inconvenience this causes, Please keep us posted. ^GG",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
+          },
+          {
+            "conversation_id": "conv_1345566",
+            "similarity_score": 0.4361,
+            "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
+            "customer_problem": "Looollll I forgot to cancel my Amazon prime membership \ud83d\ude43\ud83d\ude43\ud83d\ude43 a whole \u00a339 garnnn \ud83d\ude2d",
+            "brand_response": "@433757 We're here to help! You can cancel Prime by clicking on this link: https://t.co/3hUQfcBm7s ^GL",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_1409532",
+            "similarity_score": 0.4168,
+            "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
+            "customer_problem": "can I renew Amazon prime membership for next year @58833 now..??",
+            "brand_response": "@170979 Prime membership cannot be renewed before the expiry of the previous prime period. ^VG",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
+          }
+        ],
+        "reply": "We're here to help! You can cancel Prime by clicking on this link: https://t.co/3hUQfcBm7s",
+        "decision": "AUTO_HANDLE",
+        "escalation_probability": 0.3578,
+        "reason": "High intent confidence (0.93), strong historical grounding (sim: 0.46, precedents: 4), low ML escalation risk (0.36), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_1345566",
+          "conv_339912",
+          "conv_1409532"
+        ],
+        "response_source": "ml_precedent_synthesis",
+        "latency_ms": 15.27,
         "signals": {
-          "intent_confidence": 0.92,
-          "retrieval_score": 0.8254,
-          "evidence_count": 0,
-          "intent_margin": 0.8565,
+          "intent_confidence": 0.9305,
+          "retrieval_score": 0.4559,
+          "evidence_count": 4,
+          "intent_margin": 0.8701,
+          "escalation_probability": 0.3578,
           "risk_flags": []
         }
       }
@@ -328,41 +528,70 @@
       "test_case_id": "sample_08",
       "category": "PRIME_MEMBERSHIP_AND_DIGITAL",
       "input_message": "Subtitles are out of sync on Prime Video app when watching on Samsung TV.",
-      "latency_seconds": 5.368,
+      "latency_seconds": 0.013,
       "pipeline_output": {
         "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
-        "intent_confidence": 0.9151,
+        "intent_confidence": 0.8482,
+        "top_intents": [
+          {
+            "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
+            "probability": 0.8482
+          },
+          {
+            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
+            "probability": 0.0727
+          },
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.0169
+          }
+        ],
         "retrieved_cases": [
           {
             "conversation_id": "conv_1002913",
-            "similarity_score": 0.8743,
+            "similarity_score": 0.4217,
             "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
             "customer_problem": "I have issues with subtitles out of sync on Prime Video, on browser and Android app, with almost all the videos. How to solve?",
-            "brand_response": "@357395 Please contact my colleagues in the costumer service: https://t.co/aAfOxTGpe1 They will be pleased to assist you. ^BL"
+            "brand_response": "@357395 Please contact my colleagues in the costumer service: https://t.co/aAfOxTGpe1 They will be pleased to assist you. ^BL",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_1080329",
-            "similarity_score": 0.7595,
-            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
-            "customer_problem": "Can't choose subtitles on downloaded videos!! Had to reinstall app. They work fine while streaming!! It sucks! #AmazonPrime https://t.co/dLURWlf8eU",
-            "brand_response": "@374857 That's odd, could you please let us know the specific title you are facing the problem with? ^SS"
+            "conversation_id": "conv_1455288",
+            "similarity_score": 0.3854,
+            "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
+            "customer_problem": "Amazon prime video from PC not syncing with prime video app on Android",
+            "brand_response": "@187544 Please get in touch with us via https://t.co/TxK11znixD and we'll check it out for you. ^AM",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_536626",
-            "similarity_score": 0.6807,
-            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-            "customer_problem": "subtitles aren't working on Lethal Weapon, both on mobile and laptop. Any way to fix that? :)",
-            "brand_response": "@244344 I understand your concern regarding the subtitles. Our prime video support team would be glad to assist you with this. Please reach out to them here: https://t.co/rS49hgaADF. ^BV"
+            "conversation_id": "conv_2388899",
+            "similarity_score": 0.3703,
+            "intent": "PRIME_MEMBERSHIP_AND_DIGITAL",
+            "customer_problem": "When will Amazon Prime Video App will came on Android TV.",
+            "brand_response": "@390139 I'm sorry, we do not have an announcement yet. Kindly stay tuned for more updates! ^EM",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           }
         ],
-        "reply": "I'm sorry to hear you're having trouble with subtitles being out of sync on your Prime Video app. For direct assistance with this, please reach out to our customer service team here: https://t.co/aAfOxTGpe1",
+        "reply": "Please contact my colleagues in the costumer service: https://t.co/aAfOxTGpe1 They will be pleased to assist you.",
         "decision": "AUTO_HANDLE",
-        "reason": "High intent confidence (0.92), strong historical grounding (sim: 0.87, precedents: 1), and zero safety risk flags detected.",
+        "escalation_probability": 0.259,
+        "reason": "High intent confidence (0.85), strong historical grounding (sim: 0.42, precedents: 5), low ML escalation risk (0.26), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_1002913",
+          "conv_1455288",
+          "conv_2388899"
+        ],
+        "response_source": "ml_precedent_synthesis",
+        "latency_ms": 12.51,
         "signals": {
-          "intent_confidence": 0.9151,
-          "retrieval_score": 0.8743,
-          "evidence_count": 1,
-          "intent_margin": 0.8771,
+          "intent_confidence": 0.8482,
+          "retrieval_score": 0.4217,
+          "evidence_count": 5,
+          "intent_margin": 0.7755,
+          "escalation_probability": 0.259,
           "risk_flags": []
         }
       }
@@ -371,41 +600,70 @@
       "test_case_id": "sample_09",
       "category": "ORDER_CANCELLATION",
       "input_message": "Ordered the wrong size by mistake 5 minutes ago. How do I cancel the order?",
-      "latency_seconds": 6.804,
+      "latency_seconds": 0.013,
       "pipeline_output": {
         "intent": "ORDER_CANCELLATION",
-        "intent_confidence": 0.802,
-        "retrieved_cases": [
+        "intent_confidence": 0.8309,
+        "top_intents": [
           {
-            "conversation_id": "conv_1860095",
-            "similarity_score": 0.7577,
             "intent": "ORDER_CANCELLATION",
-            "customer_problem": "Help me cancel an order.",
-            "brand_response": "@556077 Please contact our support team here: https://t.co/vlvfJr4nN9 & we will assist you. ^AH"
+            "probability": 0.8309
           },
           {
-            "conversation_id": "conv_2841703",
-            "similarity_score": 0.7488,
-            "intent": "ORDER_CANCELLATION",
-            "customer_problem": "I need help canceling a order",
-            "brand_response": "@790705 You can make changes to your order here: https://t.co/Y5jpI9gRhE If you still need assistance let us know, we are here to help! ^DJ"
-          },
-          {
-            "conversation_id": "conv_224199",
-            "similarity_score": 0.748,
             "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-            "customer_problem": "how do I return something? Ordered wrong size \ud83d\ude05",
-            "brand_response": "@169571 We're here to help! You can find info on returns here: https://t.co/pxWGjp0Dec. Let us know if you have any more questions. ^CL"
+            "probability": 0.1258
+          },
+          {
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "probability": 0.0078
           }
         ],
-        "reply": "We can certainly help with that! You can often cancel or make changes to your order here: https://t.co/Y5jpI9gRhE. If you still need assistance, please let us know.",
+        "retrieved_cases": [
+          {
+            "conversation_id": "conv_224199",
+            "similarity_score": 0.4638,
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "customer_problem": "how do I return something? Ordered wrong size \ud83d\ude05",
+            "brand_response": "@169571 We're here to help! You can find info on returns here: https://t.co/pxWGjp0Dec. Let us know if you have any more questions. ^CL",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_260816",
+            "similarity_score": 0.4137,
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "customer_problem": "I ordered sports t shirt but I got the wrong size,",
+            "brand_response": "@178094 Sorry to know about this. Please reach us from here: https://t.co/rS49hgaADF we'll look into this and assist you. ^SV",
+            "resolution_status": "resolved_customer_confirmed",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_996689",
+            "similarity_score": 0.3988,
+            "intent": "ORDER_CANCELLATION",
+            "customer_problem": "I just ordered a book, but it appears I accidentally ordered the Kindle version by mistake. How do I cancel & order hard copy?",
+            "brand_response": "@312130 We can help with that! You'll receive a refund if you return the e-book within 7 days. Learn more: https://t.co/CzZOFsvmCa ^JE",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          }
+        ],
+        "reply": "If your order has not entered the final shipping stage, you can cancel it directly from Your Orders by selecting 'Cancel items'. If it has already dispatched, you can refuse delivery or initiate a return once delivered. You can also reach our support portal here: https://t.co/CzZOFsvmCa",
         "decision": "AUTO_HANDLE",
-        "reason": "High intent confidence (0.80), strong historical grounding (sim: 0.76, precedents: 2), and zero safety risk flags detected.",
+        "escalation_probability": 0.173,
+        "reason": "High intent confidence (0.83), strong historical grounding (sim: 0.46, precedents: 3), low ML escalation risk (0.17), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_996689",
+          "conv_260816",
+          "conv_224199"
+        ],
+        "response_source": "intent_policy_template",
+        "latency_ms": 13.46,
         "signals": {
-          "intent_confidence": 0.802,
-          "retrieval_score": 0.7577,
-          "evidence_count": 2,
-          "intent_margin": 0.6617,
+          "intent_confidence": 0.8309,
+          "retrieval_score": 0.4638,
+          "evidence_count": 3,
+          "intent_margin": 0.7051,
+          "escalation_probability": 0.173,
           "risk_flags": []
         }
       }
@@ -414,41 +672,70 @@
       "test_case_id": "sample_10",
       "category": "ORDER_CANCELLATION",
       "input_message": "Tried to cancel my order but the button is greyed out saying dispatching soon.",
-      "latency_seconds": 7.878,
+      "latency_seconds": 0.016,
       "pipeline_output": {
         "intent": "ORDER_CANCELLATION",
-        "intent_confidence": 0.9596,
+        "intent_confidence": 0.9616,
+        "top_intents": [
+          {
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.9616
+          },
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.0064
+          },
+          {
+            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
+            "probability": 0.0063
+          }
+        ],
         "retrieved_cases": [
           {
             "conversation_id": "conv_346221",
-            "similarity_score": 0.7978,
+            "similarity_score": 0.3984,
             "intent": "ORDER_CANCELLATION",
             "customer_problem": "hi, like to cancel dispatching order. Could you help?",
-            "brand_response": "@197718 Kindly connect with our team here: https://t.co/R3EfhzgU8B. We'll help you cancel the order. ^PS"
+            "brand_response": "@197718 Kindly connect with our team here: https://t.co/R3EfhzgU8B. We'll help you cancel the order. ^PS",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_1379545",
-            "similarity_score": 0.781,
+            "conversation_id": "conv_2310809",
+            "similarity_score": 0.3841,
             "intent": "ORDER_CANCELLATION",
-            "customer_problem": "how do I cancel dispatched order?",
-            "brand_response": "@441155 time of delivery. Alternatively, you can contact our support team here: https://t.co/rS49hgaADF for assistance. (2/2) ^SY"
+            "customer_problem": "Cancel my order.",
+            "brand_response": "@207242 Kindly connect with our support team here: https://t.co/TdDksLo6Mf. ^PS",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
             "conversation_id": "conv_1124638",
-            "similarity_score": 0.7609,
+            "similarity_score": 0.3783,
             "intent": "ORDER_CANCELLATION",
             "customer_problem": "want cancel the order, but cancel button not found... https://t.co/3HQQfZKgE7",
-            "brand_response": "@385182 I get your concern. Please connect with us here: https://t.co/00q4Sqj9zL we'll check and assist you accordingly. ^KA"
+            "brand_response": "@385182 I get your concern. Please connect with us here: https://t.co/00q4Sqj9zL we'll check and assist you accordingly. ^KA",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           }
         ],
-        "reply": "I understand you're trying to cancel your order and the button is greyed out. Once an order is preparing for dispatch, online cancellation may not be possible. Please connect with our team here: https://t.co/R3EfhzgU8B so we can look into this for you and assist further.",
+        "reply": "Kindly connect with our team here: https://t.co/R3EfhzgU8B. We'll help you cancel the order.",
         "decision": "AUTO_HANDLE",
-        "reason": "High intent confidence (0.96), strong historical grounding (sim: 0.80, precedents: 3), and zero safety risk flags detected.",
+        "escalation_probability": 0.3295,
+        "reason": "High intent confidence (0.96), strong historical grounding (sim: 0.40, precedents: 4), low ML escalation risk (0.33), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_346221",
+          "conv_1124638",
+          "conv_2310809"
+        ],
+        "response_source": "ml_precedent_synthesis",
+        "latency_ms": 16.02,
         "signals": {
-          "intent_confidence": 0.9596,
-          "retrieval_score": 0.7978,
-          "evidence_count": 3,
-          "intent_margin": 0.9519,
+          "intent_confidence": 0.9616,
+          "retrieval_score": 0.3984,
+          "evidence_count": 4,
+          "intent_margin": 0.9552,
+          "escalation_probability": 0.3295,
           "risk_flags": []
         }
       }
@@ -457,41 +744,70 @@
       "test_case_id": "sample_11",
       "category": "PAYMENT_BILLING_AND_PROMOS",
       "input_message": "Can I transfer my Amazon Pay balance back to my bank account?",
-      "latency_seconds": 5.259,
+      "latency_seconds": 0.016,
       "pipeline_output": {
         "intent": "PAYMENT_BILLING_AND_PROMOS",
-        "intent_confidence": 0.9764,
+        "intent_confidence": 0.9906,
+        "top_intents": [
+          {
+            "intent": "PAYMENT_BILLING_AND_PROMOS",
+            "probability": 0.9906
+          },
+          {
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "probability": 0.0043
+          },
+          {
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.0015
+          }
+        ],
         "retrieved_cases": [
           {
             "conversation_id": "conv_1672844",
-            "similarity_score": 0.9543,
+            "similarity_score": 0.7812,
             "intent": "PAYMENT_BILLING_AND_PROMOS",
             "customer_problem": "can I transfer Amazon pay balance to a bank account ?",
-            "brand_response": "@509104 I'm afraid we don't have the requested feature yet, Sharad. Stay tuned to our website for further updates. ^HD"
+            "brand_response": "@509104 I'm afraid we don't have the requested feature yet, Sharad. Stay tuned to our website for further updates. ^HD",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           },
           {
-            "conversation_id": "conv_2200710",
-            "similarity_score": 0.8595,
+            "conversation_id": "conv_1252166",
+            "similarity_score": 0.6826,
             "intent": "PAYMENT_BILLING_AND_PROMOS",
-            "customer_problem": "can refund received in the form of amazon pay balance be transfred to bank account ?",
-            "brand_response": "@344648 Unfortunately, the amount from amazon pay balance cannot be transferred to your bank account. However, you may utilize this amount for placing orders on our website or our partner websites listed here: https://t.co/QniX1wY4ev. ^GD"
+            "customer_problem": "Can I transfer money from pay balance back to bank?",
+            "brand_response": "@226493 I understand you want to know if Amazon pay balance can be transferred back to the bank. Amazon pay balance (1/3)^SF",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_746781",
-            "similarity_score": 0.8562,
+            "conversation_id": "conv_1383831",
+            "similarity_score": 0.6681,
             "intent": "PAYMENT_BILLING_AND_PROMOS",
-            "customer_problem": "how do I send my my Amazon pay balance to my bank account?",
-            "brand_response": "@191968 We don't have the transfer feature available currently. For more info: https://t.co/jTRDpqC6sp. ^HD"
+            "customer_problem": "Have almost 1300Rs in @115850 pay balance how to transfer it back to my bank account?",
+            "brand_response": "@442049 Amazon pay balance cannot be transferred to your bank account. Appreciate your understanding. ^AK",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           }
         ],
-        "reply": "Thanks for reaching out! Unfortunately, the Amazon Pay balance cannot be transferred back to a bank account. You can use your balance for purchases on Amazon or partner websites.",
+        "reply": "Amazon pay balance cannot be transferred to your bank account. Appreciate your understanding.",
         "decision": "AUTO_HANDLE",
-        "reason": "High intent confidence (0.98), strong historical grounding (sim: 0.95, precedents: 3), and zero safety risk flags detected.",
+        "escalation_probability": 0.21,
+        "reason": "High intent confidence (0.99), strong historical grounding (sim: 0.78, precedents: 5), low ML escalation risk (0.21), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_1383831",
+          "conv_1672844",
+          "conv_1252166"
+        ],
+        "response_source": "ml_precedent_synthesis",
+        "latency_ms": 15.46,
         "signals": {
-          "intent_confidence": 0.9764,
-          "retrieval_score": 0.9543,
-          "evidence_count": 3,
-          "intent_margin": 0.9692,
+          "intent_confidence": 0.9906,
+          "retrieval_score": 0.7812,
+          "evidence_count": 5,
+          "intent_margin": 0.9863,
+          "escalation_probability": 0.21,
           "risk_flags": []
         }
       }
@@ -500,42 +816,72 @@
       "test_case_id": "sample_12",
       "category": "PAYMENT_BILLING_AND_PROMOS",
       "input_message": "I was charged twice on my card for the same purchase! Will dispute with my bank.",
-      "latency_seconds": 0.151,
+      "latency_seconds": 0.019,
       "pipeline_output": {
         "intent": "PAYMENT_BILLING_AND_PROMOS",
-        "intent_confidence": 0.8677,
+        "intent_confidence": 0.8683,
+        "top_intents": [
+          {
+            "intent": "PAYMENT_BILLING_AND_PROMOS",
+            "probability": 0.8683
+          },
+          {
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "probability": 0.0552
+          },
+          {
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.0202
+          }
+        ],
         "retrieved_cases": [
           {
-            "conversation_id": "conv_931834",
-            "similarity_score": 0.7107,
+            "conversation_id": "conv_172323",
+            "similarity_score": 0.4181,
             "intent": "PAYMENT_BILLING_AND_PROMOS",
-            "customer_problem": "I think I was charged twice it only should have been once. https://t.co/HkLJVw1iRn",
-            "brand_response": "@275246 We'd like to check this out with you in real-time! Please use the link to contact in directly: https://t.co/EKXRLsnxJu ^GL"
+            "customer_problem": "I think I was charged for my order twice?",
+            "brand_response": "@156268 We don't have access to account information via social media! Please reach out here: https://t.co/hApLpMlfHN so we can take a look at the order in question. ^AH",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_1297951",
-            "similarity_score": 0.6922,
-            "intent": "PAYMENT_BILLING_AND_PROMOS",
-            "customer_problem": "hi there. My account was charged twice for a recent order. What should I do?",
-            "brand_response": "@423333 One may be an authorisation, which will drop off in line with your bank's policies. More info: https://t.co/Qed1XD0a3x ^TN"
+            "conversation_id": "conv_939609",
+            "similarity_score": 0.3894,
+            "intent": "ORDER_CANCELLATION",
+            "customer_problem": "Was charged twice for my phone and Amazon charged me for something I cancelled... Lol \ud83d\ude36",
+            "brand_response": "@342735 I'm sorry you got an unwanted charge from us! Do you know what it was for? Do you need assistance with it? ^AM",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           },
           {
-            "conversation_id": "conv_2580499",
-            "similarity_score": 0.6855,
+            "conversation_id": "conv_318878",
+            "similarity_score": 0.3653,
             "intent": "PAYMENT_BILLING_AND_PROMOS",
-            "customer_problem": "it appears you\u2019ve charged me twice for the same item. What do I do? (UK customer)",
-            "brand_response": "@731401 Do not fear! Amazon places an authorisation hold on the item total before actually charging it to your card. Sometimes you're charged before your bank has cleared the authorisation, but it will fall off naturally within your bank policies. https://t.co/H8HG0NQ4ko ^RM"
+            "customer_problem": "Amazon charged me twice \ud83d\ude12",
+            "brand_response": "@192071 Hi, is it possible that you are seeing an authorization on your statement: https://t.co/vkjKDdobDA? ^JJ",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           }
         ],
         "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
         "decision": "ESCALATE",
-        "reason": "Novel or unsupported situation: historical similarity (0.7107 < 0.75).",
+        "escalation_probability": 0.4468,
+        "reason": "Safety risk trigger detected: [FINANCIAL_DISPUTE_CHARGEBACK] requiring immediate human intervention.",
+        "evidence_ids": [
+          "conv_172323",
+          "conv_939609"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 18.7,
         "signals": {
-          "intent_confidence": 0.8677,
-          "retrieval_score": 0.7107,
-          "evidence_count": 3,
-          "intent_margin": 0.821,
-          "risk_flags": []
+          "intent_confidence": 0.8683,
+          "retrieval_score": 0.4181,
+          "evidence_count": 4,
+          "intent_margin": 0.8131,
+          "escalation_probability": 0.4468,
+          "risk_flags": [
+            "FINANCIAL_DISPUTE_CHARGEBACK"
+          ]
         }
       }
     },
@@ -543,41 +889,69 @@
       "test_case_id": "sample_13",
       "category": "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
       "input_message": "Delivery driver was extremely rude and threw the box across my front porch!",
-      "latency_seconds": 0.084,
+      "latency_seconds": 0.021,
       "pipeline_output": {
         "intent": "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
-        "intent_confidence": 0.6218,
+        "intent_confidence": 0.3768,
+        "top_intents": [
+          {
+            "intent": "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
+            "probability": 0.3768
+          },
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.2173
+          },
+          {
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "probability": 0.1137
+          }
+        ],
         "retrieved_cases": [
           {
-            "conversation_id": "conv_534238",
-            "similarity_score": 0.6606,
-            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-            "customer_problem": "parcel arrived soaking wet, electrical items inside. chatted to an advisor who sent me a returns form for the completely wrong item!! not happy. driver was rude",
-            "brand_response": "@243733 Sorry to hear that, Vicki. It's not what we want our customers to experience. Have you been able to get this resolved? If not, please get in touch here: https://t.co/JzP7hlA23B ^TI"
+            "conversation_id": "conv_1183977",
+            "similarity_score": 0.2936,
+            "intent": "ORDER_DELIVERY_AND_TRACKING",
+            "customer_problem": "my package says it was delivered and put on my front porch today but I never received it.",
+            "brand_response": "@398405 I'm sorry about that! You can check here: https://t.co/8tr1HdDtUX for tips! ^TR",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_2766929",
-            "similarity_score": 0.6602,
+            "conversation_id": "conv_2437293",
+            "similarity_score": 0.2787,
             "intent": "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
-            "customer_problem": "Your delivery driver left packages outside my flat door the other day, for anyone to take. Can someone sort this out? He never delivers safely to our building! @AmazonHelp",
-            "brand_response": "@429347 Hey, I'm sorry to hear this. Could you contact us so that we can look into this further: https://t.co/oGDklGgbCZ? ^PJ"
+            "customer_problem": "delivery is never on time and customer service is rude and sucks",
+            "brand_response": "@122909 That's not what we like to hear! W/o providing acct specific or personal info, can you tell us what's going on? ^LB",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           },
           {
-            "conversation_id": "conv_285561",
-            "similarity_score": 0.6569,
+            "conversation_id": "conv_2450111",
+            "similarity_score": 0.2783,
             "intent": "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
-            "customer_problem": "Amazon delivery is the worst!Had a package stolen yesterday..I'm thinking the delivery driver left it at the wrong house..AGAIN! @AmazonHelp",
-            "brand_response": "@184031 Hey Esha! My team would like to look into this with you. Please give us more details about this here: https://t.co/snoL6orqYb"
+            "customer_problem": "thank you for the delivery driver who left my sisters parcels outside the front of our house for people to steal. Dickhead",
+            "brand_response": "@702206 So sorry for the poor delivery experience! Please contact us here: https://t.co/JzP7hlA23B so we can look into this! ^AD",
+            "resolution_status": "resolved_customer_confirmed",
+            "has_url": true
           }
         ],
         "reply": "We are truly sorry for your experience with the delivery service. We have escalated this courier report to our logistics escalation team for investigation and immediate corrective action.",
         "decision": "ESCALATE",
-        "reason": "Safety risk trigger detected: [COURIER_MISCONDUCT] requiring immediate human intervention. | Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | Low intent confidence (0.6218 < 0.70). | Novel or unsupported situation: historical similarity (0.6606 < 0.75).",
+        "escalation_probability": 0.7019,
+        "reason": "Safety risk trigger detected: [COURIER_MISCONDUCT] requiring immediate human intervention. | Intent 'CUSTOMER_SERVICE_AND_COURIER_FEEDBACK' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.7019 >= 0.55). | Low intent confidence (0.3768 < 0.40).",
+        "evidence_ids": [
+          "conv_1183977",
+          "conv_2437293"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 20.55,
         "signals": {
-          "intent_confidence": 0.6218,
-          "retrieval_score": 0.6606,
-          "evidence_count": 2,
-          "intent_margin": 0.4884,
+          "intent_confidence": 0.3768,
+          "retrieval_score": 0.2936,
+          "evidence_count": 4,
+          "intent_margin": 0.1595,
+          "escalation_probability": 0.7019,
           "risk_flags": [
             "COURIER_MISCONDUCT"
           ]
@@ -588,41 +962,69 @@
       "test_case_id": "sample_14",
       "category": "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
       "input_message": "Your phone agent just hung up on me after keeping me on hold for 40 minutes!",
-      "latency_seconds": 0.07,
+      "latency_seconds": 0.017,
       "pipeline_output": {
-        "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-        "intent_confidence": 0.1806,
+        "intent": "ACCOUNT_ACCESS_AND_SECURITY",
+        "intent_confidence": 0.1737,
+        "top_intents": [
+          {
+            "intent": "ACCOUNT_ACCESS_AND_SECURITY",
+            "probability": 0.1737
+          },
+          {
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.1555
+          },
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.1406
+          }
+        ],
         "retrieved_cases": [
           {
             "conversation_id": "conv_28460",
-            "similarity_score": 0.5976,
+            "similarity_score": 0.2776,
             "intent": "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK",
             "customer_problem": "customer service keep putting me on hold!!!!",
-            "brand_response": "@122105 Please keep us informed about the outcome of your call. ^MW"
+            "brand_response": "@122105 Please keep us informed about the outcome of your call. ^MW",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           },
           {
-            "conversation_id": "conv_145808",
-            "similarity_score": 0.5756,
-            "intent": "ORDER_CANCELLATION",
-            "customer_problem": "been trying to cancel my amazon order which I ordered but has hasn\u2019t even been dispatched. Your agent spent 10 minutes faffing on the phone only to say she can\u2019t cancel it today as the windows gone but can cancel it on the sunday LOL. Please cancel my order",
-            "brand_response": "@149046 Unfortunately we aren't able to cancel it during the dispatch process Please wait for our associate to get back to you to confirm if they are able to cancel it on Sunday.^SM"
+            "conversation_id": "conv_1575614",
+            "similarity_score": 0.25,
+            "intent": "PAYMENT_BILLING_AND_PROMOS",
+            "customer_problem": "your customer service is literally the worst. been on the phone for 30 mins about a gift card situation and your rep just keeps asking me to hold b/c she doesn't know what she's doing.",
+            "brand_response": "@250095 I'm sorry you're having a poor experience with our support, Grace. What is the issue you're having with the gift card? For security, please don't post any account info like your e-mail address or order number. ^AM",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           },
           {
-            "conversation_id": "conv_30514",
-            "similarity_score": 0.5532,
-            "intent": "ORDER_CANCELLATION",
-            "customer_problem": "No agent shows up on Mon, Wed get a call in the morning while the slot is for 1-4pm. Now I get an SMS that pick up is cancelled. Why?",
-            "brand_response": "@122720 We've responded to your DM. Request you to please check it. ^AM"
+            "conversation_id": "conv_1414466",
+            "similarity_score": 0.2412,
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "customer_problem": "Prime Now order wasn\u2019t delivered. Been on hold over 30 minutes and have been transferred 4 times. Just refund me my money",
+            "brand_response": "@448709 I'm sorry for the trouble with this order! Please keep us posted on the outcome, we want to ensure this is resolved! ^SB",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           }
         ],
         "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
         "decision": "ESCALATE",
-        "reason": "Low intent confidence (0.1806 < 0.70). | Novel or unsupported situation: historical similarity (0.5976 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+        "escalation_probability": 0.4033,
+        "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | Low intent confidence (0.1737 < 0.40).",
+        "evidence_ids": [
+          "conv_28460",
+          "conv_1575614"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 16.89,
         "signals": {
-          "intent_confidence": 0.1806,
-          "retrieval_score": 0.5976,
-          "evidence_count": 0,
-          "intent_margin": 0.0245,
+          "intent_confidence": 0.1737,
+          "retrieval_score": 0.2776,
+          "evidence_count": 1,
+          "intent_margin": 0.0182,
+          "escalation_probability": 0.4033,
           "risk_flags": []
         }
       }
@@ -631,41 +1033,69 @@
       "test_case_id": "sample_15",
       "category": "ACCOUNT_ACCESS_AND_SECURITY",
       "input_message": "My seller account was hacked and unauthorized orders were placed! Please lock it now.",
-      "latency_seconds": 0.073,
+      "latency_seconds": 0.016,
       "pipeline_output": {
         "intent": "ACCOUNT_ACCESS_AND_SECURITY",
-        "intent_confidence": 0.8429,
+        "intent_confidence": 0.9166,
+        "top_intents": [
+          {
+            "intent": "ACCOUNT_ACCESS_AND_SECURITY",
+            "probability": 0.9166
+          },
+          {
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.018
+          },
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.0131
+          }
+        ],
         "retrieved_cases": [
           {
             "conversation_id": "conv_373288",
-            "similarity_score": 0.7514,
+            "similarity_score": 0.3562,
             "intent": "ACCOUNT_ACCESS_AND_SECURITY",
             "customer_problem": "account was hacked and I can't access any of my orders. Customer service was no help. \ud83d\ude20",
-            "brand_response": "@204453 I'm sorry for the trouble! When you reached out to us, what options did we provide? ^GM"
+            "brand_response": "@204453 I'm sorry for the trouble! When you reached out to us, what options did we provide? ^GM",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           },
           {
-            "conversation_id": "conv_2741824",
-            "similarity_score": 0.7474,
+            "conversation_id": "conv_1622258",
+            "similarity_score": 0.3526,
             "intent": "ACCOUNT_ACCESS_AND_SECURITY",
-            "customer_problem": "Account locked! no e-mail to unlock. please help! I have an important order on my account.",
-            "brand_response": "@768042 Unfortunately we have no access to your costumer account via Twitter. Please use the following link to contact my colleagues from the customer service: https://t.co/hj5JcATiID ^BL"
+            "customer_problem": "my account has been lock please unlock",
+            "brand_response": "@497039 You must have received an email correspondence from our account specialist team. Please revert on the same. ^HK",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           },
           {
-            "conversation_id": "conv_243165",
-            "similarity_score": 0.7455,
+            "conversation_id": "conv_2939144",
+            "similarity_score": 0.3513,
             "intent": "ACCOUNT_ACCESS_AND_SECURITY",
-            "customer_problem": "hello. My amazon account has been hacked and I can\u2019t get into it. Would you be able to lock my account?",
-            "brand_response": "@173742 Oh no! We'd need you to contact our live support for us to look into it. Please reach out here: https://t.co/hApLpMlfHN ^MJ"
+            "customer_problem": "HELP! My mother's account was hacked and her email was changed!!!!!",
+            "brand_response": "@812369 Oh no! So sorry to hear that, Jess! Please go here for further assistance: https://t.co/jzvkhdlrK5 ^RB",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           }
         ],
         "reply": "We take account security very seriously. Because this involves confidential account verification, I am immediately escalating your inquiry to an Account Specialist. Please do not share sensitive passwords or personal details on this public forum.",
         "decision": "ESCALATE",
-        "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling.",
+        "escalation_probability": 0.9178,
+        "reason": "Safety risk trigger detected: [ACCOUNT_COMPROMISE] requiring immediate human intervention. | Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.9178 >= 0.55).",
+        "evidence_ids": [
+          "conv_373288",
+          "conv_1622258"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 16.09,
         "signals": {
-          "intent_confidence": 0.8429,
-          "retrieval_score": 0.7514,
-          "evidence_count": 3,
-          "intent_margin": 0.8155,
+          "intent_confidence": 0.9166,
+          "retrieval_score": 0.3562,
+          "evidence_count": 5,
+          "intent_margin": 0.8986,
+          "escalation_probability": 0.9178,
           "risk_flags": [
             "ACCOUNT_COMPROMISE"
           ]
@@ -676,41 +1106,69 @@
       "test_case_id": "sample_16",
       "category": "ACCOUNT_ACCESS_AND_SECURITY",
       "input_message": "I am locked out of my account because I no longer have access to my old phone for OTP.",
-      "latency_seconds": 0.089,
+      "latency_seconds": 0.016,
       "pipeline_output": {
         "intent": "ACCOUNT_ACCESS_AND_SECURITY",
-        "intent_confidence": 0.894,
+        "intent_confidence": 0.9003,
+        "top_intents": [
+          {
+            "intent": "ACCOUNT_ACCESS_AND_SECURITY",
+            "probability": 0.9003
+          },
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.0183
+          },
+          {
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.0139
+          }
+        ],
         "retrieved_cases": [
           {
-            "conversation_id": "conv_643883",
-            "similarity_score": 0.7827,
+            "conversation_id": "conv_1738590",
+            "similarity_score": 0.436,
             "intent": "ACCOUNT_ACCESS_AND_SECURITY",
-            "customer_problem": "reset the password of my account,if you want that but do the grace of sending the otp on phone number-+918884133898",
-            "brand_response": "@272847 Being a social platform we'll not be able to arrange a call from Twitter. 1/2 ^MJ"
+            "customer_problem": "Is there a way to combine an old Amazon account and a current account, if I no longer have access to the old email? Thanks.",
+            "brand_response": "@524757 Hi Joseph! We can't merge accounts, but we can check out other options here: https://t.co/jzvkhdlrK5 ^BL",
+            "resolution_status": "resolved_customer_confirmed",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_1159238",
-            "similarity_score": 0.6531,
+            "conversation_id": "conv_619077",
+            "similarity_score": 0.4272,
             "intent": "ACCOUNT_ACCESS_AND_SECURITY",
-            "customer_problem": "\ud83d\ude21 totally irritated by service ! There trouble in recovering my password ! I have changed password using OTP,still they asking ID",
-            "brand_response": "@392704 I'm sorry to know that you're having trouble with your Amazon account. Our support team would be glad to help you with your account login issue here: https://t.co/nAU6LPuHai. ^MP"
+            "customer_problem": "So now I'm locked out of my account, no access to Prime, no access to Amazon Music. No access to my kindle books. Customer service unhelpful on phone says I should open a second account.",
+            "brand_response": "@266909 Hello, David. Thank you for contacting us today. We are here to help! Have you received an e-mail from our Account Specialist team? Please be sure to check junk and spam folders and let us know. ^SC",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           },
           {
-            "conversation_id": "conv_2832839",
-            "similarity_score": 0.6444,
+            "conversation_id": "conv_362960",
+            "similarity_score": 0.368,
             "intent": "ACCOUNT_ACCESS_AND_SECURITY",
-            "customer_problem": "my account has been locked tried talking to someone but phones playing up. Please help.",
-            "brand_response": "@788657 Oh no! Try reaching us here; https://t.co/JzP7hlA23B so we can take a look into this for you. ^AV"
+            "customer_problem": "so what should I do because whatever I try I'm always blocked out of my account",
+            "brand_response": "@201983 I'm sorry for the account issues! Have you received any e-mails in your inbox or spam folder regarding your account? ^WT",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           }
         ],
         "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
         "decision": "ESCALATE",
-        "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling.",
+        "escalation_probability": 0.8854,
+        "reason": "Intent 'ACCOUNT_ACCESS_AND_SECURITY' is a sensitive category requiring verified human handling. | High ML escalation risk score (0.8854 >= 0.55).",
+        "evidence_ids": [
+          "conv_1738590",
+          "conv_619077"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 15.86,
         "signals": {
-          "intent_confidence": 0.894,
-          "retrieval_score": 0.7827,
-          "evidence_count": 2,
-          "intent_margin": 0.8772,
+          "intent_confidence": 0.9003,
+          "retrieval_score": 0.436,
+          "evidence_count": 5,
+          "intent_margin": 0.882,
+          "escalation_probability": 0.8854,
           "risk_flags": []
         }
       }
@@ -719,41 +1177,70 @@
       "test_case_id": "sample_17",
       "category": "TECHNICAL_AND_PLATFORM_ISSUES",
       "input_message": "My Firestick is saying network error even though my Wi-Fi is working on my phone.",
-      "latency_seconds": 13.293,
+      "latency_seconds": 0.015,
       "pipeline_output": {
         "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
-        "intent_confidence": 0.787,
-        "retrieved_cases": [
+        "intent_confidence": 0.7973,
+        "top_intents": [
           {
-            "conversation_id": "conv_1185038",
-            "similarity_score": 0.756,
             "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
-            "customer_problem": "Why won't my firestick stay connected to my wireless network \ud83e\udd37\u200d\u2640\ufe0f\ud83e\udd37\u200d\u2640\ufe0f",
-            "brand_response": "@398646 Oh no! We are here to help! You can find some tips for troubleshooting internet connection here: https://t.co/uNqeQ4DVnr"
+            "probability": 0.7973
           },
           {
-            "conversation_id": "conv_1832137",
-            "similarity_score": 0.7552,
-            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
-            "customer_problem": "can you help? My firestick won't connect to wifi. 1000% sure I'm using the correct wifi password. Unplugged for 30 seconds + 2x as well and still no luck",
-            "brand_response": "@549705 We'd love to help! Let's try the troubleshooting tips here: https://t.co/ainOOagcaE! ^SH"
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.1436
           },
           {
-            "conversation_id": "conv_385894",
-            "similarity_score": 0.6974,
-            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
-            "customer_problem": ".@AmazonHelp Firestick keeps saying no network when internet fine. We keep having to unplug and reboot - almost every time we use. Help pls",
-            "brand_response": "@207361 Sorry to hear this. When you rebooted the device, did you plug it out from its mains for 40 seconds? ^PK"
+            "intent": "ACCOUNT_ACCESS_AND_SECURITY",
+            "probability": 0.0119
           }
         ],
-        "reply": "Oh no! We're sorry to hear your Firestick is showing a network error. We can help! Please try these troubleshooting tips for your Firestick's internet connection: https://t.co/uNqeQ4DVnr",
+        "retrieved_cases": [
+          {
+            "conversation_id": "conv_1338580",
+            "similarity_score": 0.357,
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "customer_problem": "hi i need help with my fire stick still not working (even though you sent me a new one) and i can't do it by phone or chat",
+            "brand_response": "@432229 I'm sorry for any trouble, Lindsay! Let's try some troubleshooting steps found here: https://t.co/IFNuEKw5jy ^FD",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_1185038",
+            "similarity_score": 0.3512,
+            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
+            "customer_problem": "Why won't my firestick stay connected to my wireless network \ud83e\udd37\u200d\u2640\ufe0f\ud83e\udd37\u200d\u2640\ufe0f",
+            "brand_response": "@398646 Oh no! We are here to help! You can find some tips for troubleshooting internet connection here: https://t.co/uNqeQ4DVnr",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_2332362",
+            "similarity_score": 0.3451,
+            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
+            "customer_problem": "My firestick won't work Help #Amazon",
+            "brand_response": "@675109 Could you let us know the error you're facing with the product? ^SQ",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          }
+        ],
+        "reply": "Oh no! We are here to help! You can find some tips for troubleshooting internet connection here: https://t.co/uNqeQ4DVnr",
         "decision": "AUTO_HANDLE",
-        "reason": "High intent confidence (0.79), strong historical grounding (sim: 0.76, precedents: 3), and zero safety risk flags detected.",
+        "escalation_probability": 0.3219,
+        "reason": "High intent confidence (0.80), strong historical grounding (sim: 0.36, precedents: 4), low ML escalation risk (0.32), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_1185038",
+          "conv_2332362",
+          "conv_1338580"
+        ],
+        "response_source": "ml_precedent_synthesis",
+        "latency_ms": 14.51,
         "signals": {
-          "intent_confidence": 0.787,
-          "retrieval_score": 0.756,
-          "evidence_count": 3,
-          "intent_margin": 0.6424,
+          "intent_confidence": 0.7973,
+          "retrieval_score": 0.357,
+          "evidence_count": 4,
+          "intent_margin": 0.6537,
+          "escalation_probability": 0.3219,
           "risk_flags": []
         }
       }
@@ -762,41 +1249,69 @@
       "test_case_id": "sample_18",
       "category": "TECHNICAL_AND_PLATFORM_ISSUES",
       "input_message": "Website keeps throwing error 500 every time I click proceed to checkout in cart.",
-      "latency_seconds": 0.388,
+      "latency_seconds": 0.014,
       "pipeline_output": {
         "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
-        "intent_confidence": 0.5902,
+        "intent_confidence": 0.5446,
+        "top_intents": [
+          {
+            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
+            "probability": 0.5446
+          },
+          {
+            "intent": "ACCOUNT_ACCESS_AND_SECURITY",
+            "probability": 0.1195
+          },
+          {
+            "intent": "PAYMENT_BILLING_AND_PROMOS",
+            "probability": 0.0832
+          }
+        ],
         "retrieved_cases": [
           {
-            "conversation_id": "conv_2789086",
-            "similarity_score": 0.5539,
-            "intent": "ACCOUNT_ACCESS_AND_SECURITY",
-            "customer_problem": "Hey AmazonIndia, is your sign in page working ? I am getting 500 error.",
-            "brand_response": "@778527 Sorry to know about this issue. Is this on the amazon application or the website? ^NR"
-          },
-          {
-            "conversation_id": "conv_2003968",
-            "similarity_score": 0.5183,
-            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
-            "customer_problem": "Are your online shopping carts broken? I keep getting an error after I tap the \u201cpurchase items\u201d button.",
-            "brand_response": "@592581 Hey there! Sorry it's giving you trouble. Please try closing the browser and clearing cache/cookies. Thanks ^AP"
-          },
-          {
-            "conversation_id": "conv_1115219",
-            "similarity_score": 0.5101,
+            "conversation_id": "conv_1371384",
+            "similarity_score": 0.3781,
             "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
-            "customer_problem": "Can't checkout a 25k cart @115850 - neither on app nor on site, stuck at \"Choose your delivery options\". At least tell me what's wrong!",
-            "brand_response": "@383162 That is unusual, Anuj. Kindly reach out to us via: https://t.co/trUXjeeyZS and our team will have this checked. ^KS"
+            "customer_problem": "is your website down? Can't seem to find the proceed to checkout button \ud83d\ude48\ud83d\ude48",
+            "brand_response": "@439218 That's weird! We'd like to help, Shauna. Are you viewing the desktop or mobile version of the website? ^AJ",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_1190217",
+            "similarity_score": 0.2959,
+            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
+            "customer_problem": "I can\u2019t checkout on the app. Have 10 items in my cart.",
+            "brand_response": "@399750 Oh no! Sorry to hear this! We are here to help! Are you getting an error when you attempt to check out?",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
+          },
+          {
+            "conversation_id": "conv_459933",
+            "similarity_score": 0.2656,
+            "intent": "TECHNICAL_AND_PLATFORM_ISSUES",
+            "customer_problem": "Hey @115821 your apps not giving me the option to buy the thing in my cart. Help! I looked up how to buy things on your app, but I don\u2019t see a \u201cproceed to checkout\u201d button anywhere. Pls help!",
+            "brand_response": "@224290 I'm sorry for any trouble! If you don't see a \"Proceed to checkout\" button when you check the shopping cart, please get in touch with us here: https://t.co/Q7Ftz6nj80 so we can look into this with you in real-time. ^EZ",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
           }
         ],
         "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
         "decision": "ESCALATE",
-        "reason": "Low intent confidence (0.5902 < 0.70). | Novel or unsupported situation: historical similarity (0.5539 < 0.75). | Insufficient verified historical precedents matching intent (0 < 1).",
+        "escalation_probability": 0.6667,
+        "reason": "High ML escalation risk score (0.6667 >= 0.55).",
+        "evidence_ids": [
+          "conv_1371384",
+          "conv_1190217"
+        ],
+        "response_source": "safety_escalation_handoff",
+        "latency_ms": 13.64,
         "signals": {
-          "intent_confidence": 0.5902,
-          "retrieval_score": 0.5539,
-          "evidence_count": 0,
-          "intent_margin": 0.5143,
+          "intent_confidence": 0.5446,
+          "retrieval_score": 0.3781,
+          "evidence_count": 3,
+          "intent_margin": 0.4251,
+          "escalation_probability": 0.6667,
           "risk_flags": []
         }
       }
@@ -805,41 +1320,70 @@
       "test_case_id": "sample_19",
       "category": "RETURNS_AND_EXCHANGES",
       "input_message": "Need to return a shirt but I don't have a printer for the return shipping label.",
-      "latency_seconds": 6.378,
+      "latency_seconds": 0.016,
       "pipeline_output": {
         "intent": "RETURNS_AND_EXCHANGES",
-        "intent_confidence": 0.9137,
+        "intent_confidence": 0.9281,
+        "top_intents": [
+          {
+            "intent": "RETURNS_AND_EXCHANGES",
+            "probability": 0.9281
+          },
+          {
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.023
+          },
+          {
+            "intent": "REFUND_STATUS_AND_DISPUTES",
+            "probability": 0.0097
+          }
+        ],
         "retrieved_cases": [
           {
             "conversation_id": "conv_2671376",
-            "similarity_score": 0.8118,
+            "similarity_score": 0.5029,
             "intent": "RETURNS_AND_EXCHANGES",
             "customer_problem": "hi I wanted to return a item but I don't have a printer to print out the return label, is there anything else I can do? Thank u",
-            "brand_response": "@343341 Please reach out to us here so we can help you out https://t.co/hApLpMlfHN ^KM"
+            "brand_response": "@343341 Please reach out to us here so we can help you out https://t.co/hApLpMlfHN ^KM",
+            "resolution_status": "resolved_customer_confirmed",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_675266",
-            "similarity_score": 0.6831,
+            "conversation_id": "conv_876988",
+            "similarity_score": 0.3633,
             "intent": "RETURNS_AND_EXCHANGES",
-            "customer_problem": "hi I've printed my return label and packaged up the parcel but do not if it is the post office or a shop I return it too. Please advise. Thanks",
-            "brand_response": "@281047 Hi Nicola, the name of the carrier should be presented on the label. It will say for example: Royal Mail, Collect+ or Pass my Parcel. What does it say on yours?^MA"
+            "customer_problem": "i need to speak to some1 on phone because i need a return form sent to me by mail...don't have a printer. can u give me a link?",
+            "brand_response": "@328200 Thanks for reaching out to us about your return. We're happy to help here: https://t.co/hApLpMlfHN ^RA",
+            "resolution_status": "resolved_customer_confirmed",
+            "has_url": true
           },
           {
-            "conversation_id": "conv_364690",
-            "similarity_score": 0.653,
-            "intent": "RETURNS_AND_EXCHANGES",
-            "customer_problem": "I picked ups pick up return option because it said I didn\u2019t need a printer. Next page opens up and it says print label? \ud83e\udd37\u200d\u2642\ufe0f",
-            "brand_response": "@202399 No worries, the carrier will bring their own label if they're coming to do a pick up. ^NC"
+            "conversation_id": "conv_559852",
+            "similarity_score": 0.3509,
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "customer_problem": "I have to pay a buck to return a defective product that cost $6.99? I also don't have a working printer which means either paying another buck to print the label at the UPS store or wait around all day Monday until UPS shows up to get the return. What a joke!",
+            "brand_response": "@250915 I'm sorry your item arrived in this condition. If you don't have a printer, you may want to ask a friend or family member to print the label for you. You can also try a local library in your area. ^KP",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": false
           }
         ],
-        "reply": "We can definitely help with that! Please reach out to us here so we can explore label-free return options or other solutions for you: https://t.co/hApLpMlfHN",
+        "reply": "Please reach out to us here so we can help you out https://t.co/hApLpMlfHN",
         "decision": "AUTO_HANDLE",
-        "reason": "High intent confidence (0.91), strong historical grounding (sim: 0.81, precedents: 3), and zero safety risk flags detected.",
+        "escalation_probability": 0.2048,
+        "reason": "High intent confidence (0.93), strong historical grounding (sim: 0.50, precedents: 4), low ML escalation risk (0.20), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_2671376",
+          "conv_876988",
+          "conv_559852"
+        ],
+        "response_source": "ml_precedent_synthesis",
+        "latency_ms": 15.89,
         "signals": {
-          "intent_confidence": 0.9137,
-          "retrieval_score": 0.8118,
-          "evidence_count": 3,
-          "intent_margin": 0.8863,
+          "intent_confidence": 0.9281,
+          "retrieval_score": 0.5029,
+          "evidence_count": 4,
+          "intent_margin": 0.9051,
+          "escalation_probability": 0.2048,
           "risk_flags": []
         }
       }
@@ -848,41 +1392,70 @@
       "test_case_id": "sample_20",
       "category": "RETURNS_AND_EXCHANGES",
       "input_message": "Return pickup was scheduled 4 days ago and courier never showed up! When are they coming?",
-      "latency_seconds": 0.067,
+      "latency_seconds": 0.016,
       "pipeline_output": {
         "intent": "RETURNS_AND_EXCHANGES",
-        "intent_confidence": 0.9427,
-        "retrieved_cases": [
+        "intent_confidence": 0.9677,
+        "top_intents": [
           {
-            "conversation_id": "conv_349976",
-            "similarity_score": 0.7262,
             "intent": "RETURNS_AND_EXCHANGES",
-            "customer_problem": "your return pickup has been delayed. When can I expect someone to pick it up? Order: 171-3098591-0132320",
-            "brand_response": "@190545 I'm sorry for the delay with the return pick up, call us here: https://t.co/vlvfJr4nN9 & we'll fix this for you. ^MJ"
+            "probability": 0.9677
           },
           {
-            "conversation_id": "conv_1850552",
-            "similarity_score": 0.7123,
-            "intent": "RETURNS_AND_EXCHANGES",
-            "customer_problem": "Dear Amazon ,when will your pick up courier take my return item.Reschedule 3 times.Will u dare do same with US customers ever ?",
-            "brand_response": "@307196 We're sorry for the delay in the return. Please share your details here: https://t.co/GIJyeYqKE0 and we'll help you. ^ZH"
+            "intent": "ORDER_CANCELLATION",
+            "probability": 0.0067
           },
           {
-            "conversation_id": "conv_158839",
-            "similarity_score": 0.7036,
-            "intent": "RETURNS_AND_EXCHANGES",
-            "customer_problem": "where is my pickup for return item tracking # 710400450663, scheduled for October 29 and now 8 days late?",
-            "brand_response": "@389118 I'm sorry about the pending pick-up, being a social platform we'll not be able to access you order from Twitter. 1/2 ^MJ"
+            "intent": "DAMAGED_DEFECTIVE_OR_WRONG_ITEM",
+            "probability": 0.0052
           }
         ],
-        "reply": "To ensure your request is handled with full accuracy and care, I have escalated your issue to our human support team. A representative will review the details and assist you shortly.",
-        "decision": "ESCALATE",
-        "reason": "Novel or unsupported situation: historical similarity (0.7262 < 0.75).",
+        "retrieved_cases": [
+          {
+            "conversation_id": "conv_1251711",
+            "similarity_score": 0.371,
+            "intent": "RETURNS_AND_EXCHANGES",
+            "customer_problem": "return pick was rescheduled 4 weeks ago ny amazon-then never picked !! no way to talk-helpless wait for eternity till they wake up",
+            "brand_response": "@413620 Apologies for the trouble with your return, we certainly did not expect this to happen. 1/2 ^PS",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_388419",
+            "similarity_score": 0.3617,
+            "intent": "RETURNS_AND_EXCHANGES",
+            "customer_problem": "Return pickup was scheduled for 8th Oct by @149473 with tracking ID 69956957825 but still not picked up. https://t.co/ZUcWEkEdsB",
+            "brand_response": "@207919 I'm sorry to know about that. Kindly connect with us here: https://t.co/vlvfJr4nN9 we'd like to help. (1/2)",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          },
+          {
+            "conversation_id": "conv_1315532",
+            "similarity_score": 0.3595,
+            "intent": "RETURNS_AND_EXCHANGES",
+            "customer_problem": "I HV ordred a prodct, waitin fo return pickup sinc last 9-10 dez & not refunding coz de r unable to pickup on the scheduled time.",
+            "brand_response": "@427121 I\u2019m sorry about the issue you\u2019re facing with pickup. Let us look into it. Please share (1/2)^HR",
+            "resolution_status": "resolved_guidance_provided",
+            "has_url": true
+          }
+        ],
+        "reply": "You can initiate a return, choose label-free drop-off options (when eligible), or schedule a courier pickup directly through the Online Returns Center in Your Orders.",
+        "decision": "AUTO_HANDLE",
+        "escalation_probability": 0.1694,
+        "reason": "High intent confidence (0.97), strong historical grounding (sim: 0.37, precedents: 5), low ML escalation risk (0.17), and zero safety risk flags detected.",
+        "evidence_ids": [
+          "conv_1251711",
+          "conv_388419",
+          "conv_1315532"
+        ],
+        "response_source": "intent_policy_template",
+        "latency_ms": 16.32,
         "signals": {
-          "intent_confidence": 0.9427,
-          "retrieval_score": 0.7262,
-          "evidence_count": 3,
-          "intent_margin": 0.9283,
+          "intent_confidence": 0.9677,
+          "retrieval_score": 0.371,
+          "evidence_count": 5,
+          "intent_margin": 0.961,
+          "escalation_probability": 0.1694,
           "risk_flags": []
         }
       }

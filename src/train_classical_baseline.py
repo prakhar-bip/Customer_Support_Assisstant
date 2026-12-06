@@ -37,6 +37,7 @@ from sklearn.metrics import (
 )
 
 CLEAN_DATA_PATH = "data/processed/amazonhelp_conversations_clean.csv"
+KB_FALLBACK_PATH = "data/processed/historical_knowledge_base.jsonl"
 GOLDEN_SET_PATH = "data/processed/golden_evaluation_set.jsonl"
 MAJORITY_METRICS_PATH = "data/analysis/baseline_majority_metrics.json"
 MODEL_OUTPUT_DIR = "models"
@@ -86,20 +87,29 @@ def train_and_evaluate():
     golden_ids = set(r["conversation_id"] for r in golden_records)
     print(f"Loaded {len(golden_records)} golden evaluation examples (strictly isolated).")
 
-    # 2. Load Clean Dataset and Isolate Training Pool
-    if not os.path.exists(CLEAN_DATA_PATH):
-        print(f"Error: Clean dataset missing at {CLEAN_DATA_PATH}")
+    # 2. Load Clean Dataset (or Quarantined Knowledge Base Fallback) and Isolate Training Pool
+    if os.path.exists(CLEAN_DATA_PATH):
+        print(f"\nLoading clean dataset from {CLEAN_DATA_PATH}...")
+        df_clean = pd.read_csv(CLEAN_DATA_PATH)
+        data_source = CLEAN_DATA_PATH
+    elif os.path.exists(KB_FALLBACK_PATH):
+        print(f"\nClean CSV not found; loading quarantined knowledge base from {KB_FALLBACK_PATH}...")
+        with open(KB_FALLBACK_PATH, "r", encoding="utf-8") as f:
+            kb_rows = [json.loads(line) for line in f if line.strip()]
+        df_clean = pd.DataFrame(kb_rows).rename(columns={"customer_problem": "customer_message"})
+        data_source = KB_FALLBACK_PATH
+    else:
+        print(f"Error: Neither {CLEAN_DATA_PATH} nor {KB_FALLBACK_PATH} found.")
         sys.exit(1)
 
-    print(f"\nLoading clean dataset from {CLEAN_DATA_PATH}...")
-    df_clean = pd.read_csv(CLEAN_DATA_PATH)
     total_clean = len(df_clean)
 
     df_train_pool = df_clean[~df_clean["conversation_id"].isin(golden_ids)].copy()
     overlap = set(df_train_pool["conversation_id"]).intersection(golden_ids)
     assert len(overlap) == 0, f"FATAL: Data leakage detected! {len(overlap)} IDs overlap."
 
-    print(f"Total clean rows: {total_clean:,}")
+    print(f"Source: {data_source}")
+    print(f"Total source rows: {total_clean:,}")
     print(f"Training pool rows: {len(df_train_pool):,} (Zero leakage confirmed).")
 
     # 3. Label Training Data Using Verified Taxonomy Patterns
@@ -143,12 +153,12 @@ def train_and_evaluate():
     pipeline = Pipeline([
         ("tfidf", TfidfVectorizer(
             ngram_range=(1, 2),
-            max_features=10000,
+            max_features=15000,
             sublinear_tf=True,
             stop_words="english"
         )),
         ("clf", LogisticRegression(
-            C=1.0,
+            C=2.0,
             max_iter=1000,
             class_weight="balanced",
             random_state=42,
@@ -165,9 +175,12 @@ def train_and_evaluate():
     val_f1_macro = float(f1_score(y_val, val_preds, average="macro", zero_division=0))
     print(f"\n[VALIDATION PERFORMANCE] Accuracy: {val_acc * 100:.2f}% | Macro F1: {val_f1_macro * 100:.2f}%")
 
+    # Refit on full quarantined labeled pool prior to serialization (zero golden leakage)
+    pipeline.fit(X, y)
+
     # 7. Serialize Trained Model Artifact
     os.makedirs(MODEL_OUTPUT_DIR, exist_ok=True)
-    joblib.dump(pipeline, MODEL_OUTPUT_PATH)
+    joblib.dump(pipeline, MODEL_OUTPUT_PATH, compress=3)
     print(f"[SUCCESS] Serialized trained pipeline to {MODEL_OUTPUT_PATH}")
 
     # 8. Evaluate Blindly on Golden Evaluation Set
@@ -281,12 +294,12 @@ def train_and_evaluate():
             "pipeline": "TfidfVectorizer + LogisticRegression",
             "vectorizer": {
                 "ngram_range": [1, 2],
-                "max_features": 10000,
+                "max_features": 15000,
                 "sublinear_tf": True,
                 "stop_words": "english"
             },
             "classifier": {
-                "C": 1.0,
+                "C": 2.0,
                 "max_iter": 1000,
                 "class_weight": "balanced",
                 "solver": "lbfgs",

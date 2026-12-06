@@ -7,12 +7,13 @@ import os
 from src.retrieve_resolutions import ResolutionRetriever, DEFAULT_INDEX_PATH, DEFAULT_METADATA_PATH
 
 def test_retrieval_artifacts_exist():
-    assert os.path.exists(DEFAULT_INDEX_PATH), f"FAISS index missing at {DEFAULT_INDEX_PATH}"
+    assert os.path.exists(DEFAULT_INDEX_PATH), f"Core ML retrieval index missing at {DEFAULT_INDEX_PATH}"
     assert os.path.exists(DEFAULT_METADATA_PATH), f"Metadata store missing at {DEFAULT_METADATA_PATH}"
 
 def test_retriever_initialization():
     retriever = ResolutionRetriever()
-    assert retriever.index is not None
+    assert retriever.kb_sparse is not None
+    assert retriever.kb_dense is not None
     assert len(retriever.metadata) == 12000
 
 def test_retrieval_query_structure():

@@ -43,6 +43,68 @@ def clean_customer_message(text: Optional[str]) -> str:
 
     return text.strip()
 
+
+_URL_RE = re.compile(r'https?://\S+', re.IGNORECASE)
+_LEADING_HANDLE_RE = re.compile(r'^(?:@\w+\s*,?\s*)+')
+_ANY_SIGNOFF_RE = re.compile(r'(?:\s*\^[A-Za-z]{1,4}\b)')
+_ANY_TWITTER_HANDLE_RE = re.compile(r'@(?!AmazonHelp\b)\w+\b', re.IGNORECASE)
+_LEADING_NAME_GREETING_RE = re.compile(
+    r'^(Hey|Hi|Hello|Sorry)\s*,?\s+[A-Z][a-z]{1,15}(?:\s*[,!.-]+)?\s*'
+)
+_COMMA_NAME_BEFORE_PUNCT_RE = re.compile(
+    r'^([^.!?]{3,45}),\s+[A-Z][a-z]{1,15}([!.?])'
+)
+
+
+def extract_urls(text: Optional[str]) -> list[str]:
+    """Extract ordered, deduplicated HTTP/HTTPS URLs from support text."""
+    if not text or not isinstance(text, str):
+        return []
+    seen = set()
+    urls = []
+    for match in _URL_RE.findall(text):
+        cleaned = match.rstrip(".,;:!?)")
+        if cleaned not in seen:
+            seen.add(cleaned)
+            urls.append(cleaned)
+    return urls
+
+
+def sanitize_brand_response(text: Optional[str]) -> str:
+    """
+    Sanitize a historical @AmazonHelp brand reply for safe reuse without LLMs.
+
+    Removes:
+      - Anonymized Twitter recipient handles (e.g. '@326241')
+      - Historical customer first names in greetings (e.g. 'Hey, Emily!', 'Sorry for the wait, Natalie!')
+      - Internal agent initials sign-offs (e.g. '^BL', '^TR')
+    """
+    if not text or not isinstance(text, str):
+        return ""
+
+    cleaned = clean_customer_message(text)
+    cleaned = _LEADING_HANDLE_RE.sub("", cleaned)
+    cleaned = _ANY_SIGNOFF_RE.sub("", cleaned)
+    cleaned = _ANY_TWITTER_HANDLE_RE.sub("", cleaned)
+    cleaned = re.sub(r'\s+', ' ', cleaned).strip()
+
+    # Strip personalized historical customer name greetings safely
+    match = _LEADING_NAME_GREETING_RE.match(cleaned)
+    if match:
+        greeting_word = match.group(1)
+        remainder = cleaned[match.end():].lstrip()
+        if remainder:
+            if greeting_word.lower() == "sorry":
+                cleaned = "Sorry about that — " + remainder[0].lower() + remainder[1:] if len(remainder) > 1 else remainder
+            else:
+                cleaned = remainder[0].upper() + remainder[1:] if len(remainder) > 1 else remainder
+
+    # Strip trailing ", Name!" in opening clause (e.g., "Sorry for the wait, Natalie!")
+    cleaned = _COMMA_NAME_BEFORE_PUNCT_RE.sub(r'\1\2', cleaned)
+    cleaned = re.sub(r'\s+([,.!?])', r'\1', cleaned)
+    cleaned = re.sub(r'\s+', ' ', cleaned).strip()
+    return cleaned
+
 if __name__ == "__main__":
     test_cases = [
         "   Hello   @AmazonHelp!   Where is my package???   ",

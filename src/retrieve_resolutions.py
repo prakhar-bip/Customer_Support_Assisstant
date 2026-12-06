@@ -1,42 +1,43 @@
 """
-Milestone 8: Standalone Historical Resolution Retrieval Engine
---------------------------------------------------------------
-Provides deterministic semantic retrieval of historically resolved customer-support
-cases using sentence-transformers (all-MiniLM-L6-v2) and FAISS IndexFlatIP.
+Core ML Historical Resolution Retrieval Engine
+----------------------------------------------
+Provides deterministic, fast cosine-similarity retrieval over historically
+resolved customer-support cases using scikit-learn Hybrid TF-IDF (word + char_wb)
+and TruncatedSVD (LSA) vectors.
+
+Zero LLM, zero PyTorch, and zero FAISS dependencies.
 """
 
+import argparse
+import json
 import os
 import sys
-import json
-import argparse
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List, Optional
+import joblib
 import numpy as np
-import faiss
-from sentence_transformers import SentenceTransformer
+from sklearn.preprocessing import normalize
 
 # Ensure repository root is on sys.path
 sys.path.insert(0, os.path.abspath("."))
 
-
-DEFAULT_INDEX_PATH = "models/historical_knowledge_base.faiss"
+DEFAULT_INDEX_PATH = "models/retrieval_core_ml.joblib"
 DEFAULT_METADATA_PATH = "data/processed/historical_knowledge_base.jsonl"
 
 
 class ResolutionRetriever:
     """
-    Retrieval engine for finding historically resolved customer-support cases
-    using exact cosine similarity on dense embeddings.
+    Core ML retrieval engine for finding historically resolved customer-support
+    cases using hybrid sparse TF-IDF + dense LSA cosine similarity.
     """
 
     def __init__(
         self,
-        faiss_index_path: str = DEFAULT_INDEX_PATH,
+        index_path: str = DEFAULT_INDEX_PATH,
         metadata_path: str = DEFAULT_METADATA_PATH,
-        model_name: str = "all-MiniLM-L6-v2",
     ):
-        if not os.path.exists(faiss_index_path):
+        if not os.path.exists(index_path):
             raise FileNotFoundError(
-                f"FAISS index file not found at: {faiss_index_path}. "
+                f"Core ML retrieval index not found at: {index_path}. "
                 "Please run `python src/build_knowledge_base.py` first."
             )
         if not os.path.exists(metadata_path):
@@ -45,12 +46,19 @@ class ResolutionRetriever:
                 "Please run `python src/build_knowledge_base.py` first."
             )
 
-        # Load FAISS index
-        self.index = faiss.read_index(faiss_index_path)
-        self.total_vectors = self.index.ntotal
+        artifact = joblib.load(index_path)
+        self.vectorizer = artifact["vectorizer"]
+        if "svd_components" in artifact:
+            self.svd_components = artifact["svd_components"].astype(np.float32)
+        else:
+            self.svd_components = artifact["svd"].components_.astype(np.float32)
+        self.kb_sparse = artifact["kb_sparse"]
+        self.kb_dense = artifact["kb_dense"].astype(np.float32)
+        self.sparse_weight = float(artifact.get("sparse_weight", 0.80))
+        self.dense_weight = float(artifact.get("dense_weight", 1.0 - self.sparse_weight))
+        self.total_vectors = int(artifact["total_vectors"])
 
-        # Load metadata records into memory mapped list
-        self.metadata = []
+        self.metadata: List[Dict[str, Any]] = []
         with open(metadata_path, "r", encoding="utf-8") as f:
             for line in f:
                 if line.strip():
@@ -58,12 +66,9 @@ class ResolutionRetriever:
 
         if len(self.metadata) != self.total_vectors:
             raise ValueError(
-                f"Count mismatch: FAISS index has {self.total_vectors} vectors, "
+                f"Count mismatch: retrieval index has {self.total_vectors} vectors, "
                 f"but metadata file has {len(self.metadata)} records."
             )
-
-        # Load sentence-transformers model
-        self.model = SentenceTransformer(model_name)
 
     def retrieve(
         self,
@@ -74,89 +79,84 @@ class ResolutionRetriever:
     ) -> List[Dict[str, Any]]:
         """
         Retrieve top_k most similar historical cases for a given customer query.
-
-        Args:
-            query: Customer query / problem text.
-            top_k: Number of historical cases to retrieve.
-            min_similarity: Minimum cosine similarity threshold [0.0, 1.0].
-            intent_filter: Optional intent code to restrict search.
-
-        Returns:
-            List of dicts containing similarity scores, conversation IDs,
-            customer problems, brand resolutions, dialogue contexts, and intents.
         """
-        if not query or not query.strip():
+        if not query or not isinstance(query, str) or not query.strip():
             return []
 
-        # Encode query with unit L2 normalization
-        query_embedding = self.model.encode(
-            [query],
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        ).astype(np.float32)
+        q_sparse = normalize(self.vectorizer.transform([query])).astype(np.float32)
+        q_dense = normalize(q_sparse @ self.svd_components.T).astype(np.float32)
 
-        # In IndexFlatIP with normalized vectors, inner product == cosine similarity
-        fetch_k = top_k * 4 if intent_filter else top_k
-        fetch_k = min(fetch_k, self.total_vectors)
+        sim_sparse = (self.kb_sparse @ q_sparse.T).toarray().ravel()
+        sim_dense = (self.kb_dense @ q_dense.T).ravel()
+        scores = np.clip(
+            self.sparse_weight * sim_sparse + self.dense_weight * sim_dense,
+            -1.0,
+            1.0,
+        )
 
-        similarities, indices = self.index.search(query_embedding, fetch_k)
+        fetch_k = min(self.total_vectors, top_k * 6 if intent_filter else top_k)
+        if fetch_k <= 0:
+            return []
 
-        results = []
+        if fetch_k < self.total_vectors:
+            candidate_idx = np.argpartition(-scores, fetch_k - 1)[:fetch_k]
+            ranked_idx = candidate_idx[np.argsort(-scores[candidate_idx])]
+        else:
+            ranked_idx = np.argsort(-scores)
+
+        results: List[Dict[str, Any]] = []
         rank = 1
 
-        for sim, idx in zip(similarities[0], indices[0]):
-            if idx < 0 or idx >= len(self.metadata):
-                continue
-
-            sim_score = float(sim)
+        for idx in ranked_idx:
+            sim_score = float(scores[idx])
             if sim_score < min_similarity:
                 continue
 
-            case_meta = self.metadata[idx]
-
-            # Optional intent filter
+            case_meta = self.metadata[int(idx)]
             if intent_filter and case_meta.get("intent") != intent_filter:
                 continue
 
-            result_item = {
-                "rank": rank,
-                "similarity_score": round(sim_score, 4),
-                "conversation_id": case_meta["conversation_id"],
-                "intent": case_meta.get("intent", "UNKNOWN"),
-                "customer_problem": case_meta["customer_problem"],
-                "brand_response": case_meta["brand_response"],
-                "relevant_conversation_context": case_meta.get("relevant_conversation_context", ""),
-                "resolution_status": case_meta.get("resolution_status", ""),
-                "has_url": case_meta.get("has_url", False),
-            }
-            results.append(result_item)
+            results.append(
+                {
+                    "rank": rank,
+                    "similarity_score": round(sim_score, 4),
+                    "conversation_id": case_meta["conversation_id"],
+                    "intent": case_meta.get("intent", "UNKNOWN"),
+                    "customer_problem": case_meta["customer_problem"],
+                    "brand_response": case_meta["brand_response"],
+                    "relevant_conversation_context": case_meta.get("relevant_conversation_context", ""),
+                    "resolution_status": case_meta.get("resolution_status", ""),
+                    "has_url": case_meta.get("has_url", False),
+                }
+            )
             rank += 1
-
             if len(results) >= top_k:
                 break
 
         return results
 
 
-# Module-level singleton cache for fast repeated calls
 _cached_retriever: Optional[ResolutionRetriever] = None
+
+
+def clear_retriever_cache() -> None:
+    """Clear cached retriever instance (useful after rebuilding index)."""
+    global _cached_retriever
+    _cached_retriever = None
 
 
 def retrieve_similar_cases(
     query_text: str,
     top_k: int = 5,
     min_similarity: float = 0.0,
-    faiss_index_path: str = "models/historical_knowledge_base.faiss",
-    metadata_path: str = "data/processed/historical_knowledge_base.jsonl",
+    index_path: str = DEFAULT_INDEX_PATH,
+    metadata_path: str = DEFAULT_METADATA_PATH,
 ) -> List[Dict[str, Any]]:
-    """
-    Convenience function for retrieving similar historical customer-support cases.
-    Reuses a cached retriever instance across calls.
-    """
+    """Retrieve similar historical cases using a cached Core ML retriever."""
     global _cached_retriever
     if _cached_retriever is None:
         _cached_retriever = ResolutionRetriever(
-            faiss_index_path=faiss_index_path,
+            index_path=index_path,
             metadata_path=metadata_path,
         )
     return _cached_retriever.retrieve(
@@ -167,7 +167,7 @@ def retrieve_similar_cases(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Retrieve historically similar customer-support cases.")
+    parser = argparse.ArgumentParser(description="Retrieve historically similar customer-support cases (Core ML).")
     parser.add_argument("--query", type=str, required=True, help="Customer inquiry text")
     parser.add_argument("--top-k", type=int, default=3, help="Number of results to return")
     parser.add_argument("--min-similarity", type=float, default=0.0, help="Minimum similarity threshold")
@@ -190,7 +190,10 @@ def main():
         print(f"Retrieved {len(results)} Historical Cases:\n")
         print("=" * 80)
         for res in results:
-            print(f"Rank {res['rank']} | Similarity: {res['similarity_score']:.4f} | ID: {res['conversation_id']} | Intent: {res['intent']}")
+            print(
+                f"Rank {res['rank']} | Similarity: {res['similarity_score']:.4f} | "
+                f"ID: {res['conversation_id']} | Intent: {res['intent']}"
+            )
             print(f"Customer Problem: {res['customer_problem']}")
             print(f"Historical Brand Response: {res['brand_response']}")
             print("-" * 80)

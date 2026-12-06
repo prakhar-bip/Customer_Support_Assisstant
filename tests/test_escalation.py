@@ -27,13 +27,13 @@ def test_escalation_on_safety_trigger():
 
 def test_auto_handle_on_clear_inquiry():
     query = "Where is my parcel? The tracking status says out for delivery."
-    # Use thresholds that allow safe delivery inquiries
     thresholds = {
         "min_intent_confidence": 0.40,
         "min_intent_margin": 0.05,
-        "min_retrieval_score": 0.70,
+        "min_retrieval_score": 0.15,
         "min_evidence_count": 1,
-        "evidence_similarity_threshold": 0.65
+        "evidence_similarity_threshold": 0.15,
+        "max_escalation_probability": 0.65,
     }
     decision_out = make_routing_decision(query, thresholds=thresholds)
 
@@ -42,3 +42,4 @@ def test_auto_handle_on_clear_inquiry():
     assert "intent_confidence" in decision_out["signals"]
     assert "retrieval_score" in decision_out["signals"]
     assert "evidence_count" in decision_out["signals"]
+    assert "escalation_probability" in decision_out["signals"]

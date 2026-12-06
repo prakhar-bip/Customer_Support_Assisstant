@@ -1,0 +1,15 @@
+# Exclude heavy non-runtime files from Vercel serverless deployment bundle
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+tests/
+reports/
+notebooks/
+scripts/
+data/twcs/
+data/processed/golden_evaluation_set.csv
+data/processed/amazonhelp_conversations_clean.csv
+*.log

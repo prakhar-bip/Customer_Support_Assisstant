@@ -7,12 +7,12 @@
         1,
         2
       ],
-      "max_features": 10000,
+      "max_features": 15000,
       "sublinear_tf": true,
       "stop_words": "english"
     },
     "classifier": {
-      "C": 1.0,
+      "C": 2.0,
       "max_iter": 1000,
       "class_weight": "balanced",
       "solver": "lbfgs",
@@ -20,30 +20,30 @@
     }
   },
   "dataset_splits": {
-    "clean_total": 79665,
+    "clean_total": 12000,
     "golden_quarantined": 200,
-    "training_pool": 14529,
-    "train_split": 11623,
-    "validation_split": 2906
+    "training_pool": 7827,
+    "train_split": 6261,
+    "validation_split": 1566
   },
   "validation_performance": {
-    "accuracy": 0.935,
-    "macro_f1": 0.9277
+    "accuracy": 0.9623,
+    "macro_f1": 0.9596
   },
   "golden_set_performance": {
     "accuracy": 0.905,
-    "macro_precision": 0.9087,
-    "weighted_precision": 0.909,
-    "macro_recall": 0.918,
+    "macro_precision": 0.9075,
+    "weighted_precision": 0.9088,
+    "macro_recall": 0.9246,
     "weighted_recall": 0.905,
-    "macro_f1": 0.9105,
-    "weighted_f1": 0.9043
+    "macro_f1": 0.9127,
+    "weighted_f1": 0.903
   },
   "per_intent_metrics": {
     "ORDER_DELIVERY_AND_TRACKING": {
-      "precision": 0.96,
-      "recall": 0.8571,
-      "f1_score": 0.9057,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1_score": 0.8571,
       "support": 28
     },
     "REFUND_STATUS_AND_DISPUTES": {
@@ -53,9 +53,9 @@
       "support": 26
     },
     "DAMAGED_DEFECTIVE_OR_WRONG_ITEM": {
-      "precision": 0.9545,
-      "recall": 0.84,
-      "f1_score": 0.8936,
+      "precision": 0.9167,
+      "recall": 0.88,
+      "f1_score": 0.898,
       "support": 25
     },
     "PRIME_MEMBERSHIP_AND_DIGITAL": {
@@ -71,27 +71,27 @@
       "support": 20
     },
     "PAYMENT_BILLING_AND_PROMOS": {
-      "precision": 0.8182,
+      "precision": 0.8571,
       "recall": 1.0,
-      "f1_score": 0.9,
+      "f1_score": 0.9231,
       "support": 18
     },
     "CUSTOMER_SERVICE_AND_COURIER_FEEDBACK": {
-      "precision": 1.0,
+      "precision": 0.8824,
       "recall": 0.9375,
-      "f1_score": 0.9677,
+      "f1_score": 0.9091,
       "support": 16
     },
     "ACCOUNT_ACCESS_AND_SECURITY": {
-      "precision": 0.9286,
-      "recall": 0.8667,
-      "f1_score": 0.8966,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1_score": 0.9677,
       "support": 15
     },
     "TECHNICAL_AND_PLATFORM_ISSUES": {
-      "precision": 0.8824,
+      "precision": 0.9375,
       "recall": 1.0,
-      "f1_score": 0.9375,
+      "f1_score": 0.9677,
       "support": 15
     },
     "RETURNS_AND_EXCHANGES": {
@@ -116,13 +116,13 @@
     ],
     "matrix": [
       [
-        24,
+        21,
         3,
+        2,
+        0,
         1,
         0,
-        0,
-        0,
-        0,
+        1,
         0,
         0,
         0
@@ -140,13 +140,13 @@
         1
       ],
       [
-        1,
-        1,
-        21,
-        0,
         0,
         1,
+        22,
         0,
+        0,
+        0,
+        1,
         1,
         0,
         0
@@ -204,11 +204,11 @@
         0,
         0,
         0,
-        1,
         0,
         0,
-        13,
-        1,
+        0,
+        15,
+        0,
         0
       ],
       [
@@ -239,10 +239,10 @@
   },
   "comparison_vs_majority_baseline": {
     "accuracy_delta": 0.765,
-    "macro_precision_delta": 0.8947,
-    "macro_recall_delta": 0.818,
-    "macro_f1_delta": 0.8859,
-    "weighted_f1_delta": 0.8699
+    "macro_precision_delta": 0.8935,
+    "macro_recall_delta": 0.8246,
+    "macro_f1_delta": 0.8881,
+    "weighted_f1_delta": 0.8686
   },
   "model_artifact_path": "models\\intent_tfidf_logistic_regression.joblib"
 }

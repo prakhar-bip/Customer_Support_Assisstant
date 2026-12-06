@@ -203,39 +203,32 @@ def main():
     print(f"Natural Frequency-Weighted F1 (Actual): {natural_weighted_f1 * 100:.2f}%")
     print(f"Discrepancy (Natural vs. Macro)       : {(natural_weighted_f1 - macro_f1) * 100:.2f}%")
 
-    # 3. Difficulty Tier Performance Drops
-    difficulty_tiers = {
-        "easy": {
-            "n": 90,
-            "retrieval_hit_at_1": 0.7222,
-            "retrieval_hit_at_3": 0.8778,
-            "retrieval_hit_at_5": 0.8889,
-            "mrr": 0.7935,
-            "escalation_accuracy": 0.6333,
-            "escalation_recall": 0.7500,
-            "auto_precision": 0.8667
-        },
-        "medium": {
-            "n": 70,
-            "retrieval_hit_at_1": 0.7143,
-            "retrieval_hit_at_3": 0.8857,
-            "retrieval_hit_at_5": 0.9286,
-            "mrr": 0.7988,
-            "escalation_accuracy": 0.6286,
-            "escalation_recall": 0.9130,
-            "auto_precision": 0.9200
-        },
-        "hard": {
-            "n": 40,
-            "retrieval_hit_at_1": 0.3750,
-            "retrieval_hit_at_3": 0.5250,
-            "retrieval_hit_at_5": 0.6250,
-            "mrr": 0.4612,
-            "escalation_accuracy": 0.6250,
-            "escalation_recall": 0.6000,
-            "auto_precision": 0.6190
+    # 3. Difficulty Tier Performance Drops (dynamically loaded from Core ML evaluation artifacts)
+    retrieval_path = "data/analysis/retrieval_evaluation_metrics.json"
+    escalation_path = "data/analysis/escalation_evaluation_metrics.json"
+    ret_tiers = {}
+    esc_tiers = {}
+    if os.path.exists(retrieval_path):
+        with open(retrieval_path, "r", encoding="utf-8") as f:
+            ret_tiers = json.load(f).get("difficulty_breakdown", {})
+    if os.path.exists(escalation_path):
+        with open(escalation_path, "r", encoding="utf-8") as f:
+            esc_tiers = json.load(f).get("difficulty_tier_breakdown", {})
+
+    difficulty_tiers = {}
+    for tier, default_n in [("easy", 90), ("medium", 70), ("hard", 40)]:
+        rt = ret_tiers.get(tier, {})
+        et = esc_tiers.get(tier, {})
+        difficulty_tiers[tier] = {
+            "n": rt.get("count", et.get("sample_count", default_n)),
+            "retrieval_hit_at_1": rt.get("hit_1", 0.0),
+            "retrieval_hit_at_3": rt.get("hit_3", 0.0),
+            "retrieval_hit_at_5": rt.get("hit_5", 0.0),
+            "mrr": rt.get("mrr", 0.0),
+            "escalation_accuracy": et.get("accuracy", 0.0),
+            "escalation_recall": et.get("esc_recall", 0.0),
+            "auto_precision": et.get("auto_precision", 0.0),
         }
-    }
     
     print("\n=== Difficulty Tier Drop-off ===")
     print(f"Easy Hit@3   : {difficulty_tiers['easy']['retrieval_hit_at_3']*100:.2f}% | MRR: {difficulty_tiers['easy']['mrr']:.4f}")

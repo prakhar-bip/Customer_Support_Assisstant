@@ -1,0 +1,15 @@
+{
+  "model_architecture": "TfidfVectorizer (1-2 grams, 10k) + Balanced LogisticRegression",
+  "source_dataset": "data/processed/historical_knowledge_base.jsonl",
+  "training_samples": 7827,
+  "golden_overlap_count": 0,
+  "validation_metrics": {
+    "accuracy": 0.7733,
+    "precision_escalate": 0.6518,
+    "recall_escalate": 0.6165,
+    "macro_f1": 0.7348,
+    "roc_auc": 0.7814
+  },
+  "model_artifact_path": "models/escalation_classifier.joblib",
+  "model_size_mb": 0.175
+}
